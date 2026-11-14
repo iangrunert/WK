@@ -57,7 +57,7 @@ list(APPEND WebKit_MESSAGES_IN_FILES
 
     UIProcess/WebAuthentication/WebAuthenticatorCoordinatorProxy
 
-    UIProcess/glib/AcceleratedBackingStore
+    UIProcess/CoordinatedGraphics/AcceleratedBackingStore
 
     WebProcess/WebPage/ViewGestureGeometryCollector
 
