@@ -306,8 +306,11 @@ bool GraphicsContextGLEGL::platformInitializeContext()
     eglContextAttributes.append(EGL_CONTEXT_BIND_GENERATES_RESOURCE_CHROMIUM);
     eglContextAttributes.append(EGL_FALSE);
 #if USE(COORDINATED_GRAPHICS)
-    eglContextAttributes.append(EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE);
-    eglContextAttributes.append(0);
+    // Only the ANGLE OpenGL backends support context virtualization, not D3D11.
+    if (GLContext::isExtensionSupported(displayExtensions, "EGL_ANGLE_context_virtualization")) {
+        eglContextAttributes.append(EGL_CONTEXT_VIRTUALIZATION_GROUP_ANGLE);
+        eglContextAttributes.append(0);
+    }
 #endif
 
     if (WTF::contains(unsafeSpan(displayExtensions), "EGL_ANGLE_power_preference"_span)) {
