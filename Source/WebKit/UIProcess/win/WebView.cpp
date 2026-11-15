@@ -497,8 +497,9 @@ void WebView::paint(HDC hdc, const IntRect& dirtyRect)
         return;
     m_page->endPrinting();
 #if USE(ACCELERATED_SURFACE)
+    // The backing store paints in window coordinates, which are scaled by the intrinsic device scale factor.
     WebCore::IntRect scaledDirtyRect = dirtyRect;
-    scaledDirtyRect.scale(m_page->deviceScaleFactor());
+    scaledDirtyRect.scale(m_page->intrinsicDeviceScaleFactor());
     if (!m_acceleratedBackingStore || !m_acceleratedBackingStore->paint(hdc, scaledDirtyRect))
         drawPageBackground(hdc, m_page.get(), dirtyRect);
 #else

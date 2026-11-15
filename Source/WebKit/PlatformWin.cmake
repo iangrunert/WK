@@ -29,6 +29,12 @@ if (USE_COORDINATED_GRAPHICS)
 
         WebProcess/WebPage/CoordinatedGraphics/AcceleratedSurface
     )
+
+    # Rendered frames are shared between processes as D3D11 textures.
+    list(APPEND WebKit_PRIVATE_LIBRARIES
+        d3d11
+        dxgi
+    )
 else ()
     include(Platform/WC.cmake)
 

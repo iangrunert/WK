@@ -35,15 +35,20 @@
 #include <wtf/RefCounted.h>
 #include <wtf/TZoneMalloc.h>
 #include <wtf/WeakPtr.h>
+#include <wtf/win/Win32Handle.h>
 #include <windows.h>
+#include <d3d11.h>
+#include <dxgi1_2.h>
+#include <wrl/client.h>
 
 namespace WebKit {
 
 class WebPageProxy;
 class WebProcessProxy;
 
-// Receives the frames rendered by the web process AcceleratedSurface into shared memory
-// buffers, and paints the most recent one into the view window.
+// Receives the frames rendered by the web process AcceleratedSurface and shows the most recent
+// one in the view window. Frames are D3D11 textures presented with a DXGI swap chain, or shared
+// memory buffers painted with GDI when the web process can't render with D3D11.
 class AcceleratedBackingStore final : public IPC::MessageReceiver, public RefCounted<AcceleratedBackingStore> {
     WTF_MAKE_TZONE_ALLOCATED(AcceleratedBackingStore);
     WTF_MAKE_NONCOPYABLE(AcceleratedBackingStore);
@@ -58,29 +63,50 @@ public:
 
     void updateSurfaceID(uint64_t);
 
-    // Paints the area of the committed buffer that intersects the given rect, in device pixels.
+    // Paints the area of the committed buffer that intersects the given rect, in window coordinates.
     // Returns false if there is nothing to paint.
     bool paint(HDC, const WebCore::IntRect&);
 
 private:
     AcceleratedBackingStore(WebPageProxy&, HWND);
 
+    // The buffers are rendered with the device scale factor, which can differ from the intrinsic
+    // device scale factor of the window when a custom one is set, so they might need to be scaled.
+    float bufferScaleForWindow() const;
+
     // IPC::MessageReceiver.
     void didReceiveMessage(IPC::Connection&, IPC::Decoder&) override;
 
     void didCreateSHMBuffer(RendererBufferIdentifier, WebCore::ShareableBitmapHandle&&);
+    void didCreateD3DTexture(RendererBufferIdentifier, Win32Handle&&, uint64_t adapterLUID);
     void didDestroyBuffer(RendererBufferIdentifier);
     void frame(RendererBufferIdentifier, Rects&&);
     void frameDone();
     void releaseBuffer(RendererBufferIdentifier);
+
+    bool paintSHMBuffer(HDC, const WebCore::IntRect&);
+    bool ensureD3DDevice(uint64_t adapterLUID);
+    bool ensureSwapChain(const WebCore::IntSize&);
+    bool present(ID3D11Texture2D*);
+    void waitForPendingCopy();
 
     WeakPtr<WebPageProxy> m_webPage;
     HWND m_window { nullptr };
     uint64_t m_surfaceID { 0 };
     WeakPtr<WebProcessProxy> m_legacyMainFrameProcess;
     HashMap<RendererBufferIdentifier, Ref<WebCore::ShareableBitmap>> m_buffers;
+    HashMap<RendererBufferIdentifier, Microsoft::WRL::ComPtr<ID3D11Texture2D>> m_textures;
     std::optional<RendererBufferIdentifier> m_committedBufferID;
     bool m_frameDonePending { false };
+
+    uint64_t m_adapterLUID { 0 };
+    Microsoft::WRL::ComPtr<ID3D11Device> m_device;
+    Microsoft::WRL::ComPtr<ID3D11DeviceContext> m_deviceContext;
+    Microsoft::WRL::ComPtr<IDXGISwapChain1> m_swapChain;
+    WebCore::IntSize m_swapChainSize;
+    // Signaled when the GPU has finished copying the last presented texture.
+    Microsoft::WRL::ComPtr<ID3D11Query> m_copyQuery;
+    bool m_copyPending { false };
 };
 
 } // namespace WebKit

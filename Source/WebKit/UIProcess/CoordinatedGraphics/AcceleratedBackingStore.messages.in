@@ -30,6 +30,9 @@ messages -> AcceleratedBackingStore {
     DidCreateDMABufBuffer(WebKit::RendererBufferIdentifier id, WebCore::DMABufBufferAttributes dmaBufAttributes, WebKit::RendererBufferFormat::Usage usage)
 #endif
     DidCreateSHMBuffer(WebKit::RendererBufferIdentifier id, WebCore::ShareableBitmapHandle handle)
+#if PLATFORM(WIN)
+    DidCreateD3DTexture(WebKit::RendererBufferIdentifier id, Win32Handle handle, uint64_t adapterLUID)
+#endif
 
 #if OS(ANDROID)
     DidCreateAndroidBuffer(WebKit::RendererBufferIdentifier id, RefPtr<AHardwareBuffer> androidBuffer)
