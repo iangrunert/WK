@@ -89,6 +89,8 @@ void RunLoop::run()
                 return;
             }
             runLoop.dispatchMessage(message);
+            // Work that keeps dispatching more work would otherwise keep this loop busy and starve the timers.
+            runLoop.fireTimers();
         }
 
         // Observers may post more work, in which case the loop must not block.
@@ -238,6 +240,7 @@ RunLoop::CycleResult RunLoop::cycle(RunLoopMode)
             return CycleResult::Stop;
 
         runLoop.dispatchMessage(message);
+        runLoop.fireTimers();
     }
     return CycleResult::Continue;
 }
