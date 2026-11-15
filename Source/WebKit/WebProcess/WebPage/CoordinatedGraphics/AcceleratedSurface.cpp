@@ -558,12 +558,11 @@ AcceleratedSurface::RenderTargetD3DTexture::RenderTargetD3DTexture(AcceleratedSu
     WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DidCreateD3DTexture(m_id, WTF::move(handle), adapterLUID), m_surface->surfaceID());
 }
 
-void AcceleratedSurface::RenderTargetD3DTexture::sync(bool useExplicitSync)
+void AcceleratedSurface::RenderTargetD3DTexture::sync(bool)
 {
     // The UI process reads the texture from its own D3D11 device as soon as it gets the frame,
     // so ANGLE must have submitted and completed the rendering by then.
-    glFlush();
-    RenderTargetShareableBuffer::sync(useExplicitSync);
+    glFinish();
 }
 
 AcceleratedSurface::RenderTargetD3DTexture::~RenderTargetD3DTexture()
