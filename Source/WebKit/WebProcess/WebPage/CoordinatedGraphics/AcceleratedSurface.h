@@ -69,6 +69,11 @@ typedef struct AHardwareBuffer AHardwareBuffer;
 typedef void *EGLImage;
 #endif
 
+#if PLATFORM(WIN)
+#include <wtf/win/Win32Handle.h>
+struct ID3D11Texture2D;
+#endif
+
 #if USE(WPE_RENDERER)
 struct wpe_renderer_backend_egl_target;
 #endif
@@ -337,6 +342,24 @@ private:
         const Ref<WebCore::ShareableBitmap> m_bitmap;
     };
 
+#if PLATFORM(WIN)
+    // Renders into a D3D11 texture created on the ANGLE device and shared with the UI process.
+    class RenderTargetD3DTexture final : public RenderTargetShareableBuffer {
+    public:
+        static bool isSupported();
+        static std::unique_ptr<RenderTarget> create(AcceleratedSurface&, const WebCore::IntSize&);
+        RenderTargetD3DTexture(AcceleratedSurface&, const WebCore::IntSize&, ID3D11Texture2D*, EGLImage, Win32Handle&&, uint64_t adapterLUID);
+        ~RenderTargetD3DTexture();
+
+    private:
+        bool supportsExplicitSync() const override { return false; }
+        void sync(bool) override;
+
+        ID3D11Texture2D* m_texture { nullptr };
+        EGLImage m_image { nullptr };
+    };
+#endif
+
 #if OS(UNIX)
     class RenderTargetTexture final : public RenderTargetShareableBuffer {
     public:
@@ -384,6 +407,9 @@ private:
             SharedMemory,
 #if OS(UNIX)
             Texture,
+#endif
+#if PLATFORM(WIN)
+            D3DTexture,
 #endif
 #endif
 #if USE(WPE_RENDERER)

@@ -86,6 +86,13 @@ WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_END
 #include <wtf/UniStdExtras.h>
 #endif
 
+#if PLATFORM(WIN)
+#include <EGL/eglext_angle.h>
+#include <d3d11.h>
+#include <dxgi1_2.h>
+#include <wrl/client.h>
+#endif
+
 #if OS(ANDROID)
 #include <WebCore/BufferFormatAndroid.h>
 #include <android/hardware_buffer.h>
@@ -468,6 +475,111 @@ void AcceleratedSurface::RenderTargetSHMImage::didRenderFrame()
         m_skiaSurface->readPixels(info, m_bitmap->mutableSpan().data(), m_bitmap->bytesPerRow(), 0, 0);
 }
 
+#if PLATFORM(WIN)
+static ID3D11Device* angleD3D11Device()
+{
+    EGLAttrib device = 0;
+    if (!eglQueryDisplayAttribEXT(PlatformDisplay::sharedDisplay().eglDisplay(), EGL_DEVICE_EXT, &device) || !device)
+        return nullptr;
+
+    EGLAttrib d3dDevice = 0;
+    if (!eglQueryDeviceAttribEXT(reinterpret_cast<EGLDeviceEXT>(device), EGL_D3D11_DEVICE_ANGLE, &d3dDevice))
+        return nullptr;
+
+    return reinterpret_cast<ID3D11Device*>(d3dDevice);
+}
+
+bool AcceleratedSurface::RenderTargetD3DTexture::isSupported()
+{
+    static const bool supported = [] {
+        if (!angleD3D11Device())
+            return false;
+        auto* extensions = eglQueryString(PlatformDisplay::sharedDisplay().eglDisplay(), EGL_EXTENSIONS);
+        return extensions && strstr(extensions, "EGL_ANGLE_image_d3d11_texture");
+    }();
+    return supported;
+}
+
+std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::RenderTargetD3DTexture::create(AcceleratedSurface& surface, const IntSize& size)
+{
+    auto* device = angleD3D11Device();
+    if (!device)
+        return nullptr;
+
+    D3D11_TEXTURE2D_DESC description = { };
+    description.Width = size.width();
+    description.Height = size.height();
+    description.MipLevels = 1;
+    description.ArraySize = 1;
+    description.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    description.SampleDesc.Count = 1;
+    description.Usage = D3D11_USAGE_DEFAULT;
+    description.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
+    description.MiscFlags = D3D11_RESOURCE_MISC_SHARED | D3D11_RESOURCE_MISC_SHARED_NTHANDLE;
+
+    Microsoft::WRL::ComPtr<ID3D11Texture2D> texture;
+    HRESULT result = device->CreateTexture2D(&description, nullptr, &texture);
+    if (FAILED(result)) {
+        WTFLogAlways("Failed to create D3D11 texture of size %dx%d: 0x%08lx", size.width(), size.height(), result);
+        return nullptr;
+    }
+
+    Microsoft::WRL::ComPtr<IDXGIResource1> resource;
+    HANDLE sharedHandle = nullptr;
+    if (FAILED(texture.As(&resource)) || FAILED(resource->CreateSharedHandle(nullptr, DXGI_SHARED_RESOURCE_READ | DXGI_SHARED_RESOURCE_WRITE, nullptr, &sharedHandle))) {
+        WTFLogAlways("Failed to create a shared handle for D3D11 texture");
+        return nullptr;
+    }
+    auto handle = Win32Handle::adopt(sharedHandle);
+
+    uint64_t adapterLUID = 0;
+    Microsoft::WRL::ComPtr<IDXGIDevice> dxgiDevice;
+    Microsoft::WRL::ComPtr<IDXGIAdapter> adapter;
+    DXGI_ADAPTER_DESC adapterDescription;
+    if (SUCCEEDED(device->QueryInterface(IID_PPV_ARGS(&dxgiDevice))) && SUCCEEDED(dxgiDevice->GetAdapter(&adapter)) && SUCCEEDED(adapter->GetDesc(&adapterDescription)))
+        adapterLUID = (static_cast<uint64_t>(static_cast<uint32_t>(adapterDescription.AdapterLuid.HighPart)) << 32) | adapterDescription.AdapterLuid.LowPart;
+
+    auto image = PlatformDisplay::sharedDisplay().createEGLImage(EGL_NO_CONTEXT, EGL_D3D11_TEXTURE_ANGLE, static_cast<EGLClientBuffer>(texture.Get()), { });
+    if (!image) {
+        WTFLogAlways("Failed to create EGL image for D3D11 texture");
+        return nullptr;
+    }
+
+    return makeUnique<RenderTargetD3DTexture>(surface, size, texture.Get(), image, WTF::move(handle), adapterLUID);
+}
+
+AcceleratedSurface::RenderTargetD3DTexture::RenderTargetD3DTexture(AcceleratedSurface& surface, const IntSize& size, ID3D11Texture2D* texture, EGLImage image, Win32Handle&& handle, uint64_t adapterLUID)
+    : RenderTargetShareableBuffer(surface, size)
+    , m_texture(texture)
+    , m_image(image)
+{
+    m_texture->AddRef();
+    initializeColorBuffer(m_image);
+    WebProcess::singleton().parentProcessConnection()->send(Messages::AcceleratedBackingStore::DidCreateD3DTexture(m_id, WTF::move(handle), adapterLUID), m_surface->surfaceID());
+}
+
+void AcceleratedSurface::RenderTargetD3DTexture::sync(bool useExplicitSync)
+{
+    // The UI process reads the texture from its own D3D11 device as soon as it gets the frame,
+    // so ANGLE must have submitted and completed the rendering by then.
+    glFlush();
+    RenderTargetShareableBuffer::sync(useExplicitSync);
+}
+
+AcceleratedSurface::RenderTargetD3DTexture::~RenderTargetD3DTexture()
+{
+    // The color buffer has to be released before the image it was created from.
+    m_skiaSurface = nullptr;
+    if (m_colorBuffer) {
+        glDeleteRenderbuffers(1, &m_colorBuffer);
+        m_colorBuffer = 0;
+    }
+    if (m_image)
+        PlatformDisplay::sharedDisplay().destroyEGLImage(m_image);
+    m_texture->Release();
+}
+#endif // PLATFORM(WIN)
+
 #if OS(UNIX)
 std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::RenderTargetTexture::create(AcceleratedSurface& surface, const IntSize& size)
 {
@@ -615,8 +727,8 @@ AcceleratedSurface::SwapChain::SwapChain(AcceleratedSurface& surface)
 #if PLATFORM(WIN)
     case PlatformDisplay::Type::Windows:
     case PlatformDisplay::Type::Surfaceless:
-        // FIXME: Share the rendered buffers with the UI process as D3D11 textures instead of copying them to shared memory.
-        m_type = Type::SharedMemory;
+        // Fall back to copying the frames to shared memory when ANGLE doesn't run on D3D11.
+        m_type = RenderTargetD3DTexture::isSupported() ? Type::D3DTexture : Type::SharedMemory;
         break;
 #elif USE(ACCELERATED_SURFACE)
     case PlatformDisplay::Type::Surfaceless:
@@ -793,6 +905,10 @@ std::unique_ptr<AcceleratedSurface::RenderTarget> AcceleratedSurface::SwapChain:
 #endif
     case Type::SharedMemory:
         return RenderTargetSHMImage::create(m_surface.get(), m_size);
+#if PLATFORM(WIN)
+    case Type::D3DTexture:
+        return RenderTargetD3DTexture::create(m_surface.get(), m_size);
+#endif
 #endif
 #if USE(WPE_RENDERER)
     case Type::WPEBackend:
@@ -966,6 +1082,10 @@ bool AcceleratedSurface::shouldPaintMirrored() const
 #endif
     case SwapChain::Type::SharedMemory:
         return false;
+#if PLATFORM(WIN)
+    case SwapChain::Type::D3DTexture:
+        return false;
+#endif
 #endif
 #if USE(WPE_RENDERER)
     case SwapChain::Type::WPEBackend:
