@@ -287,7 +287,12 @@ void WebPreferences::registerDefaultUInt32ValueForKey(const String& key, uint32_
 #if !PLATFORM(COCOA) && !PLATFORM(GTK) && !PLATFORM(WPE) && !PLATFORM(PLAYSTATION)
 void WebPreferences::platformInitializeStore()
 {
+#if PLATFORM(WIN) && USE(COORDINATED_GRAPHICS)
+    // The Coordinated Graphics compositor only renders content when the page is in compositing mode.
+    setForceCompositingMode(true);
+#else
     notImplemented();
+#endif
 }
 #endif
 
