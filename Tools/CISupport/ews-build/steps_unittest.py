@@ -1443,6 +1443,27 @@ class TestCompileWebKit(BuildStepMixinAdditions, unittest.TestCase):
         return self.run_step()
 
     @defer.inlineCallbacks
+    def test_failure_win_does_not_rebuild_without_change(self):
+        self.setup_step(CompileWebKit())
+        self.setProperty('platform', 'win')
+        self.setProperty('fullPlatform', 'win')
+        self.setProperty('configuration', 'release')
+        steps_added = []
+        self.patch(self.build, 'addStepsAfterCurrentStep', lambda steps: steps_added.extend(steps))
+        self.expectRemoteCommands(
+            ExpectShell(workdir='wkdir',
+                        timeout=3600,
+                        log_environ=False,
+                        command=['perl', 'Tools/Scripts/build-webkit', '--release'],
+                        )
+            .log('stdio', stdout='A.cpp(1,1): error C2065: undeclared identifier')
+            .exit(2),
+        )
+        self.expect_outcome(result=FAILURE, state_string='Failed to compile WebKit')
+        yield self.run_step()
+        self.assertEqual([step.name for step in steps_added], [AnalyzeCompileWebKitResults.name])
+
+    @defer.inlineCallbacks
     def test_failure_adds_errors_log(self):
         self.setup_step(CompileWebKit())
         self.setProperty('platform', 'mac')
@@ -1660,6 +1681,32 @@ class TestAnalyzeCompileWebKitResults(BuildStepMixinAdditions, unittest.TestCase
         yield self.run_step()
         self.assertEqual(self.finished, [])
         self.assertEqual([step.name for step in self.steps_added], [BlockPullRequest.name])
+
+    @defer.inlineCallbacks
+    def test_win_build_failure_blocks_pull_request_without_retrying(self):
+        previous_steps = [mock_step(CompileWebKit(), results=FAILURE)]
+        previous_steps[0].name = CompileWebKit.name
+        self.setup_step(AnalyzeCompileWebKitResults(), previous_steps=previous_steps)
+        self.setProperty('platform', 'win')
+        self.setProperty('github.number', '1234')
+        self.setProperty('github.head.sha', '7496f8ecc4cc8011f19c8cc1bc7b18fe4a88ad5c')
+        self.setProperty('github.base.ref', 'main')
+
+        def get_results(step, name):
+            step.error_logs[name] = 'A.cpp(1,1): error C2065: undeclared identifier' if name == CompileWebKit.name else None
+            return defer.succeed(None)
+
+        finished = []
+        steps_added = []
+        self.patch(AnalyzeCompileWebKitResults, 'getResults', get_results)
+        self.patch(self.build, 'buildFinished', lambda text, results: finished.append((text, results)))
+        self.patch(self.build, 'addStepsAfterCurrentStep', lambda steps: steps_added.extend(steps))
+        self.expect_outcome(result=FAILURE, state_string='Hash 7496f8ec for PR 1234 failed to build (failure)')
+        yield self.run_step()
+        self.expect_property('build_finish_summary', 'Hash 7496f8ec for PR 1234 failed to build')
+        self.assertEqual(finished, [])
+        self.assertEqual([step.name for step in steps_added], [BlockPullRequest.name])
+        self.assertEqual(len(self._emails_list), 0)
 
     def test_filter_logs_containing_error(self):
         logs = 'In file included from WebCore/unified-sources/UnifiedSource263.cpp:4:\nImageBufferIOSurfaceBackend.cpp:108:30: error: definition of implicitly declared destructor'

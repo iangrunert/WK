@@ -3285,7 +3285,9 @@ class CompileWebKit(shell.Compile, AddToLogMixin, ShellMixin):
     def evaluateCommand(self, cmd):
         steps_to_add = self.follow_up_steps()
 
-        if cmd.didFail():
+        if cmd.didFail() and self.getProperty('platform') == 'win':
+            steps_to_add.append(AnalyzeCompileWebKitResults())
+        elif cmd.didFail():
             steps_to_add += [RevertAppliedChanges(), CleanWorkingDirectory(), ValidateChange(verifyPRClosed=False, addURLs=False)]
             platform = self.getProperty('platform')
             if platform == 'wpe':
@@ -3434,8 +3436,16 @@ class AnalyzeCompileWebKitResults(buildstep.BuildStep, AddToLogMixin, GitHubMixi
             self.build.buildFinished([message], RETRY)
             return defer.returnValue(FAILURE)
 
-        self.build.results = FAILURE
         sha = self.getProperty('github.head.sha', '')
+        if compile_without_change_result is None and self.getProperty('platform') == 'win':
+            self.build.results = FAILURE
+            message = 'Hash {} for PR {} failed to build'.format(sha[:HASH_LENGTH_TO_DISPLAY], pr_number)
+            self.descriptionDone = message
+            self.setProperty('build_finish_summary', message)
+            self.build.addStepsAfterCurrentStep([BlockPullRequest()])
+            return defer.returnValue(FAILURE)
+
+        self.build.results = FAILURE
         message = 'Hash {} for PR {} does not build'.format(sha[:HASH_LENGTH_TO_DISPLAY], pr_number)
         yield self.send_email_for_new_build_failure()
 
