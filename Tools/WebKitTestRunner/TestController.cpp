@@ -325,6 +325,18 @@ void TestController::closeOtherPage(WKPageRef page, const void* clientInfo)
     TestController::singleton().closeOtherPage(page, view);
 }
 
+#if PLATFORM(WIN)
+// The Windows context menu is a modal TrackPopupMenuEx() loop, which would block the test until the
+// menu is dismissed. Taking over showing the menu keeps it from being shown at all.
+static void setNonBlockingContextMenuClient(WKPageRef page)
+{
+    WKPageContextMenuClientV3 contextMenuClient { };
+    contextMenuClient.base.version = 3;
+    contextMenuClient.showContextMenu = [](WKPageRef, WKPoint, WKArrayRef, const void*) { };
+    WKPageSetPageContextMenuClient(page, &contextMenuClient.base);
+}
+#endif
+
 static void focus(WKPageRef page, const void* clientInfo)
 {
     PlatformWebView* view = static_cast<PlatformWebView*>(const_cast<void*>(clientInfo));
@@ -880,6 +892,9 @@ PlatformWebView* TestController::createOtherPlatformWebView(PlatformWebView* par
         tooltipDidChange
     };
     WKPageSetPageUIClient(newPage, &otherPageUIClient.base);
+#if PLATFORM(WIN)
+    setNonBlockingContextMenuClient(newPage);
+#endif
 
     WKPageFullScreenClientV0 fullscreenClient = {
         { 0, this },
@@ -1407,6 +1422,9 @@ void TestController::createWebViewWithOptions(const TestOptions& options)
         tooltipDidChange
     };
     WKPageSetPageUIClient(m_mainWebView->page(), &pageUIClient.base);
+#if PLATFORM(WIN)
+    setNonBlockingContextMenuClient(m_mainWebView->page());
+#endif
 
     WKPageFullScreenClientV0 fullscreenClient = {
         { 0, this },

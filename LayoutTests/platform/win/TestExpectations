@@ -4930,9 +4930,6 @@ imported/w3c/web-platform-tests/css/css-borders/corner-shape/corner-top-left-val
 imported/w3c/web-platform-tests/css/css-borders/corner-shape/corner-top-valid.html [ Skip ] # Crash
 imported/w3c/web-platform-tests/css/css-borders/corner-shape/corner-valid.html [ Skip ] # Crash
 
-# Consistent timeouts, in every run
-imported/w3c/web-platform-tests/css/selectors/active-observable.html [ Skip ] # Timeout
-
 # Flaky
 fast/css/content-visibility-zoom.html [ Pass Failure ]
 http/tests/inspector/network/cross-origin-iframe-get-response-body-binary.html [ Pass Failure ]

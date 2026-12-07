@@ -91,6 +91,15 @@ static void populate(const ContextMenuContextData &context, HMENU menu, const Ve
 
 void WebContextMenuProxyWin::showContextMenuWithItems(Vector<Ref<WebContextMenuItem>>&& items)
 {
+    RefPtr page = this->page();
+    if (!page)
+        return;
+
+    if (page->contextMenuClient().canShowContextMenu()) {
+        page->contextMenuClient().showContextMenu(*page, m_context.menuLocation(), items);
+        return;
+    }
+
     populate(m_context, m_menu, items);
 
     UINT flags = TPM_RIGHTBUTTON | TPM_TOPALIGN | TPM_VERPOSANIMATION | TPM_HORIZONTAL | TPM_LEFTALIGN | TPM_HORPOSANIMATION;
