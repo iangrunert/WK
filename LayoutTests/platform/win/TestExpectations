@@ -36,8 +36,6 @@ fast/dom/Window/window-properties-device-orientation.html [ Skip ]
 # Unexpected suggested file name.
 fast/dom/HTMLAnchorElement/anchor-download-user-triggered-synthetic-click.html [ Failure ]
 fast/dom/HTMLAnchorElement/anchor-download.html [ Failure ]
-fast/dom/HTMLAnchorElement/anchor-file-blob-convert-to-download-async-delegate.html [ Failure ]
-fast/dom/HTMLAnchorElement/anchor-file-blob-convert-to-download.html [ Failure ]
 fast/dom/HTMLAnchorElement/anchor-file-blob-download-includes-backslash.html [ Failure ]
 fast/dom/HTMLAnchorElement/anchor-file-blob-download-includes-doublequote.html [ Failure ]
 fast/dom/HTMLAnchorElement/anchor-file-blob-download-includes-slashes.html [ Failure ]
@@ -598,11 +596,6 @@ compositing/repaint/copy-forward-dirty-region-purged.html [ Skip ]
 compositing/repaint/copy-forward-dirty-region.html [ Skip ]
 fast/repaint/iframe-from-display-none-repaint.html [ Skip ]
 
-# testRunner.pathToLocalResource
-fast/loader/local-CSS-from-local.html [ Failure ]
-fast/loader/local-JavaScript-from-local.html [ Failure ]
-fast/loader/local-image-from-local.html [ Failure ]
-
 # EventSender::dumpFilenameBeingDragged not implemented.
 webkit.org/b/61829 fast/events/drag-image-filename.html [ Skip ]
 
@@ -825,9 +818,7 @@ http/wpt/clear-site-data/partitioning.html [ Skip ] # Not supported yet. This te
 http/tests/contentdispositionattachmentsandbox [ Skip ]
 http/tests/contentfiltering [ Skip ]
 
-http/tests/cookies/double-quoted-value-with-semi-colon.html [ Failure ]
 
-http/tests/dom/document-attributes-null-handling.html [ Failure ]
 
 http/tests/eventsource [ Skip ]
 http/tests/events/touch/ios [ Skip ]
@@ -873,7 +864,6 @@ http/tests/inspector/network/intercept-request-main-resource.html [ Skip ] # Tim
 http/tests/inspector/network/cross-origin-iframe-get-response-body-subresources.html [ Skip ]
 
 http/tests/loading/hidpi-preload-picture-sizes.html [ Failure ]
-http/tests/loading/oauth.html [ Failure ]
 http/tests/loading/post-in-iframe-with-back-navigation.html [ Failure ]
 http/tests/loading/promote-img-preload-priority.html [ Failure ]
 
@@ -894,7 +884,6 @@ http/tests/mime/html-with-nosniff-html.html [ Skip ]
 http/tests/misc/authentication-redirect-3/authentication-sent-to-redirect-same-origin-with-location-credentials.html [ Failure ]
 http/tests/misc/link-rel-icon-beforeload.html [ Pass ]
 http/tests/misc/timer-vs-loading.html [ Skip ]
-http/tests/misc/willCacheResponse-delegate-callback.html [ Failure ]
 
 http/tests/model [ Skip ]
 
@@ -939,13 +928,9 @@ http/tests/resourceLoadStatistics/switch-session-on-navigation-to-prevalent-with
 # mac-wk2 and ios skip this flaky test
 http/tests/resourceLoadStatistics/user-interaction-only-reported-once-within-short-period-of-time.html [ Skip ] # Pass Failure
 
-http/tests/resourceLoadStatistics/website-data-removal-for-site-navigated-to-with-filtered-link-decoration-after-long-deletion.html [ Failure ]
 http/tests/resourceLoadStatistics/website-data-removal-for-site-navigated-to-with-link-decoration-js-cookie-checking.html [ Failure ]
-http/tests/resourceLoadStatistics/website-data-removal-for-site-navigated-to-with-unfiltered-link-decoration-after-short-deletion.html [ Failure ]
-http/tests/resourceLoadStatistics/website-data-removal-for-site-navigated-to-without-link-decoration.html [ Failure ]
 
 http/tests/resourceLoadStatistics/website-data-removal-for-site-without-user-interaction-js-cookie-checking.html [ Failure ]
-http/tests/resourceLoadStatistics/website-data-removal-for-site-without-user-interaction.html [ Failure ]
 
 http/tests/resourceLoadStatistics/only-accept-first-party-cookies-with-third-party-cookie-blocking.html [ Skip ] 
 http/tests/resourceLoadStatistics/only-partitioned-third-party-cookies.https.html [ Skip ]
@@ -1089,10 +1074,6 @@ http/tests/workers/service/basic-install-event-waitUntil-reject.html [ Skip ] # 
 
 webkit.org/b/206834 http/tests/workers/service/basic-timeout.https.html [ Pass Failure ]
 
-# Needs curl download support
-http/tests/workers/service/service-worker-download-async-delegates.https.html [ Failure ]
-http/tests/workers/service/service-worker-download.https.html [ Failure ]
-
 http/tests/workers/service/service-worker-download-octet-stream-nosniff.https.html [ Failure ]
 
 webkit.org/b/185254 http/tests/cache/network-error-during-revalidation.html [ DumpJSConsoleLogInStdErr ]
@@ -1159,17 +1140,13 @@ webkit.org/b/295047 imported/w3c/web-platform-tests/fetch/local-network-access/w
 webkit.org/b/295047 imported/w3c/web-platform-tests/fetch/local-network-access/webtransport.tentative.https.html [ Skip ]
 
 
-http/tests/lists/list-new-parent-no-sibling-append.html [ Failure ]
 
 
 
 http/tests/local/link-stylesheet-load-order-preload.html [ Failure ]
 http/tests/local/link-stylesheet-load-order.html [ Failure ]
 http/tests/workers/service/openwindow-from-notification-click.html [ Failure ]
-http/tests/workers/service/service-worker-download-body.https.html [ Failure ]
-http/tests/workers/service/service-worker-download-stream.https.html [ Failure ]
 
-http/wpt/service-workers/fetch-service-worker-preload-download.https.html [ Failure ]
 http/wpt/service-workers/fetch-service-worker-preload-download-through-direct-preload.https.html [ Failure ]
 http/wpt/service-workers/fetch-service-worker-preload-use-download-and-clone.https.html [ Failure ]
 http/wpt/service-workers/fetch-service-worker-preload-use-download.https.html [ Failure ]
@@ -1296,12 +1273,9 @@ compositing/shared-backing/top-layer/backing-sharing-split-by-fullscreen.html [ 
 
 css3/background/background-repeat-space-border.html [ ImageOnlyFailure ]
 
-fast/css/absolute-child-with-percent-height-inside-relative-parent.html [ Failure ]
 fast/css/draggable-region-parser.html [ Failure ]
 fast/css/font-face-multiple-ranges-for-unicode-range.html [ Failure ]
-fast/css/font-face-woff.html [ Failure ]
 fast/css/line-height-font-order.html [ Failure ]
-fast/css/min-width-with-spanned-cell-fixed.html [ Failure ]
 fast/css/visibility-hit-test.html [ Failure ]
 
 # https://bugs.webkit.org/show_bug.cgi?id=138025
@@ -1323,7 +1297,6 @@ css2.1/20110323/abspos-replaced-width-margin-000-ref.htm [ Failure ]
 
 css3/flexbox/button.html [ Failure ]
 
-webkit.org/b/84679 css3/zoom-coords.xhtml [ Failure ]
 
 css3/escape-dom-api.html [ Skip ]
 
@@ -1343,7 +1316,6 @@ webkit.org/b/149771 css3/font-variant-font-face-override.html [ Skip ]
 webkit.org/b/149774 css3/font-variant-petite-caps-synthesis.html [ Skip ]
 webkit.org/b/149774 css3/font-variant-small-caps-synthesis.html [ Skip ]
 
-fast/css/apple-system-colors.html [ Failure ]
 fast/css/paint-order-shadow.html [ ImageOnlyFailure ]
 
 # color-filters are off by default
@@ -1521,7 +1493,6 @@ editing/async-clipboard/clipboard-write-text-requires-user-gesture.html [ Pass ]
 editing/smart-lists/ [ Skip ]
 
 ###### Selection
-editing/selection/context-menu-text-selection-lookup.html [ Failure ]
 editing/selection/extend-selection-word.html [ Failure ]
 editing/selection/move-left-right.html [ Failure ]
 
@@ -1548,11 +1519,8 @@ webkit.org/b/239345 editing/execCommand/insert-ordered-list-and-delete.html [ Fa
 
 ###### Inserting
 # Windows does not implement setAutomaticLinkDetectionEnabled
-editing/inserting/typing-space-to-trigger-smart-link.html [ Failure ]
-editing/inserting/smart-quote-with-all-configurations.html [ Failure ]
 fast/events/input-event-insert-link.html [ Failure ]
 
-editing/inserting/caret-position.html [ Failure ]
 
 ###### Text Iterator
 # Plain text controller currently in Mac DumpRenderTree only.
@@ -1580,19 +1548,13 @@ editing/input/press-tab-during-ime-composition.html [ Failure ]
 editing/selection/shift-click-live-range.html [ Failure ]
 
 editing/deleting/delete-ligature-003.html [ Failure ]
-editing/deleting/smart-delete-paragraph-001.html [ Failure ]
-editing/deleting/smart-delete-paragraph-002.html [ Failure ]
-editing/deleting/smart-delete-paragraph-004.html [ Failure ]
-editing/deleting/smart-delete-paragraph-005.html [ Failure ]
 editing/editability/user-modify-read-only-in-editable-view.html [ Failure ]
 editing/editability/user-select-all-in-editable-view.html [ Failure ]
 editing/selection/4895428-1.html [ Failure ]
 editing/selection/4895428-4.html [ Failure ]
 editing/selection/after-line-break.html [ Failure ]
-editing/selection/select-out-of-editable.html [ Failure ]
 editing/selection/shift-click-includes-existing-selection.html [ Failure ]
 editing/selection/user-select-all-with-shift.html [ Failure ]
-editing/style/preserve-selection-direction.html [ Failure ]
 
 #//////////////////////////////////////////////////////////////////////////////////////////
 # html
@@ -1956,7 +1918,6 @@ fast/canvas/webgl/texImage2D-mse-flipY-false.html [ Skip ] # Timeout
 fast/canvas/webgl/texImage2D-mse-flipY-true.html [ Skip ] # Timeout
 fast/canvas/webgl/texImage2D-mse-in-dom-flipY-false.html [ Skip ] # Timeout
 fast/canvas/webgl/texImage2D-mse-in-dom-flipY-true.html [ Skip ] # Timeout
-fast/canvas/webgl/webgl-depth-texture.html [ Failure ]
 
 webgl/2.0.y/conformance/canvas/drawingbuffer-static-canvas-test.html [ Failure Pass ]
 webgl/2.0.y/conformance/glsl/bugs/loop-if-loop-gradient.html [ Skip ] # Flaky timeout if it runs with other tests
@@ -2588,8 +2549,6 @@ fast/events/attempt-scroll-with-no-scrollbars.html [ Failure ]
 fast/events/autoscroll-when-input-is-offscreen.html [ Skip ] # UIScript
 fast/events/autoscroll-with-software-keyboard.html [ Skip ] # UIScript
 fast/events/before-input-prevent-insert-replacement.html [ Skip ] # UIScript
-fast/events/click-focus-control.html [ Failure ]
-fast/events/clientXY-in-zoom-and-scroll.html [ Failure ]
 fast/events/context-activated-by-key-event.html [ Failure ]
 fast/events/dblclick-event-getModifierState.html [ Failure ]
 fast/events/domactivate-sets-underlying-click-event-as-handled.html [ Skip ] # File Upload Test
@@ -2597,16 +2556,13 @@ fast/events/fire-mousedown-while-pressing-mouse-button.html [ Failure ]
 fast/events/ime-composition-events-001.html [ Failure ]
 fast/events/ime-compositionend-on-selection-change.html [ Failure ]
 fast/events/input-event-insert-replacement.html [ Skip ] # UIScript
-fast/events/keyboardevent-code.html [ Failure ]
 fast/events/keydown-numpad-keys.html [ Failure ]
 fast/events/mouseover-button.html [ Failure ]
-fast/events/mouseup-from-button2.html [ Failure ]
 fast/events/option-tab.html [ Failure ]
 fast/events/popup-blocking-timers3.html [ Skip ] # Crash
 fast/events/popup-blocking-timers5.html [ Pass Failure ]
 fast/events/scroll-in-scaled-page-with-overflow-hidden.html [ Skip ] # Timeout
 fast/events/shadow-event-path-2.html [ Failure ]
-fast/events/shadow-event-path.html [ Failure ]
 fast/events/special-key-events-in-input-text.html [ Failure ]
 fast/events/wheel/continuous-platform-wheelevent-in-scrolling-div.html [ Failure ]
 fast/events/wheel/wheelevent-basic.html [ Failure ]
@@ -2622,11 +2578,9 @@ fast/text/emoji-overlap.html [ ImageOnlyFailure ]
 fast/text/emoji-style.html [ ImageOnlyFailure ]
 fast/text/emoji-variation-selector.html [ ImageOnlyFailure ]
 fast/text/emoji-with-joiner.html [ Failure ]
-fast/text/emphasis-overlap.html [ Failure ]
 fast/text/fallback-language-han-2.html [ ImageOnlyFailure ]
 fast/text/font-variations-feature-detection.html [ ImageOnlyFailure ]
 fast/text/hyphenate-avoid-orphaned-word.html [ Failure ]
-fast/text/international/cjk-segmentation.html [ Failure ]
 fast/text/international/system-language/declarative-language.html [ Failure ]
 fast/text/international/system-language/han-quotes.html [ ImageOnlyFailure ]
 fast/text/international/vertical-text-glyph-test.html [ Failure ]
@@ -2635,7 +2589,6 @@ fast/text/international/wrap-CJK-001.html [ Failure ]
 fast/text/justify-ideograph-complex.html [ Failure ]
 fast/text/justify-ideograph-simple.html [ Failure ]
 fast/text/justify-ideograph-vertical.html [ Failure ]
-fast/text/justify-nbsp.html [ Failure ]
 fast/text/line-break-with-locale.html [ ImageOnlyFailure ]
 fast/text/mark-matches-broken-line-rendering.html [ ImageOnlyFailure ]
 fast/text/mark-matches-overflow-clip.html [ Failure ]
@@ -2656,8 +2609,6 @@ fast/text/trak-optimizeLegibility.html [ ImageOnlyFailure ]
 fast/text/updateNewFont.html [ Failure ]
 fast/text/user-installed-fonts/disable.html [ ImageOnlyFailure ]
 fast/text/user-installed-fonts/system-ui.html [ ImageOnlyFailure ]
-fast/text/whitespace/023.html [ Failure ]
-fast/text/whitespace/029.html [ Failure ]
 fast/text/whitespace/tab-character-basics.html [ Failure ]
 fast/url/data-url-mediatype.html [ Failure ]
 fast/visual-viewport/rubberbanding-viewport-rects-extended-background.html [ Failure ]
@@ -2678,7 +2629,6 @@ editing/execCommand/indent-input-in-image-crash.html [ Failure ]
 
 fast/box-shadow/hidpi-box-shadow-inset-on-subpixel-position.html [ ImageOnlyFailure ]
 
-fast/js-promise/js-promise-invalid-context-access.html [ Failure ]
 
 # Fails on Win10, Passes on Win11
 fast/text/flag-codepoint.html [ ImageOnlyFailure Pass ]
@@ -2690,7 +2640,6 @@ fast/css3-text/font-synthesis.html [ ImageOnlyFailure ]
 
 fast/css3-text/css3-text-decoration/text-underline-position/underline-visual-overflow-with-subpixel-position.html [ Failure ]
 
-fast/dynamic/float-from-empty-line.html [ Failure ]
 
 imported/w3c/web-platform-tests/resource-timing/cross-origin-redirects.html [ Pass Failure ]
 imported/w3c/web-platform-tests/resource-timing/cross-origin-start-end-time-with-redirects.html [ Pass ]
@@ -4475,8 +4424,6 @@ css3/filters/filtered-compositing-descendant.html [ Skip ]
 # Needs triage
 #//////////////////////////////////////////////////////////////////////////////////////////
 
-fast/transforms/rotated-transform-affects-scrolling-1.html [ Failure ]
-fast/transforms/rotated-transform-affects-scrolling-2.html [ Failure ]
 
 fast/workers/worker-multi-startup.html [ Skip ] # Timeout
 
@@ -4571,10 +4518,6 @@ http/tests/inspector/target/pause-on-inline-debugger-statement.html [ Skip ]
 
 fast/canvas/image-buffer-backend-variants.html [ Skip ]
 
-fast/box-shadow/box-shadow-radius.html [ Failure ]
-fast/box-shadow/scaled-box-shadow.html [ Failure ]
-fast/reflections/reflection-masks-opacity.html [ Failure ]
-fast/reflections/reflection-masks.html [ Failure ]
 fast/text/ja-sans-serif.html [ ImageOnlyFailure ]
 fast/text/simple-line-hyphens-with-word-letter-spacing.html [ ImageOnlyFailure ]
 
@@ -4603,7 +4546,6 @@ imported/w3c/web-platform-tests/css/selectors/selectors-4/lang-020.html [ Pass ]
 
 fast/css/bidi-override-in-anonymous-block.html [ Failure ]
 
-fonts/font-cache-memory-pressure-crash.html [ Failure ]
 
 [ Release ] imported/w3c/web-platform-tests/scroll-animations/css/view-timeline-inset-animation.html [ Pass Failure ]
 imported/w3c/web-platform-tests/scroll-animations/css/view-timeline-lookup.html [ Pass Failure ]
@@ -4880,24 +4822,8 @@ http/wpt/fetch/local-network-access/address-space-overrides-apply-to-both-host-f
 http/wpt/fetch/local-network-access/document-address-space.html [ Failure ]
 imported/w3c/web-platform-tests/cookies/attributes/expires.html [ Failure ]
 imported/w3c/web-platform-tests/cookies/attributes/httponly-overwrite.https.window.html [ Failure ]
-imported/w3c/web-platform-tests/cookies/path/match-percent-encoded.https.window.html [ Failure ]
 imported/w3c/web-platform-tests/cookies/prefix/__host.explicit-path.https.window.html [ Failure ]
 imported/w3c/web-platform-tests/input-events/input-events-delete-selection.html [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-backspace.tentative.html [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Backspace,ol [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Backspace,ul [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Delete,ol [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-deleting-in-list-items.tentative.html?Delete,ul [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-deleting-range-across-editing-host-boundaries.tentative.html [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-during-and-after-dispatch.tentative.html [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-forwarddelete.tentative.html [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-joining-dl-element-and-another-list.tentative.html?Backspace [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-joining-dl-element-and-another-list.tentative.html?Delete [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-joining-dl-elements.tentative.html?Backspace [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-joining-dl-elements.tentative.html?Delete [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-non-collapsed-selection.tentative.html?Backspace [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-non-collapsed-selection.tentative.html?Delete [ Failure ]
-imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-non-collapsed-selection.tentative.html?TypingA [ Failure ]
 imported/w3c/web-platform-tests/input-events/input-events-typing.html [ Failure ]
 
 # Consistent text failure, in every run since build 101688
