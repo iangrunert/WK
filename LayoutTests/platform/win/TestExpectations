@@ -570,12 +570,6 @@ fast/text/fontface-setstatus-crash.html [ Skip ]
 # testRunner.dumpPolicyDelegateCallbacks is not a function
 loader/navigation-policy/should-open-external-urls [ Skip ]
 
-# TestRunner::closeIdleLocalStorageDatabases(double) not implemented
-storage/domstorage/localstorage/close-idle-localstorage-databases-immediately.html [ Skip ]
-
-# TestRunner::setStorageDatabaseIdleInterval(double) not implemented
-storage/domstorage/storage-close-database-on-idle.html [ Skip ]
-
 # testRunner.setStatisticsShouldDowngradeReferrer() is not supported
 http/tests/security/referrer-policy-header-empty.html [ Skip ]
 http/tests/security/referrer-policy-header-invalid.html [ Skip ]
@@ -717,15 +711,11 @@ webkit.org/b/264144 crypto/subtle/ecdsa-generate-export-jwk-key.html [ Failure P
 
 # Tests explicitly enabled.
 imported/w3c/web-platform-tests/WebCryptoAPI/import_export/ec_importKey.https.any.html [ Pass ]
-crypto/subtle/derive-bits-malformed-parameters.html [ Pass ]
-crypto/subtle/derive-key-malformed-parameters.html [ Pass ]
 crypto/subtle/ecdh-import-pkcs8-key-p256-validate-ecprivatekey-parameters-publickey.html [ Pass ]
 crypto/subtle/ecdh-import-pkcs8-key-p384-validate-ecprivatekey-parameters-publickey.html [ Pass ]
-crypto/subtle/ecdh-import-pkcs8-key-p521-validate-ecprivatekey-parameters-publickey.html [ Pass ]
 crypto/subtle/ecdh-import-spki-key-ecdh-identifier.html [ Pass ]
 crypto/subtle/ecdsa-import-pkcs8-key-p256-validate-ecprivatekey-parameters-publickey.html [ Pass ]
 crypto/subtle/ecdsa-import-pkcs8-key-p384-validate-ecprivatekey-parameters-publickey.html [ Pass ]
-crypto/subtle/ecdsa-import-pkcs8-key-p521-validate-ecprivatekey-parameters-publickey.html [ Pass ]
 crypto/subtle/rsa-pss-generate-export-key-jwk-sha1.html [ Pass ]
 crypto/subtle/rsa-pss-generate-export-key-jwk-sha256.html [ Pass ]
 crypto/subtle/rsa-pss-generate-export-key-jwk-sha384.html [ Pass ]
@@ -1055,8 +1045,6 @@ webkit.org/b/255748 [ Debug ] http/tests/security/navigate-when-restoring-cached
 webkit.org/b/255748 [ Debug ] http/tests/security/showModalDialog-sync-cross-origin-page-load2.html [ Skip ] # Crash
 
 http/tests/ssl/media-stream [ Skip ]
-
-[ Debug ] http/tests/storage/callbacks-are-called-in-correct-context.html [ Skip ]
 
 http/tests/subresource-integrity [ Skip ]
 http/tests/webarchive [ Skip ]
@@ -1868,7 +1856,6 @@ storage/indexeddb/cursor-request-cycle-private.html [ Skip ] # Slow
 storage/indexeddb/cursor-request-cycle.html [ Skip ] # Slow
 
 storage/indexeddb/shared-memory-structured-clone.html [ Skip ] # Timeout
-storage/indexeddb/structured-clone-image-data-display-p3.html [ Failure ]
 
 webkit.org/b/210046 storage/indexeddb/value-cursor-cycle.html [ Pass Failure ]
 
