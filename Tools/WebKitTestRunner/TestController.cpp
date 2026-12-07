@@ -616,6 +616,11 @@ void TestController::closeOtherPage(WKPageRef page, PlatformWebView* view)
     auto index = m_auxiliaryWebViews.findIf([view](auto& auxiliaryWebView) { return auxiliaryWebView.ptr() == view; });
     if (index != notFound)
         m_auxiliaryWebViews.removeAt(index);
+#if PLATFORM(WIN)
+    // Give the keyboard focus back to the main view, as it may have been held by the closed window.
+    if (m_mainWebView)
+        m_mainWebView->focus();
+#endif
 }
 
 PlatformWebView* TestController::viewForPage(WKPageRef page)
@@ -4955,7 +4960,13 @@ void TestController::platformCreateWebView(WKPageConfigurationRef configuration,
 
 UniqueRef<PlatformWebView> TestController::platformCreateOtherPage(PlatformWebView* parentView, WKPageConfigurationRef configuration, const TestOptions& options)
 {
-    return makeUniqueRef<PlatformWebView>(configuration, options);
+    auto view = makeUniqueRef<PlatformWebView>(configuration, options);
+#if PLATFORM(WIN)
+    // A Windows WebView is focused only while its HWND has the keyboard focus, and nothing else
+    // gives it to a window opened by the page, so focus and blur events never fire in it.
+    view->focus();
+#endif
+    return view;
 }
 
 unsigned TestController::imageCountInGeneralPasteboard() const

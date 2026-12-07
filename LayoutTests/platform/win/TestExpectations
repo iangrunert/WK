@@ -4807,8 +4807,6 @@ http/tests/broadcastchannel/postmessage-encodedvideochunk.html [ Failure ]
 http/tests/broadcastchannel/postmessage-imagebitmap.html [ Failure ]
 http/tests/broadcastchannel/postmessage-videoframe.html [ Failure ]
 http/tests/websocket/tests/hybi/websocket-blocked-sending-cookie-as-third-party-from-worker.html [ Failure ]
-imported/w3c/web-platform-tests/focus/focus-already-focused-iframe-deep-same-site.html [ Failure ]
-imported/w3c/web-platform-tests/focus/focus-already-focused-iframe-same-site.html [ Failure ]
 
 # Timeouts
 fast/canvas/offscreen-worker-unsafe-isPointInStroke-call.html [ Skip ] # Timeout
