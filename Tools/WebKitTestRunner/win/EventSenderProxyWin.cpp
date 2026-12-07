@@ -50,6 +50,43 @@ LRESULT EventSenderProxy::dispatchMessage(UINT message, WPARAM wParam, LPARAM lP
     return DispatchMessage(&msg);
 }
 
+static WPARAM mouseKeyStateForModifiers(WKEventModifiers wkModifiers)
+{
+    WPARAM keyState = 0;
+    if (wkModifiers & kWKEventModifiersShiftKey)
+        keyState |= MK_SHIFT;
+    if (wkModifiers & kWKEventModifiersControlKey)
+        keyState |= MK_CONTROL;
+    return keyState;
+}
+
+// Mouse messages carry Shift and Control in wParam, but WebKit reads Alt with GetKeyState(),
+// so it has to be set in the keyboard state while the message is dispatched.
+class AltKeyStateScope {
+public:
+    AltKeyStateScope(WKEventModifiers wkModifiers)
+        : m_needsAltKey(wkModifiers & kWKEventModifiersAltKey)
+    {
+        if (!m_needsAltKey)
+            return;
+        GetKeyboardState(m_savedKeyState);
+        BYTE newKeyState[256];
+        memcpy(newKeyState, m_savedKeyState, sizeof(newKeyState));
+        newKeyState[VK_MENU] = 0x80;
+        SetKeyboardState(newKeyState);
+    }
+
+    ~AltKeyStateScope()
+    {
+        if (m_needsAltKey)
+            SetKeyboardState(m_savedKeyState);
+    }
+
+private:
+    bool m_needsAltKey;
+    BYTE m_savedKeyState[256];
+};
+
 EventSenderProxy::EventSenderProxy(TestController* testController)
     : m_testController(testController)
     , m_leftMouseButtonDown(false)
@@ -83,8 +120,8 @@ void EventSenderProxy::mouseDown(unsigned button, WKEventModifiers wkModifiers, 
         messageType = WM_LBUTTONDOWN;
         break;
     }
-    WPARAM wparam = 0;
-    dispatchMessage(messageType, wparam, MAKELPARAM(positionInPoint().x, positionInPoint().y));
+    AltKeyStateScope altKeyStateScope(wkModifiers);
+    dispatchMessage(messageType, mouseKeyStateForModifiers(wkModifiers), MAKELPARAM(positionInPoint().x, positionInPoint().y));
     if (completionHandler)
         m_testController->doAfterProcessingAllPendingMouseEvents(WTF::move(completionHandler));
 }
@@ -111,8 +148,8 @@ void EventSenderProxy::mouseUp(unsigned button, WKEventModifiers wkModifiers, WK
         messageType = WM_LBUTTONUP;
         break;
     }
-    WPARAM wparam = 0;
-    dispatchMessage(messageType, wparam, MAKELPARAM(positionInPoint().x, positionInPoint().y));
+    AltKeyStateScope altKeyStateScope(wkModifiers);
+    dispatchMessage(messageType, mouseKeyStateForModifiers(wkModifiers), MAKELPARAM(positionInPoint().x, positionInPoint().y));
     if (completionHandler)
         m_testController->doAfterProcessingAllPendingMouseEvents(WTF::move(completionHandler));
 }

@@ -4967,9 +4967,6 @@ imported/w3c/web-platform-tests/largest-contentful-paint/observe-svg-data-uri-im
 
 # Pre-existing failures on Win-Tests-EWS, 2026-10-03
 
-# Consistent text failures, in every run
-fast/forms/select/listbox-multiple-shift-click-with-optgroup.html [ Failure ]
-
 # Flaky crashes
 webkit.org/b/326177 workers/weblock-manager-query-crash.html [ Skip ] # Flaky Crash
 
