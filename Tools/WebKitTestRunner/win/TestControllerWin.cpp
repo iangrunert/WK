@@ -65,13 +65,16 @@ static RunLoopResult runRunLoopUntil(bool& condition, HANDLE object, double time
         if (now > end)
             return TimedOut;
 
-        DWORD wait = end - now;
+        // RunLoop timers only fire from RunLoop::run() or RunLoop::cycle(), so poll them.
+        DWORD wait = std::min<DWORD>(end - now, 10);
         DWORD objectCount = object ? 1 : 0;
         const HANDLE* objects = object ? &object : 0;
 
         DWORD result = ::MsgWaitForMultipleObjectsEx(objectCount, objects, wait, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
-        if (result == WAIT_TIMEOUT)
-            return TimedOut;
+        if (result == WAIT_TIMEOUT) {
+            RunLoop::cycle();
+            continue;
+        }
 
         if (objectCount && result >= WAIT_OBJECT_0 && result < WAIT_OBJECT_0 + objectCount)
             return ObjectSignaled;
@@ -87,6 +90,7 @@ static RunLoopResult runRunLoopUntil(bool& condition, HANDLE object, double time
             ::TranslateMessage(&msg);
             ::DispatchMessageW(&msg);
         }
+        RunLoop::cycle();
     }
 
     return ConditionSatisfied;
