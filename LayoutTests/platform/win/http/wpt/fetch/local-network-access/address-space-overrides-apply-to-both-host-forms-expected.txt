@@ -1,0 +1,7 @@
+
+
+FAIL the local override applies to the literal address it is keyed on assert_equals: expected "local" but got "public"
+FAIL the local override applies to a hostname that resolves to that address assert_equals: expected "local" but got "public"
+PASS the public override applies to a hostname that resolves to that address
+FAIL a port with no override keeps the space its resolved address gives it assert_equals: expected "loopback" but got "public"
+

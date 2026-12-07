@@ -1,0 +1,5 @@
+Some text.^
+Not editable.
+
+FAIL compositionend reports the text left behind in the document when a composition is aborted assert_false: moving the selection out of the editable element should end the composition expected false got true
+

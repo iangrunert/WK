@@ -1,0 +1,10 @@
+
+Testing clicks on select1
+Failed to scroll down - scrollTop is 64: FAIL
+Failed to scroll up - scrollTop is 64: FAIL
+
+Testing clicks on select2
+Failed to scroll down - scrollTop is 64: FAIL
+Failed to scroll up - scrollTop is 64: FAIL
+
+

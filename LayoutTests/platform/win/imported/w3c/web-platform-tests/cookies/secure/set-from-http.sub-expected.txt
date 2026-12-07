@@ -1,0 +1,4 @@
+
+PASS 'secure' cookie not present in `document.cookie`
+FAIL 'secure' cookie not sent in HTTP request assert_equals: expected (undefined) undefined but got (string) "secure_from_nonsecure_http=1"
+

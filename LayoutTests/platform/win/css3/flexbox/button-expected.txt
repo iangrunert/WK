@@ -1,0 +1,38 @@
+layer at (0,0) size 800x600
+  RenderView at (0,0) size 800x600
+layer at (0,0) size 800x261
+  RenderBlock {HTML} at (0,0) size 800x261
+    RenderBody {BODY} at (8,8) size 784x245
+      RenderBlock (anonymous) at (0,0) size 784x36
+        RenderText {#text} at (0,0) size 778x36
+          text run at (0,0) width 410: "Test for empty buttons, which inherit from RenderFlexibleBox. "
+          text run at (409,0) width 369: "Empty <input> buttons should not collapse, which makes"
+          text run at (0,18) width 498: "them different from most flex boxes. Empty <button>s should collapse. Note "
+        RenderInline {A} at (497,18) size 76x18 [color=#0000EE]
+          RenderText {#text} at (497,18) size 76x18
+            text run at (497,18) width 76: "bug 110654"
+        RenderText {#text} at (572,18) size 5x18
+          text run at (572,18) width 5: "."
+      RenderBlock (anonymous) at (0,54) size 784x63
+        RenderText {#text} at (0,0) size 81x18
+          text run at (0,0) width 81: "Simple case."
+        RenderBR {BR} at (80,0) size 1x18
+        RenderButton {BUTTON} at (0,28) size 16x10 [color=#000000CC] [bgcolor=#C0C0C0] [border: (2px outset #C0C0C0)]
+        RenderBR {BR} at (16,18) size 0x18
+        RenderButton {INPUT} at (0,37) size 16x26 [color=#000000CC] [bgcolor=#C0C0C0] [border: (2px outset #C0C0C0)]
+        RenderBR {BR} at (16,43) size 0x18
+      RenderBlock (anonymous) at (0,134) size 784x111
+        RenderText {#text} at (0,0) size 745x36
+          text run at (0,0) width 745: "Empty <button> and <input type=button> with overflow: scroll;. The presence of the scrollbar should not shrink the"
+          text run at (0,18) width 45: "button."
+        RenderBR {BR} at (44,18) size 1x18
+        RenderBR {BR} at (31,36) size 0x18
+        RenderBR {BR} at (31,76) size 0x18
+layer at (8,52) size 784x2 clip at (0,0) size 0x0
+  RenderBlock {HR} at (0,44) size 784x2 [color=#808080] [border: (1px inset #808080)]
+layer at (8,133) size 784x2 clip at (0,0) size 0x0
+  RenderBlock {HR} at (0,124) size 784x3 [color=#808080] [border: (1px inset #808080)]
+layer at (8,189) size 31x24 clip at (10,191) size 12x5
+  RenderButton {BUTTON} at (0,46) size 31x25 [color=#000000CC] [bgcolor=#C0C0C0] [border: (2px outset #C0C0C0)]
+layer at (8,213) size 31x40 clip at (10,215) size 12x21
+  RenderButton {INPUT} at (0,70) size 31x41 [color=#000000CC] [bgcolor=#C0C0C0] [border: (2px outset #C0C0C0)]

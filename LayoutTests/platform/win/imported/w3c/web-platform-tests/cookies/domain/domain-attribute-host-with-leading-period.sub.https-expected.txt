@@ -1,0 +1,5 @@
+
+PASS Domain=.web-platform.test => available via `document.cookie`
+PASS Domain=.web-platform.test => sent with same-origin requests.
+PASS Domain=.web-platform.test => sent with subdomain requests.
+

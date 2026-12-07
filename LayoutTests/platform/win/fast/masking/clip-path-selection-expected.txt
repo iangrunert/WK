@@ -1,0 +1,13 @@
+PASS selection.toString() is ""
+PASS selection.toString() is 'was'
+PASS selection.toString() is ""
+PASS selection.toString() is 'was'
+FAIL selection.toString() should be . Was n.
+PASS selection.toString() is 'was'
+PASS selection.toString() is ""
+PASS selection.toString() is 'was'
+PASS successfullyParsed is true
+Some tests failed.
+
+TEST COMPLETE
+

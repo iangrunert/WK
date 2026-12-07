@@ -1,0 +1,10 @@
+FAIL element.offsetWidth should be 48. Was 66.
+FAIL element.offsetWidth should be 48. Was 66.
+FAIL element.offsetWidth should be 48. Was 66.
+FAIL element.offsetWidth should be 48. Was 66.
+FAIL element.offsetWidth should be 48. Was 66.
+FAIL element.offsetWidth should be 48. Was 66.
+PASS successfullyParsed is true
+
+TEST COMPLETE
+👱‍♂️ 👱🏻‍♂️ 👱🏼‍♂️ 👱🏽‍♂️ 👱🏾‍♂️ 👱🏿‍♂️

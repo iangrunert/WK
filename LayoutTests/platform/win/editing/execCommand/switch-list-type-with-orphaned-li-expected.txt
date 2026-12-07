@@ -1,0 +1,19 @@
+This tests switching multiple lists with an orphaned list child to an ordered list.
+| "\n"
+| <ol>
+|   <li>
+|     "<#selection-anchor>webkit"
+|   <li>
+|     "rocks"
+|   "\n    "
+|   <li>
+|     "because of"
+| "\n"
+| "\n"
+| "\n"
+| <ol>
+|   "\n    "
+|   <li>
+|     "you<#selection-focus>"
+|   "\n"
+| "\n"

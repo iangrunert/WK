@@ -1,0 +1,3 @@
+This tests whether the context menu is displayed on the menu key press.
+example.com
+

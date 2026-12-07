@@ -1,0 +1,3 @@
+
+FAIL navigator.getGamepads() does not log a console message promise_test: Unhandled rejection with value: object "TypeError: navigator.getGamepads is not a function. (In 'navigator.getGamepads()', 'navigator.getGamepads' is undefined)"
+
