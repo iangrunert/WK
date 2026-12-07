@@ -1,0 +1,5 @@
+
+
+FAIL An SVG with no natural dimensions throws assert_throws_dom: function "() => new VideoFrame(image, { timestamp: 0 })" threw object "ReferenceError: Can't find variable: VideoFrame" that is not a DOMException InvalidStateError: property "code" is equal to undefined, expected 11
+FAIL An SVG with a width and height of its own is usable promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: VideoFrame"
+

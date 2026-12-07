@@ -1,0 +1,230 @@
+This test runs the WebGL Test listed below in an iframe and reports PASS or FAIL.
+
+Test: ../../../../resources/webgl_test_files/conformance/textures/misc/png-image-types.html?webglVersion=2
+
+[ 0: PASS ] getError was expected value: NO_ERROR :
+[ 1: PASS ] should be 0,0,0,255
+[ 2: PASS ] getError was expected value: NO_ERROR :
+[ 3: PASS ] should be 0,0,0,255
+[ 4: PASS ] getError was expected value: NO_ERROR :
+[ 5: PASS ] should be 0,0,0,255
+[ 6: PASS ] getError was expected value: NO_ERROR :
+[ 7: PASS ] should be 0,0,0,255
+[ 8: PASS ] getError was expected value: NO_ERROR :
+[ 9: PASS ] should be 64,64,64,255
+[ 10: PASS ] getError was expected value: NO_ERROR :
+[ 11: PASS ] should be 64,64,64,255
+[ 12: PASS ] getError was expected value: NO_ERROR :
+[ 13: PASS ] should be 64,64,64,255
+[ 14: PASS ] getError was expected value: NO_ERROR :
+[ 15: PASS ] should be 64,64,64,255
+[ 16: PASS ] getError was expected value: NO_ERROR :
+[ 17: PASS ] should be 64,64,64,255
+[ 18: PASS ] getError was expected value: NO_ERROR :
+[ 19: PASS ] should be 64,64,64,255
+[ 20: PASS ] getError was expected value: NO_ERROR :
+[ 21: PASS ] should be 64,64,64,255
+[ 22: PASS ] getError was expected value: NO_ERROR :
+[ 23: PASS ] should be 64,64,64,255
+[ 24: PASS ] getError was expected value: NO_ERROR :
+[ 25: PASS ] should be 64,64,64,255
+[ 26: PASS ] getError was expected value: NO_ERROR :
+[ 27: PASS ] should be 64,64,64,255
+[ 28: PASS ] getError was expected value: NO_ERROR :
+[ 29: PASS ] should be 64,64,64,255
+[ 30: PASS ] getError was expected value: NO_ERROR :
+[ 31: PASS ] should be 64,64,64,255
+[ 32: PASS ] getError was expected value: NO_ERROR :
+[ 33: PASS ] should be 64,64,64,255
+[ 34: PASS ] getError was expected value: NO_ERROR :
+[ 35: PASS ] should be 64,64,64,255
+[ 36: PASS ] getError was expected value: NO_ERROR :
+[ 37: PASS ] should be 64,64,64,255
+[ 38: PASS ] getError was expected value: NO_ERROR :
+[ 39: PASS ] should be 64,64,64,255
+[ 40: PASS ] getError was expected value: NO_ERROR :
+[ 41: PASS ] should be 64,0,0,255
+[ 42: PASS ] getError was expected value: NO_ERROR :
+[ 43: PASS ] should be 64,0,0,255
+[ 44: PASS ] getError was expected value: NO_ERROR :
+[ 45: PASS ] should be 64,0,0,255
+[ 46: PASS ] getError was expected value: NO_ERROR :
+[ 47: PASS ] should be 64,0,0,255
+[ 48: PASS ] getError was expected value: NO_ERROR :
+[ 49: PASS ] should be 64,64,0,255
+[ 50: PASS ] getError was expected value: NO_ERROR :
+[ 51: PASS ] should be 64,64,0,255
+[ 52: PASS ] getError was expected value: NO_ERROR :
+[ 53: PASS ] should be 64,64,0,255
+[ 54: PASS ] getError was expected value: NO_ERROR :
+[ 55: PASS ] should be 64,64,0,255
+[ 56: PASS ] getError was expected value: NO_ERROR :
+[ 57: PASS ] should be 0,0,0,128
+[ 58: PASS ] getError was expected value: NO_ERROR :
+[ 59: PASS ] should be 0,0,0,128
+[ 60: PASS ] getError was expected value: NO_ERROR :
+[ 61: PASS ] should be 0,0,0,128
+[ 62: PASS ] getError was expected value: NO_ERROR :
+[ 63: PASS ] should be 0,0,0,128
+[ 64: PASS ] getError was expected value: NO_ERROR :
+[ 65: PASS ] should be 64,64,64,255
+[ 66: PASS ] getError was expected value: NO_ERROR :
+[ 67: PASS ] should be 64,64,64,255
+[ 68: PASS ] getError was expected value: NO_ERROR :
+[ 69: PASS ] should be 64,64,64,255
+[ 70: PASS ] getError was expected value: NO_ERROR :
+[ 71: PASS ] should be 64,64,64,255
+[ 72: PASS ] getError was expected value: NO_ERROR :
+[ 73: PASS ] should be 64,64,64,128
+[ 74: PASS ] getError was expected value: NO_ERROR :
+[ 75: PASS ] should be 64,64,64,128
+[ 76: PASS ] getError was expected value: NO_ERROR :
+[ 77: PASS ] should be 64,64,64,128
+[ 78: PASS ] getError was expected value: NO_ERROR :
+[ 79: PASS ] should be 64,64,64,128
+[ 80: PASS ] getError was expected value: NO_ERROR :
+[ 81: PASS ] should be 64,64,64,255
+[ 82: PASS ] getError was expected value: NO_ERROR :
+[ 83: PASS ] should be 64,64,64,255
+[ 84: PASS ] getError was expected value: NO_ERROR :
+[ 85: PASS ] should be 64,64,64,255
+[ 86: PASS ] getError was expected value: NO_ERROR :
+[ 87: PASS ] should be 64,64,64,255
+[ 88: PASS ] getError was expected value: NO_ERROR :
+[ 89: PASS ] should be 64,64,64,128
+[ 90: PASS ] getError was expected value: NO_ERROR :
+[ 91: PASS ] should be 64,64,64,128
+[ 92: PASS ] getError was expected value: NO_ERROR :
+[ 93: PASS ] should be 64,64,64,128
+[ 94: PASS ] getError was expected value: NO_ERROR :
+[ 95: PASS ] should be 64,64,64,128
+[ 96: PASS ] getError was expected value: NO_ERROR :
+[ 97: PASS ] should be 64,0,0,255
+[ 98: PASS ] getError was expected value: NO_ERROR :
+[ 99: PASS ] should be 64,0,0,255
+[ 100: PASS ] getError was expected value: NO_ERROR :
+[ 101: PASS ] should be 64,0,0,255
+[ 102: PASS ] getError was expected value: NO_ERROR :
+[ 103: PASS ] should be 64,0,0,255
+[ 104: PASS ] getError was expected value: NO_ERROR :
+[ 105: PASS ] should be 64,64,0,255
+[ 106: PASS ] getError was expected value: NO_ERROR :
+[ 107: PASS ] should be 64,64,0,255
+[ 108: PASS ] getError was expected value: NO_ERROR :
+[ 109: PASS ] should be 64,64,0,255
+[ 110: PASS ] getError was expected value: NO_ERROR :
+[ 111: PASS ] should be 64,64,0,255
+[ 112: PASS ] getError was expected value: NO_ERROR :
+[ 113: PASS ] should be 0,0,0,255
+[ 114: PASS ] getError was expected value: NO_ERROR :
+[ 115: PASS ] should be 0,0,0,255
+[ 116: PASS ] getError was expected value: NO_ERROR :
+[ 117: PASS ] should be 0,0,0,255
+[ 118: PASS ] getError was expected value: NO_ERROR :
+[ 119: PASS ] should be 0,0,0,255
+[ 120: PASS ] getError was expected value: NO_ERROR :
+[ 121: PASS ] should be 191,127,255,255
+[ 122: PASS ] getError was expected value: NO_ERROR :
+[ 123: PASS ] should be 191,127,255,255
+[ 124: PASS ] getError was expected value: NO_ERROR :
+[ 125: PASS ] should be 191,127,255,255
+[ 126: PASS ] getError was expected value: NO_ERROR :
+[ 127: PASS ] should be 191,127,255,255
+[ 128: PASS ] getError was expected value: NO_ERROR :
+[ 129: PASS ] should be 191,127,255,255
+[ 130: PASS ] getError was expected value: NO_ERROR :
+[ 131: PASS ] should be 191,127,255,255
+[ 132: PASS ] getError was expected value: NO_ERROR :
+[ 133: PASS ] should be 191,127,255,255
+[ 134: PASS ] getError was expected value: NO_ERROR :
+[ 135: PASS ] should be 191,127,255,255
+[ 136: PASS ] getError was expected value: NO_ERROR :
+[ 137: PASS ] should be 191,191,191,255
+[ 138: PASS ] getError was expected value: NO_ERROR :
+[ 139: PASS ] should be 191,191,191,255
+[ 140: PASS ] getError was expected value: NO_ERROR :
+[ 141: PASS ] should be 191,191,191,255
+[ 142: PASS ] getError was expected value: NO_ERROR :
+[ 143: PASS ] should be 191,191,191,255
+[ 144: PASS ] getError was expected value: NO_ERROR :
+[ 145: PASS ] should be 191,191,191,255
+[ 146: PASS ] getError was expected value: NO_ERROR :
+[ 147: PASS ] should be 191,191,191,255
+[ 148: PASS ] getError was expected value: NO_ERROR :
+[ 149: PASS ] should be 191,191,191,255
+[ 150: PASS ] getError was expected value: NO_ERROR :
+[ 151: PASS ] should be 191,191,191,255
+[ 152: PASS ] getError was expected value: NO_ERROR :
+[ 153: PASS ] should be 191,0,0,255
+[ 154: PASS ] getError was expected value: NO_ERROR :
+[ 155: PASS ] should be 191,0,0,255
+[ 156: PASS ] getError was expected value: NO_ERROR :
+[ 157: PASS ] should be 191,0,0,255
+[ 158: PASS ] getError was expected value: NO_ERROR :
+[ 159: PASS ] should be 191,0,0,255
+[ 160: PASS ] getError was expected value: NO_ERROR :
+[ 161: PASS ] should be 191,127,0,255
+[ 162: PASS ] getError was expected value: NO_ERROR :
+[ 163: PASS ] should be 191,127,0,255
+[ 164: PASS ] getError was expected value: NO_ERROR :
+[ 165: PASS ] should be 191,127,0,255
+[ 166: PASS ] getError was expected value: NO_ERROR :
+[ 167: PASS ] should be 191,127,0,255
+[ 168: PASS ] getError was expected value: NO_ERROR :
+[ 169: PASS ] should be 0,0,0,64
+[ 170: PASS ] getError was expected value: NO_ERROR :
+[ 171: PASS ] should be 0,0,0,64
+[ 172: PASS ] getError was expected value: NO_ERROR :
+[ 173: PASS ] should be 0,0,0,64
+[ 174: PASS ] getError was expected value: NO_ERROR :
+[ 175: PASS ] should be 0,0,0,64
+[ 176: PASS ] getError was expected value: NO_ERROR :
+[ 177: PASS ] should be 191,127,255,255
+[ 178: PASS ] getError was expected value: NO_ERROR :
+[ 179: PASS ] should be 191,127,255,255
+[ 180: PASS ] getError was expected value: NO_ERROR :
+[ 181: FAIL ] should be 191,127,255,255 at (0, 0) expected: 191,127,255,255 was 187,123,255,255
+[ 182: PASS ] getError was expected value: NO_ERROR :
+[ 183: FAIL ] should be 191,127,255,255 at (0, 0) expected: 191,127,255,255 was 187,123,255,255
+[ 184: PASS ] getError was expected value: NO_ERROR :
+[ 185: PASS ] should be 191,127,255,64
+[ 186: PASS ] getError was expected value: NO_ERROR :
+[ 187: PASS ] should be 191,127,255,64
+[ 188: PASS ] getError was expected value: NO_ERROR :
+[ 189: FAIL ] should be 191,127,255,64 at (0, 0) expected: 191,127,255,64 was 187,123,255,64
+[ 190: PASS ] getError was expected value: NO_ERROR :
+[ 191: FAIL ] should be 191,127,255,64 at (0, 0) expected: 191,127,255,64 was 187,123,255,64
+[ 192: PASS ] getError was expected value: NO_ERROR :
+[ 193: PASS ] should be 191,191,191,255
+[ 194: PASS ] getError was expected value: NO_ERROR :
+[ 195: PASS ] should be 191,191,191,255
+[ 196: PASS ] getError was expected value: NO_ERROR :
+[ 197: FAIL ] should be 191,191,191,255 at (0, 0) expected: 191,191,191,255 was 187,187,187,255
+[ 198: PASS ] getError was expected value: NO_ERROR :
+[ 199: FAIL ] should be 191,191,191,255 at (0, 0) expected: 191,191,191,255 was 187,187,187,255
+[ 200: PASS ] getError was expected value: NO_ERROR :
+[ 201: PASS ] should be 191,191,191,64
+[ 202: PASS ] getError was expected value: NO_ERROR :
+[ 203: PASS ] should be 191,191,191,64
+[ 204: PASS ] getError was expected value: NO_ERROR :
+[ 205: FAIL ] should be 191,191,191,64 at (0, 0) expected: 191,191,191,64 was 187,187,187,64
+[ 206: PASS ] getError was expected value: NO_ERROR :
+[ 207: FAIL ] should be 191,191,191,64 at (0, 0) expected: 191,191,191,64 was 187,187,187,64
+[ 208: PASS ] getError was expected value: NO_ERROR :
+[ 209: PASS ] should be 191,0,0,255
+[ 210: PASS ] getError was expected value: NO_ERROR :
+[ 211: PASS ] should be 191,0,0,255
+[ 212: PASS ] getError was expected value: NO_ERROR :
+[ 213: FAIL ] should be 191,0,0,255 at (0, 0) expected: 191,0,0,255 was 187,0,0,255
+[ 214: PASS ] getError was expected value: NO_ERROR :
+[ 215: FAIL ] should be 191,0,0,255 at (0, 0) expected: 191,0,0,255 was 187,0,0,255
+[ 216: PASS ] getError was expected value: NO_ERROR :
+[ 217: PASS ] should be 191,127,0,255
+[ 218: PASS ] getError was expected value: NO_ERROR :
+[ 219: PASS ] should be 191,127,0,255
+[ 220: PASS ] getError was expected value: NO_ERROR :
+[ 221: FAIL ] should be 191,127,0,255 at (0, 0) expected: 191,127,0,255 was 187,123,0,255
+[ 222: PASS ] getError was expected value: NO_ERROR :
+[ 223: FAIL ] should be 191,127,0,255 at (0, 0) expected: 191,127,0,255 was 187,123,0,255
+[ 224: PASS ] successfullyParsed is true
+[ FAIL ] 12 failures reported

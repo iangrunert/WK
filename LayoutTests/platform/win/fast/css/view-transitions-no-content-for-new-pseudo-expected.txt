@@ -1,0 +1,42 @@
+(GraphicsLayer
+  (anchor 0.00 0.00)
+  (bounds 800.00 600.00)
+  (usingTiledLayer 1)
+  (backgroundColor #FFFFFF)
+  (children 1
+    (GraphicsLayer
+      (preserves3D 1)
+      (children 1
+        (GraphicsLayer
+          (bounds 800.00 600.00)
+          (usingTiledLayer 1)
+          (children 1
+            (GraphicsLayer
+              (bounds 800.00 600.00)
+              (usingTiledLayer 1)
+              (children 2
+                (GraphicsLayer
+                  (bounds 800.00 600.00)
+                  (opacity 0.00)
+                  (usingTiledLayer 1)
+                )
+                (GraphicsLayer
+                  (bounds 800.00 600.00)
+                  (usingTiledLayer 1)
+                  (drawsContent 1)
+                  (children 1
+                    (GraphicsLayer
+                      (bounds 800.00 600.00)
+                      (usingTiledLayer 1)
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+)
+

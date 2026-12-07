@@ -1,0 +1,60 @@
+This tests mouse events sets the correct modifier key states.
+To manually test, turn on CapsLock and press Alt key and move the mosue cursor to the red box below, and then double click it.
+
+On success, you will see a series of "PASS" messages, followed by "TEST COMPLETE".
+
+
+PASS currentEvent.type is "mousedown"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS currentEvent.type is "mouseup"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS currentEvent.type is "click"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS currentEvent.type is "mousedown"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS currentEvent.type is "mouseup"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS currentEvent.type is "click"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS currentEvent.type is "dblclick"
+PASS currentEvent.getModifierState("Control") is false
+FAIL currentEvent.getModifierState("Alt") should be true. Was false.
+PASS currentEvent.getModifierState("Shift") is false
+PASS currentEvent.getModifierState("Meta") is false
+PASS currentEvent.getModifierState("AltGraph") is false
+FAIL currentEvent.getModifierState("CapsLock") should be true. Was false.
+PASS successfullyParsed is true
+Some tests failed.
+
+TEST COMPLETE
+

@@ -1,0 +1,112 @@
+This test runs the WebGL Test listed below in an iframe and reports PASS or FAIL.
+
+Test: ../../../resources/webgl_test_files/conformance2/glsl3/texture-bias.html?webglVersion=2
+
+[ 0: PASS ] getError was expected value: NO_ERROR :
+[ 1: PASS ] getError was expected value: NO_ERROR :
+[ 2: PASS ] getError was expected value: NO_ERROR :
+[ 3: PASS ] getError was expected value: NO_ERROR :
+[ 4: PASS ] getError was expected value: NO_ERROR :
+[ 5: PASS ] getError was expected value: NO_ERROR :
+[ 6: PASS ] getError was expected value: NO_ERROR :
+[ 7: PASS ] getError was expected value: NO_ERROR :
+[ 8: PASS ] getError was expected value: NO_ERROR :
+[ 9: PASS ] getError was expected value: NO_ERROR :
+[ 10: PASS ] getError was expected value: NO_ERROR :
+[ 11: PASS ] getError was expected value: NO_ERROR :
+[ 12: PASS ] getError was expected value: NO_ERROR :
+[ 13: PASS ] getError was expected value: NO_ERROR :
+[ 14: PASS ] getError was expected value: NO_ERROR :
+[ 15: PASS ] getError was expected value: NO_ERROR :
+[ 16: PASS ] should be: 1,1,1,1
+[ 17: PASS ] should be: 100,100,100,100
+[ 18: PASS ] should be: 1,1,1,1
+[ 19: PASS ] should be: 2,2,2,2
+[ 20: PASS ] should be: 101,101,101,101
+[ 21: PASS ] should be: 2,2,2,2
+[ 22: PASS ] should be: 3,3,3,3
+[ 23: PASS ] should be: 102,102,102,102
+[ 24: PASS ] should be: 3,3,3,3
+[ 25: FAIL ] should be: 3,3,3,3 at (3, 0) expected: 3,3,3,3 was 4,4,4,4
+[ 26: PASS ] should be: 103,103,103,103
+[ 27: PASS ] should be: 4,4,4,4
+[ 28: FAIL ] should be: 3,3,3,3 at (4, 0) expected: 3,3,3,3 was 5,5,5,5
+[ 29: PASS ] should be: 104,104,104,104
+[ 30: PASS ] should be: 5,5,5,5
+[ 31: FAIL ] should be: 3,3,3,3 at (5, 0) expected: 3,3,3,3 was 6,6,6,6
+[ 32: PASS ] should be: 105,105,105,105
+[ 33: PASS ] should be: 6,6,6,6
+[ 34: FAIL ] should be: 3,3,3,3 at (6, 0) expected: 3,3,3,3 was 7,7,7,7
+[ 35: PASS ] should be: 106,106,106,106
+[ 36: PASS ] should be: 7,7,7,7
+[ 37: FAIL ] should be: 3,3,3,3 at (7, 0) expected: 3,3,3,3 was 8,8,8,8
+[ 38: PASS ] should be: 107,107,107,107
+[ 39: PASS ] should be: 8,8,8,8
+[ 40: FAIL ] should be: 3,3,3,3 at (8, 0) expected: 3,3,3,3 was 9,9,9,9
+[ 41: PASS ] should be: 108,108,108,108
+[ 42: PASS ] should be: 9,9,9,9
+[ 43: FAIL ] should be: 3,3,3,3 at (9, 0) expected: 3,3,3,3 was 10,10,10,10
+[ 44: PASS ] should be: 109,109,109,109
+[ 45: PASS ] should be: 10,10,10,10
+[ 46: FAIL ] should be: 3,3,3,3 at (10, 0) expected: 3,3,3,3 was 11,11,11,11
+[ 47: PASS ] should be: 110,110,110,110
+[ 48: PASS ] should be: 11,11,11,11
+[ 49: FAIL ] should be: 3,3,3,3 at (11, 0) expected: 3,3,3,3 was 12,12,12,12
+[ 50: PASS ] should be: 111,111,111,111
+[ 51: PASS ] should be: 12,12,12,12
+[ 52: FAIL ] should be: 3,3,3,3 at (12, 0) expected: 3,3,3,3 was 13,13,13,13
+[ 53: PASS ] should be: 112,112,112,112
+[ 54: PASS ] should be: 13,13,13,13
+[ 55: FAIL ] should be: 3,3,3,3 at (13, 0) expected: 3,3,3,3 was 14,14,14,14
+[ 56: PASS ] should be: 113,113,113,113
+[ 57: PASS ] should be: 14,14,14,14
+[ 58: FAIL ] should be: 3,3,3,3 at (14, 0) expected: 3,3,3,3 was 15,15,15,15
+[ 59: PASS ] should be: 114,114,114,114
+[ 60: PASS ] should be: 15,15,15,15
+[ 61: PASS ] should be: 15,15,15,15
+[ 62: PASS ] should be: 100,100,100,100
+[ 63: PASS ] should be: 1,1,1,1
+[ 64: PASS ] should be: 14,14,14,14
+[ 65: PASS ] should be: 101,101,101,101
+[ 66: PASS ] should be: 2,2,2,2
+[ 67: PASS ] should be: 13,13,13,13
+[ 68: PASS ] should be: 102,102,102,102
+[ 69: PASS ] should be: 3,3,3,3
+[ 70: FAIL ] should be: 13,13,13,13 at (3, 0) expected: 13,13,13,13 was 12,12,12,12
+[ 71: PASS ] should be: 103,103,103,103
+[ 72: PASS ] should be: 4,4,4,4
+[ 73: FAIL ] should be: 13,13,13,13 at (4, 0) expected: 13,13,13,13 was 11,11,11,11
+[ 74: PASS ] should be: 104,104,104,104
+[ 75: PASS ] should be: 5,5,5,5
+[ 76: FAIL ] should be: 13,13,13,13 at (5, 0) expected: 13,13,13,13 was 10,10,10,10
+[ 77: PASS ] should be: 105,105,105,105
+[ 78: PASS ] should be: 6,6,6,6
+[ 79: FAIL ] should be: 13,13,13,13 at (6, 0) expected: 13,13,13,13 was 9,9,9,9
+[ 80: PASS ] should be: 106,106,106,106
+[ 81: PASS ] should be: 7,7,7,7
+[ 82: FAIL ] should be: 13,13,13,13 at (7, 0) expected: 13,13,13,13 was 8,8,8,8
+[ 83: PASS ] should be: 107,107,107,107
+[ 84: PASS ] should be: 8,8,8,8
+[ 85: FAIL ] should be: 13,13,13,13 at (8, 0) expected: 13,13,13,13 was 7,7,7,7
+[ 86: PASS ] should be: 108,108,108,108
+[ 87: PASS ] should be: 9,9,9,9
+[ 88: FAIL ] should be: 13,13,13,13 at (9, 0) expected: 13,13,13,13 was 6,6,6,6
+[ 89: PASS ] should be: 109,109,109,109
+[ 90: PASS ] should be: 10,10,10,10
+[ 91: FAIL ] should be: 13,13,13,13 at (10, 0) expected: 13,13,13,13 was 5,5,5,5
+[ 92: PASS ] should be: 110,110,110,110
+[ 93: PASS ] should be: 11,11,11,11
+[ 94: FAIL ] should be: 13,13,13,13 at (11, 0) expected: 13,13,13,13 was 4,4,4,4
+[ 95: PASS ] should be: 111,111,111,111
+[ 96: PASS ] should be: 12,12,12,12
+[ 97: FAIL ] should be: 13,13,13,13 at (12, 0) expected: 13,13,13,13 was 3,3,3,3
+[ 98: PASS ] should be: 112,112,112,112
+[ 99: PASS ] should be: 13,13,13,13
+[ 100: FAIL ] should be: 13,13,13,13 at (13, 0) expected: 13,13,13,13 was 2,2,2,2
+[ 101: PASS ] should be: 113,113,113,113
+[ 102: PASS ] should be: 14,14,14,14
+[ 103: FAIL ] should be: 13,13,13,13 at (14, 0) expected: 13,13,13,13 was 1,1,1,1
+[ 104: PASS ] should be: 114,114,114,114
+[ 105: PASS ] should be: 15,15,15,15
+[ 106: PASS ] successfullyParsed is true
+[ FAIL ] 24 failures reported

@@ -1,0 +1,8 @@
+CONSOLE MESSAGE: TypeError: testRunner.dumpResourceRequestPriorities is not a function. (In 'testRunner.dumpResourceRequestPriorities()', 'testRunner.dumpResourceRequestPriorities' is undefined)
+main frame - didFinishDocumentLoadForFrame
+main frame - didHandleOnloadEventsForFrame
+main frame - didFinishLoadForFrame
+PASS successfullyParsed is true
+
+TEST COMPLETE
+

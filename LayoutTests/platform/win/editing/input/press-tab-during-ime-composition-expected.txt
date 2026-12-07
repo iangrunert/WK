@@ -1,0 +1,14 @@
+CONSOLE MESSAGE: TypeError: textInputController.setInputMethodHandler is not a function. (In 'textInputController.setInputMethodHandler(function (event) {
+        if (event.characters[0] == '\t') {
+            textInputController.setMarkedText("\u4eca\u65e5", 0, 2);
+            return true;
+        }
+        return false;
+    })', 'textInputController.setInputMethodHandler' is undefined)
+This test ensures WebKit does not execute the default event handler of keydown when the user presses TAB key while IME composition is taking place.
+To test manually, type "kyo" using Japanese hiragana keyboard in the first text field, and press TAB key.
+WebKit should not move the focus to the second text field.
+
+First text field:
+Second text field:
+

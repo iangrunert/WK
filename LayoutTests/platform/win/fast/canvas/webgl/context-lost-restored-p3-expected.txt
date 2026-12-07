@@ -1,0 +1,19 @@
+CONSOLE MESSAGE: TypeError: undefined is not an object (evaluating 'extension.loseContext')
+Restored context should keep colorspace.
+
+On success, you will see a series of "PASS" messages, followed by "TEST COMPLETE".
+
+No drawingBufferColorSpace in gl
+
+Test losing and restoring a context.
+Test valid context
+PASS gl.isContextLost() is false
+PASS gl.getError() is gl.NO_ERROR
+FAIL gl.drawingBufferColorSpace should be display-p3 (of type string). Was undefined (of type undefined).
+
+FAIL Unexpected error: TypeError: undefined is not an object (evaluating 'extension.loseContext')
+FAIL successfullyParsed should be true. Was false.
+Some tests failed.
+
+TEST COMPLETE
+

@@ -1,0 +1,90 @@
+This test runs the WebGL Test listed below in an iframe and reports PASS or FAIL.
+
+Test: ../../../resources/webgl_test_files/conformance/context/premultiplyalpha-test.html?webglVersion=2
+
+[ 0: PASS ] gl.getContextAttributes().premultipliedAlpha is true
+[ 1: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 2: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 3: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 4: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 5: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 6: PASS ] should draw with 64,128,255,128
+[ 7: PASS ] gl.getContextAttributes().premultipliedAlpha is true
+[ 8: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 9: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 10: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 11: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 12: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 13: PASS ] should draw with 64,128,255,128
+[ 14: PASS ] gl.getContextAttributes().premultipliedAlpha is true
+[ 15: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 16: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 17: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 18: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 19: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 20: PASS ] should draw with 64,128,255,128
+[ 21: PASS ] gl.getContextAttributes().premultipliedAlpha is true
+[ 22: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 23: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 24: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 25: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 26: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 27: PASS ] should draw with 64,128,255,128
+[ 28: PASS ] gl.getContextAttributes().premultipliedAlpha is false
+[ 29: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 30: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 31: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 32: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 33: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 34: FAIL ] should draw with 255,192,128,1 at (0, 0) expected: 255,192,128,1 was 255,255,255,1
+[ 35: PASS ] gl.getContextAttributes().premultipliedAlpha is false
+[ 36: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 37: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 38: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 39: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 40: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 41: FAIL ] should draw with 255,192,128,1 at (0, 0) expected: 255,192,128,1 was 255,255,255,1
+[ 42: PASS ] gl.getContextAttributes().premultipliedAlpha is false
+[ 43: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 44: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 45: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 46: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 47: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 48: PASS ] should draw with 255,192,128,1
+[ 49: PASS ] gl.getContextAttributes().premultipliedAlpha is false
+[ 50: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 51: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 52: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 53: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 54: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 55: PASS ] should draw with 255,192,128,1
+[ 56: PASS ] gl.getContextAttributes().premultipliedAlpha is false
+[ 57: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 58: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 59: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 60: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 61: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 62: PASS ] should draw with 128,128,128,255
+[ 63: PASS ] gl.getContextAttributes().premultipliedAlpha is false
+[ 64: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 65: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 66: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 67: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 68: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 69: PASS ] should draw with 128,128,128,255
+[ 70: PASS ] gl.getContextAttributes().premultipliedAlpha is true
+[ 71: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 72: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 73: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 74: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 75: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 76: PASS ] should draw with 128,128,128,255
+[ 77: PASS ] gl.getContextAttributes().premultipliedAlpha is true
+[ 78: PASS ] gl.getContextAttributes().preserveDrawingBuffer is true
+[ 79: PASS ] getError was expected value: NO_ERROR : Should be no errors from setup.
+[ 80: PASS ] getError was expected value: NO_ERROR : Should be no errors from drawing.
+[ 81: PASS ] getError was expected value: NO_ERROR : Should be no errors from creating copy.
+[ 82: PASS ] getError was expected value: NO_ERROR : Should be no errors from 2nd drawing.
+[ 83: PASS ] should draw with 128,128,128,255
+[ 84: PASS ] successfullyParsed is true
+[ FAIL ] 2 failures reported
