@@ -745,8 +745,8 @@ crypto/subtle/rsa-pss-import-pkcs8-key.html [ Pass ]
 crypto/subtle/rsa-pss-import-spki-key.html [ Pass ]
 crypto/subtle/rsa-pss-import-spki-key-empty-usages.html [ Pass ]
 
-# Large salt should be supported.
-crypto/subtle/rsa-pss-import-key-sign-large-salt.html [ Failure ]
+# OpenSSL accepts salt lengths larger than the hash size, as WebCrypto allows. The platform/win baseline records this.
+crypto/subtle/rsa-pss-import-key-sign-large-salt.html [ Pass ]
 
 # https://bugs.webkit.org/show_bug.cgi?id=221569
 crypto/crypto-random-values-oom.html [ Skip ]
