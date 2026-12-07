@@ -701,20 +701,6 @@ webkit.org/b/221445 fast/text/international/system-language/jp-circled.html [ Sk
 # crypto
 #//////////////////////////////////////////////////////////////////////////////////////////
 
-# Flaky tests. Encoded length of generated keys can be shorter than test expectations.
-crypto/subtle/ecdh-generate-export-key-pkcs8-p256.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-pkcs8-p384.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-pkcs8-p521.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-spki-p256.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-spki-p384.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-spki-p521.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-raw-p256.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-raw-p384.html [ Failure Pass ]
-crypto/subtle/ecdh-generate-export-key-raw-p521.html [ Failure Pass ]
-
-webkit.org/b/264144 crypto/subtle/ecdsa-generate-export-key-pkcs8.html [ Failure Pass ]
-webkit.org/b/264144 crypto/subtle/ecdsa-generate-export-jwk-key.html [ Failure Pass ]
-
 # Tests explicitly enabled.
 imported/w3c/web-platform-tests/WebCryptoAPI/import_export/ec_importKey.https.any.html [ Pass ]
 crypto/subtle/derive-bits-malformed-parameters.html [ Pass ]
@@ -1869,10 +1855,6 @@ storage/indexeddb/cursor-request-cycle.html [ Skip ] # Slow
 
 storage/indexeddb/shared-memory-structured-clone.html [ Skip ] # Timeout
 storage/indexeddb/structured-clone-image-data-display-p3.html [ Failure ]
-
-webkit.org/b/210046 storage/indexeddb/value-cursor-cycle.html [ Pass Failure ]
-
-webkit.org/b/210517 storage/indexeddb/result-request-cycle.html [ Pass Failure ]
 
 # WPT diff failures that need more investigation
 imported/w3c/web-platform-tests/cookies/domain/domain-attribute-host-with-leading-period.sub.https.html [ Failure ]
@@ -4620,8 +4602,6 @@ fast/text/tatechuyoko.html [ Pass Failure ]
 
 http/tests/workers/service/indexeddb-cryptokey-put-get.https.html [ Skip ] # Timeout
 
-
-storage/indexeddb/connection-leak.html [ Failure Pass ]
 
 fast/text/font-load-data-partitioned-alphabet.html [ Failure ]
 
