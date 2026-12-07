@@ -46,6 +46,13 @@ if (CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
     # CMAKE_RC_FLAGS provides include paths for llvm-rc's clang-cl preprocessing step.
     find_program(HOST_NINJA_EXECUTABLE NAMES ninja ninja-build REQUIRED)
     set(VCPKG_CMAKE_CONFIGURE_OPTIONS -DCMAKE_MAKE_PROGRAM=${HOST_NINJA_EXECUTABLE} -DCMAKE_AR=/usr/bin/llvm-lib-20 -DCMAKE_LINKER=/usr/bin/lld-link-20 -DCMAKE_MT=/usr/bin/llvm-mt-20 -DCMAKE_RC_COMPILER=/usr/bin/llvm-rc-20 "-DCMAKE_RC_FLAGS=-I ${CRT_INC} -I ${SDK_INC}/ucrt -I ${SDK_INC}/um -I ${SDK_INC}/shared")
+
+    # Clang 23 ships an <endian.h>, so LibreSSL's configure check finds one, but on
+    # Windows its compat header then defines neither its own byte-order macros nor
+    # includes the found header. Native builds use cl.exe and are unaffected.
+    if (PORT STREQUAL "libressl")
+        list(APPEND VCPKG_CMAKE_CONFIGURE_OPTIONS -DHAVE_ENDIAN_H=OFF)
+    endif ()
 else ()
     set(ENV{CC} cl.exe)
     set(ENV{CXX} cl.exe)
