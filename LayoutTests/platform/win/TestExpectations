@@ -4859,8 +4859,6 @@ compositing/geometry/composited-bounds-single-axis-clip-taller-than-document.htm
 compositing/geometry/composited-bounds-with-single-axis-clip.html [ Failure ]
 editing/input/compositionend-after-clicking-outside-editable.html [ Failure ]
 editing/input/compositionend-data-after-aborting-composition.html [ Failure ]
-fast/dom/navigator-detached-no-crash.html [ Failure ]
-fast/quirks/active-quirks-by-domain.html [ Failure ]
 imported/w3c/web-platform-tests/css/selectors/invalidation/media-loading-pseudo-classes-in-has.sub.html [ Failure ]
 
 # Consistent timeouts, in every run
@@ -4876,14 +4874,10 @@ http/wpt/web-locks/lock-name-length-restriction.https.html [ Skip ] # Flaky Cras
 
 # Consistent text failures, in every run
 compositing/layer-creation/no-compositing-for-overlapping-negative-z-siblings.html [ Failure ]
-fast/forms/select/base/select-multiple-picker-keyboard.html [ Failure ]
 http/tests/resourceLoadStatistics/operating-dates-all-but-cookies-removed-short-frequency-with-user-interaction-7-days-ago.html [ Failure ]
 http/tests/resourceLoadStatistics/operating-dates-all-but-cookies-removed-with-user-interaction-30-days-ago.html [ Failure ]
 http/wpt/fetch/local-network-access/address-space-overrides-apply-to-both-host-forms.html [ Failure ]
 http/wpt/fetch/local-network-access/document-address-space.html [ Failure ]
-imported/w3c/web-platform-tests/audio-session/audiosession-default-values.https.html [ Failure ]
-imported/w3c/web-platform-tests/audio-session/audiosession-type-setter.https.html [ Failure ]
-imported/w3c/web-platform-tests/audio-session/idlharness.window.html [ Failure ]
 imported/w3c/web-platform-tests/cookies/attributes/expires.html [ Failure ]
 imported/w3c/web-platform-tests/cookies/attributes/httponly-overwrite.https.window.html [ Failure ]
 imported/w3c/web-platform-tests/cookies/path/match-percent-encoded.https.window.html [ Failure ]
@@ -4905,7 +4899,6 @@ imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-non-
 imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-non-collapsed-selection.tentative.html?Delete [ Failure ]
 imported/w3c/web-platform-tests/input-events/input-events-get-target-ranges-non-collapsed-selection.tentative.html?TypingA [ Failure ]
 imported/w3c/web-platform-tests/input-events/input-events-typing.html [ Failure ]
-imported/w3c/web-platform-tests/xml/xml-bom.html [ Failure ]
 
 # Consistent text failure, in every run since build 101688
 compositing/backing/backing-store-attachment-animating-pseudo-element-outside-viewport.html [ Failure ]
