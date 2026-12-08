@@ -2,23 +2,64 @@
 <html>
 <body>
 <script>
-if (window.testRunner)
+// A nested rule's CSSOM wrapper must not keep a dangling parentRule pointer after its parent
+// CSSStyleRule is destroyed. The JS garbage collector scans the stack and registers conservatively,
+// so the parent's wrappers are created in a helper function and every collection runs from a fresh
+// task, once the stack that held them has unwound.
+if (window.testRunner) {
     testRunner.dumpAsText();
+    testRunner.waitUntilDone();
+}
 
-const style = document.createElement("style");
-document.head.appendChild(style);
-const sheet = style.sheet;
-sheet.insertRule(".outer { color: red; & .nested { color: blue; } }", 0);
+let nestedRules;
+let nested;
 
-let nestedRules = sheet.cssRules[0].cssRules;
-sheet.deleteRule(0);
-GCController.collect();
+function nextTask()
+{
+    return new Promise(resolve => setTimeout(resolve, 0));
+}
 
-const nested = nestedRules[0];
-nestedRules = null;
-GCController.collect();
+async function collectGarbage()
+{
+    for (let i = 0; i < 3; ++i) {
+        await nextTask();
+        GCController.collect();
+    }
+}
 
-document.write(nested.parentRule === null ? "PASS" : "FAIL: parentRule is " + nested.parentRule);
+function createDetachedNestedRuleList()
+{
+    const style = document.createElement("style");
+    document.head.appendChild(style);
+    const sheet = style.sheet;
+    sheet.insertRule(".outer { color: red; & .nested { color: blue; } }", 0);
+    const rules = sheet.cssRules[0].cssRules;
+    sheet.deleteRule(0);
+    return rules;
+}
+
+function takeNestedRule()
+{
+    nested = nestedRules[0];
+    nestedRules = null;
+}
+
+async function runTest()
+{
+    nestedRules = createDetachedNestedRuleList();
+    // Collect the parent rule's wrapper while nothing refers to it. From now on, only the
+    // nested rule list keeps the parent rule alive.
+    await collectGarbage();
+
+    takeNestedRule();
+    await collectGarbage();
+
+    document.body.textContent = nested.parentRule === null ? "PASS" : "FAIL: parentRule is " + nested.parentRule;
+    if (window.testRunner)
+        testRunner.notifyDone();
+}
+
+runTest();
 </script>
 </body>
 </html>
