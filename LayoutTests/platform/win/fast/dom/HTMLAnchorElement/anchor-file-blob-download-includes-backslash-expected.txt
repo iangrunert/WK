@@ -1,0 +1,7 @@
+Download started.
+Downloading URL with suggested filename "*\\\\.png"
+Download failed.
+Failed: WebKitErrorDomain, code=302, description=Load request cancelled
+The suggested filename above should be "*.png" and the download should succeed.
+
+File backed blob URL

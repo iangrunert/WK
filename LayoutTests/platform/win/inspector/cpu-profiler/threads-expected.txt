@@ -1,0 +1,18 @@
+Tests that CPUProfiler tracking events include per-Thread CPU usage.
+
+
+== Running test suite: CPUProfiler.Threads
+-- Running test case: CPUProfiler.Threads
+CPUProfiler.trackingStart
+PASS: Should have a timestamp when starting.
+CPUProfiler.trackingUpdate
+PASS: Should have an event object.
+PASS: Event should have a timestamp.
+PASS: Event should have a usage.
+PASS: usage should be greater than or equal to zero.
+FAIL: Event should have threads.
+    Expected: truthy
+    Actual: false
+!! EXCEPTION: undefined is not an object (evaluating 'thread of threads')
+Stack Trace: #0: (anonymous) (@)
+

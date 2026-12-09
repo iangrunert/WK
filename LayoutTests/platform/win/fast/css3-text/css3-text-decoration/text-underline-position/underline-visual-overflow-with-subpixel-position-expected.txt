@@ -1,0 +1,7 @@
+FAIL repaintRects.indexOf('8 8 36 13') should not be -1.
+FAIL repaintRects.indexOf('8 20 36 13') should not be -1.
+PASS successfullyParsed is true
+
+TEST COMPLETE
+foobar
+foobar

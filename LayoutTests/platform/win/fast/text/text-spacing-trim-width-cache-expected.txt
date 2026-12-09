@@ -1,0 +1,3 @@
+
+FAIL text-spacing-trim: space-all and trim-all measure independently once widths are cached assert_not_equals: text-spacing-trim changes the width got disallowed value 100
+

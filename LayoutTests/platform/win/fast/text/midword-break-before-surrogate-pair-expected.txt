@@ -3,7 +3,7 @@ layer at (0,0) size 800x600
 layer at (0,0) size 800x600
   RenderBlock {HTML} at (0,0) size 800x600
     RenderBody {BODY} at (8,8) size 784x584
-      RenderBlock {DIV} at (0,0) size 186x90 [border: (3px solid #0000FF)]
-        RenderText {#text} at (3,4) size 169x82
-          text run at (3,4) width 169: "\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}"
-          text run at (3,46) width 113: "\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}"
+      RenderBlock {DIV} at (0,0) size 186x102 [border: (3px solid #0000FF)]
+        RenderText {#text} at (3,10) size 172x88
+          text run at (3,10) width 172: "\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}\x{D834}\x{DD10}"
+          text run at (3,58) width 43: "\x{D834}\x{DD10}\x{D834}\x{DD10}"

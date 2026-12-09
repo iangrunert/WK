@@ -1,0 +1,6 @@
+
+
+FAIL oriented promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: VideoFrame"
+FAIL notOriented promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: VideoFrame"
+FAIL dense promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: VideoFrame"
+

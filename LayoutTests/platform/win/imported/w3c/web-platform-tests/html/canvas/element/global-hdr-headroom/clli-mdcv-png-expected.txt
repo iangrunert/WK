@@ -1,0 +1,6 @@
+
+FAIL No CLLI or MDCV promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: OffscreenCanvas"
+FAIL CLLI 100, MDCV 5000 promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: OffscreenCanvas"
+FAIL CLLI 500 promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: OffscreenCanvas"
+FAIL MDCV 5000 promise_test: Unhandled rejection with value: object "ReferenceError: Can't find variable: OffscreenCanvas"
+
