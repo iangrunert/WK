@@ -302,18 +302,27 @@ function(_webkit_add_windows_modulemap_overlay)
     # Both variables usually end in a separator; APPEND doesn't double it.
     cmake_path(APPEND _swift_sdkroot usr share vcruntime.modulemap OUTPUT_VARIABLE _sdk_vcruntime_mm)
     cmake_path(APPEND _swift_sdkroot usr share winsdk_um.modulemap OUTPUT_VARIABLE _sdk_winsdk_mm)
+    cmake_path(APPEND _swift_sdkroot usr share shared.modulemap OUTPUT_VARIABLE _sdk_shared_mm)
     cmake_path(APPEND _vc_tools_dir include OUTPUT_VARIABLE _msvc_include_dir)
     if (_swift_sdkroot AND _vc_tools_dir AND EXISTS "${_sdk_vcruntime_mm}")
         # Newer Swift SDKs have no winsdk_um.modulemap; they split it into um.modulemap and shared.modulemap.
         set(_winsdk_mm_args)
         if (EXISTS "${_sdk_winsdk_mm}")
             set(_winsdk_mm_args --winsdk-modulemap "${_sdk_winsdk_mm}")
+        elseif (EXISTS "${_sdk_shared_mm}")
+            set(_winsdk_mm_args --winsdk-modulemap "${_sdk_shared_mm}")
         endif ()
         # CONFIGURE_DEPENDS ensures this is rerun if VC changes its header set
         # (subject to some known limitations of that cmake feature)
         file(GLOB _msvc_internal_headers CONFIGURE_DEPENDS # NOLINT
             RELATIVE "${_msvc_include_dir}"
             "${_msvc_include_dir}/__msvc_*.hpp")
+        # With libc++ the MSVC STL isn't used, and Swift leaves its `std` module out of vcruntime.modulemap, so
+        # only the WinSDK module map might need amending.
+        if (WIN_LIBCXX_DIR)
+            list(APPEND _winsdk_mm_args --libcxx)
+            set(_msvc_internal_headers)
+        endif ()
         execute_process(
             COMMAND "${Python_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/Tools/Scripts/swift/generate-windows-modulemap-overlay.py"
                 --vcruntime-modulemap "${_sdk_vcruntime_mm}"

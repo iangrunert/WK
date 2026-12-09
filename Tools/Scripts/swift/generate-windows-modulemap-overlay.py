@@ -40,7 +40,7 @@ import sys
 #
 # winsdk_um.modulemap, since Swift 6.4, declares <sdkddkver.h> in a WinSDK submodule
 # but still not <windef.h>. (Newer toolchains split it into um.modulemap and
-# shared.modulemap; this leaves those alone.) <windows.h> isn't modular either, and includes
+# shared.modulemap, and shared.modulemap has the same gap.) <windows.h> isn't modular either, and includes
 # <sdkddkver.h> before <windef.h>, so a module that includes <windows.h> loads the
 # WinSDK module before <windows.h> gets to <windef.h>. WinSDK's own build has
 # included <windef.h> already, and as it is `#pragma once`, clang skips it, so its
@@ -73,7 +73,10 @@ PRIVATE_MODULE_RE = re.compile(
 
 WINSDK_MODULE_RE = re.compile(r'^module WinSDK\b[^\n{]*\{', re.MULTILINE)
 
-WINDEF_HEADER = '../shared/windef.h'
+# winsdk_um.modulemap is mounted over the Windows SDK's um directory, shared.modulemap
+# over the directory above it.
+WINDEF_HEADERS = {'shared.modulemap': 'shared/windef.h'}
+DEFAULT_WINDEF_HEADER = '../shared/windef.h'
 
 
 def declared_headers(modulemap_text):
@@ -103,7 +106,7 @@ def amend_vcruntime_modulemap(modulemap_text, headers):
     return modulemap_text[:insertion_point] + additions + modulemap_text[insertion_point:], missing
 
 
-def amend_winsdk_modulemap(modulemap_text):
+def amend_winsdk_modulemap(modulemap_text, windef_header=DEFAULT_WINDEF_HEADER):
     # Nothing to do if the SDK declares <windef.h> itself, or if it doesn't declare
     # <sdkddkver.h>, in which case <windows.h> doesn't load WinSDK before <windef.h>.
     already_declared = {os.path.basename(h).lower() for h in declared_headers(modulemap_text)}
@@ -127,8 +130,8 @@ def amend_winsdk_modulemap(modulemap_text):
     else:
         raise ValueError("could not find the end of the `module WinSDK` block")
 
-    addition = '\n  module WinDef {\n    header "%s"\n    export *\n  }\n' % WINDEF_HEADER
-    return modulemap_text[:index] + addition + modulemap_text[index:], [WINDEF_HEADER]
+    addition = '\n  module WinDef {\n    header "%s"\n    export *\n  }\n' % windef_header
+    return modulemap_text[:index] + addition + modulemap_text[index:], [windef_header]
 
 
 def write_if_changed(path, contents):
@@ -167,7 +170,9 @@ def main(argv):
     parser.add_argument('--vcruntime-modulemap', required=True,
                         help='the Swift SDK\'s usr/share/vcruntime.modulemap')
     parser.add_argument('--winsdk-modulemap',
-                        help='the Swift SDK\'s usr/share/winsdk_um.modulemap, if it has one')
+                        help='the Swift SDK\'s usr/share/winsdk_um.modulemap, or its shared.modulemap if it has no winsdk_um.modulemap')
+    parser.add_argument('--libcxx', action='store_true',
+                        help='C++ uses libc++, so the MSVC STL\'s `std` module, which vcruntime.modulemap declares, is unused')
     parser.add_argument('--msvc-include-dir', required=True,
                         help='the MSVC include directory to mount the amended vcruntime.modulemap over')
     parser.add_argument('--output-dir', required=True,
@@ -176,15 +181,18 @@ def main(argv):
                         help='__msvc_*.hpp header names, relative to --msvc-include-dir')
     args = parser.parse_args(argv[1:])
 
-    if not args.headers:
+    if not args.headers and not args.libcxx:
         raise ValueError('no __msvc_*.hpp headers found in %s' % args.msvc_include_dir)
 
-    with open(args.vcruntime_modulemap, 'r') as f:
-        vcruntime, vcruntime_added = amend_vcruntime_modulemap(f.read(), args.headers)
+    vcruntime, vcruntime_added = None, []
+    if not args.libcxx:
+        with open(args.vcruntime_modulemap, 'r') as f:
+            vcruntime, vcruntime_added = amend_vcruntime_modulemap(f.read(), args.headers)
     winsdk, winsdk_added = None, []
     if args.winsdk_modulemap:
         with open(args.winsdk_modulemap, 'r') as f:
-            winsdk, winsdk_added = amend_winsdk_modulemap(f.read())
+            name = os.path.basename(args.winsdk_modulemap).lower()
+            winsdk, winsdk_added = amend_winsdk_modulemap(f.read(), WINDEF_HEADERS.get(name, DEFAULT_WINDEF_HEADER))
 
     if not vcruntime_added and not winsdk_added:
         print('no module map needs amending', file=sys.stderr)
@@ -198,7 +206,7 @@ def main(argv):
         wrote |= write_if_changed(path, vcruntime)
         mounts += [(os.path.join(args.msvc_include_dir, 'module.modulemap'), path), (args.vcruntime_modulemap, path)]
     if winsdk_added:
-        path = os.path.join(args.output_dir, 'winsdk_um.modulemap')
+        path = os.path.join(args.output_dir, os.path.basename(args.winsdk_modulemap))
         wrote |= write_if_changed(path, winsdk)
         mounts.append((args.winsdk_modulemap, path))
 

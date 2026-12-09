@@ -1345,7 +1345,7 @@ inline bool equalIgnoringNullity(StringView a, StringView b)
     return equal(a, b);
 }
 
-inline bool hasUnpairedSurrogate(StringView string)
+inline bool hasUnpairedSurrogate(NOESCAPE_FOR_SWIFT StringView string)
 {
     return !string.is8Bit() && !isWellFormedUTF16(string.span16());
 }

@@ -353,6 +353,10 @@ if (NOT HAS_RUN_WEBKIT_COMMON)
         include(WebKitAdditions)
     endif ()
 
+    if (WIN32)
+        include(WebKitLibcxxWin)
+    endif ()
+
     include(OptionsCommon)
     include(Options${PORT})
 

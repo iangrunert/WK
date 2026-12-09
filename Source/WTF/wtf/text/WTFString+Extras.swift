@@ -68,13 +68,16 @@ extension Swift.String {
             return nil
         }
 
-        let bytes = strict ? Optional(fromCxx: WTF.strictUTF8Bytes(WTF.StringView(string))) : WTF.utf8Bytes(WTF.StringView(string))
-        guard let bytes else {
+        // Not strictUTF8Bytes(): with libc++ 23, Swift can't use the std::optional it returns. std::optional's
+        // observers are inherited from a base class that Swift can't import, as its union makes it neither
+        // copyable nor movable.
+        if strict && WTF.hasUnpairedSurrogate(WTF.StringView(string)) {
             throw .Invalid
         }
+        let bytes = WTF.utf8Bytes(WTF.StringView(string))
 
         #if compiler(>=6.4) && (HAVE_SWIFT_STDLIB_6_2 || !WTF_PLATFORM_COCOA)
-        // strictUTF8Bytes() and utf8Bytes() only make valid UTF-8.
+        // utf8Bytes() only makes valid UTF-8.
         // swift-format-ignore: NeverUseForceTry
         self = try! Swift.String(copying: UTF8Span(validating: bytes.span()))
         #elseif compiler(>=6.4)
