@@ -10,6 +10,7 @@ navigator.cookieEnabled is OK
 navigator.devicePosture is OK
 navigator.gpu is OK
 navigator.hardwareConcurrency is OK
+navigator.isLoggedIn() is OK
 navigator.javaEnabled() is OK
 navigator.language is OK
 navigator.languages is OK
@@ -27,6 +28,7 @@ navigator.productSub is OK
 navigator.sendBeacon() threw err TypeError: Not enough arguments
 navigator.serviceWorker is OK
 navigator.setAppBadge() is OK
+navigator.setStatus() is OK
 navigator.storage is OK
 navigator.userActivation is OK
 navigator.userAgent is OK
@@ -44,6 +46,7 @@ navigator.cookieEnabled is OK
 navigator.devicePosture is OK
 navigator.gpu is OK
 navigator.hardwareConcurrency is OK
+navigator.isLoggedIn() is OK
 navigator.javaEnabled() is OK
 navigator.language is OK
 navigator.languages is OK
@@ -61,6 +64,7 @@ navigator.productSub is OK
 navigator.sendBeacon() threw err TypeError: Not enough arguments
 navigator.serviceWorker is OK
 navigator.setAppBadge() is OK
+navigator.setStatus() is OK
 navigator.storage is OK
 navigator.userActivation is OK
 navigator.userAgent is OK
