@@ -204,7 +204,11 @@ set(TestWTF_SOURCES
 )
 
 # These tests check conversions that copy elision would otherwise remove.
-if (COMPILER_IS_GCC_OR_CLANG)
+# clang-cl ignores -fno-elide-constructors unless it is passed with /clang:.
+if (COMPILER_IS_CLANG_CL)
+    set_source_files_properties(Tests/WTF/ScopedLambda.cpp PROPERTIES
+        COMPILE_OPTIONS /clang:-fno-elide-constructors)
+elseif (COMPILER_IS_GCC_OR_CLANG)
     set_source_files_properties(Tests/WTF/ScopedLambda.cpp PROPERTIES
         COMPILE_OPTIONS -fno-elide-constructors)
 endif ()
