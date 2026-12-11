@@ -149,7 +149,6 @@ set(WEBKIT_SWIFT_FATAL_DIAGNOSTIC_FLAGS
     "-Werror InconsistentImportAccess"
     "-Werror NoUsage"
     "-Werror NoUseUnstructuredThrowingTask"
-    "-Werror UnavailableOverride"
     "-Werror UnnecessaryEffectMarker"
     ${WEBKIT_SWIFT_MEMORY_SAFETY_ERROR_FLAGS}
 )
@@ -227,6 +226,13 @@ function(webkit_add_swift_compiler_version_options)
             "-Werror UnusedImportAccess"
             "-Werror VariableNeverMutated"
         )
+    endif ()
+
+    # The Apple ports always treat UnavailableOverride warnings as errors, as CommonBase.xcconfig does. Other ports
+    # do from Swift 6.5: earlier swift.org releases don't recognize the diagnostic group and would emit an
+    # UnknownWarningGroup warning.
+    if (APPLE OR CMAKE_Swift_COMPILER_VERSION VERSION_GREATER_EQUAL 6.5)
+        webkit_add_swift_options("-Werror UnavailableOverride")
     endif ()
 
     # Treat these warnings as errors only from Swift 6.5, as CommonBase.xcconfig does for SDKs that ship it.
