@@ -4386,7 +4386,7 @@ ALWAYS_INLINE void simde_mm_pause()
 #endif
 #endif
 
-// Workaround: neon.h contains MSVC-specific workarounds guarded by _MSC_VER < 1938
+// Workaround: SIMDe's NEON headers contain MSVC-specific workarounds guarded by _MSC_VER < 1938
 // that use intrinsics not available in clang-cl. Temporarily set _MSC_VER >= 1938
 // to skip those workarounds when building with clang-cl.
 // https://developercommunity.visualstudio.com/t/In-arm64_neonh-vsqaddb_u8-vsqaddh_u16/10271747
@@ -4399,9 +4399,58 @@ ALWAYS_INLINE void simde_mm_pause()
 IGNORE_WARNINGS_BEGIN("constant-conversion")
 IGNORE_WARNINGS_BEGIN("uninitialized")
 // The portable NEON emulation is third-party code that is not -Wunsafe-buffer-usage clean.
+// Only the SIMDe operation headers WebKit uses are vendored and included: every translation unit
+// that includes wtf/text/StringCommon.h parses them, and all of SIMDe's NEON emulation is about
+// 5 MB of headers. To use another NEON operation off ARM64 Darwin, copy simde/arm/neon/<name>.h
+// (and any header it includes that is missing) from SIMDe commit
+// b8e468a68a879f51c694791e17a4bff175d7cd5e, add it to WTF's CMakeLists.txt
+// and WTF.xcodeproj, and include it here.
 WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN
-#include <wtf/simde/arm/neon.h>
-#include <wtf/simde/arm/sve.h>
+#include <wtf/simde/arm/neon/types.h>
+#include <wtf/simde/arm/neon/add.h>
+#include <wtf/simde/arm/neon/addlv.h>
+#include <wtf/simde/arm/neon/and.h>
+#include <wtf/simde/arm/neon/bic.h>
+#include <wtf/simde/arm/neon/bsl.h>
+#include <wtf/simde/arm/neon/ceq.h>
+#include <wtf/simde/arm/neon/cge.h>
+#include <wtf/simde/arm/neon/cgt.h>
+#include <wtf/simde/arm/neon/cle.h>
+#include <wtf/simde/arm/neon/clt.h>
+#include <wtf/simde/arm/neon/combine.h>
+#include <wtf/simde/arm/neon/cvt.h>
+#include <wtf/simde/arm/neon/dup_n.h>
+#include <wtf/simde/arm/neon/eor.h>
+#include <wtf/simde/arm/neon/get_high.h>
+#include <wtf/simde/arm/neon/get_lane.h>
+#include <wtf/simde/arm/neon/get_low.h>
+#include <wtf/simde/arm/neon/ld1.h>
+#include <wtf/simde/arm/neon/ld1q_x2.h>
+#include <wtf/simde/arm/neon/ld2.h>
+#include <wtf/simde/arm/neon/ld4.h>
+#include <wtf/simde/arm/neon/maxv.h>
+#include <wtf/simde/arm/neon/min.h>
+#include <wtf/simde/arm/neon/minv.h>
+#include <wtf/simde/arm/neon/movl.h>
+#include <wtf/simde/arm/neon/movl_high.h>
+#include <wtf/simde/arm/neon/movn.h>
+#include <wtf/simde/arm/neon/mvn.h>
+#include <wtf/simde/arm/neon/orn.h>
+#include <wtf/simde/arm/neon/orr.h>
+#include <wtf/simde/arm/neon/padd.h>
+#include <wtf/simde/arm/neon/qadd.h>
+#include <wtf/simde/arm/neon/qmovn.h>
+#include <wtf/simde/arm/neon/qsub.h>
+#include <wtf/simde/arm/neon/qtbl.h>
+#include <wtf/simde/arm/neon/reinterpret.h>
+#include <wtf/simde/arm/neon/shl_n.h>
+#include <wtf/simde/arm/neon/shr_n.h>
+#include <wtf/simde/arm/neon/shrn_n.h>
+#include <wtf/simde/arm/neon/st1.h>
+#include <wtf/simde/arm/neon/st2.h>
+#include <wtf/simde/arm/neon/st4.h>
+#include <wtf/simde/arm/neon/sub.h>
+#include <wtf/simde/arm/neon/tst.h>
 WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
 IGNORE_WARNINGS_END
 IGNORE_WARNINGS_END
@@ -4409,5 +4458,41 @@ IGNORE_WARNINGS_END
 #if defined(_MSC_VER) && defined(__clang__)
 #pragma pop_macro("_MSC_VER")
 #endif
+
+// The few x86 operations WebKit uses, without SIMDe's x86 emulation layer. Callers use them
+// only on x86_64, where SSE2 is always available and the NEON headers have included <emmintrin.h>.
+#if CPU(X86_64)
+ALWAYS_INLINE int simde_mm_movemask_epi8(__m128i a)
+{
+    return _mm_movemask_epi8(a);
+}
+
+ALWAYS_INLINE int simde_mm_test_all_zeros(__m128i a, __m128i mask)
+{
+#if defined(__SSE4_1__)
+    return _mm_testz_si128(a, mask);
+#else
+    return _mm_movemask_epi8(_mm_cmpeq_epi8(_mm_and_si128(a, mask), _mm_setzero_si128())) == 0xffff;
+#endif
+}
+#endif
+
+// Same instructions as SIMDe's simde_mm_pause(), which lives in its x86 emulation layer.
+ALWAYS_INLINE void simde_mm_pause()
+{
+#if CPU(X86_64)
+    _mm_pause();
+#elif CPU(X86)
+    __asm__ __volatile__("pause");
+#elif CPU(ARM64) || CPU(ARM)
+    __asm__ __volatile__("isb\n");
+#elif CPU(PPC) || CPU(PPC64) || CPU(PPC64LE)
+    __asm__ __volatile__("or 27,27,27" ::: "memory");
+#elif CPU(RISCV64) && COMPILER(GCC)
+    __builtin_riscv_pause();
+#else
+    __asm__ __volatile__("nop" ::: "memory");
+#endif
+}
 
 #endif // CPU(ARM64) && OS(DARWIN)

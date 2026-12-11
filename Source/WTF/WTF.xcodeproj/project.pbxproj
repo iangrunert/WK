@@ -966,8 +966,6 @@
 		E391CB482C746E1F000C994C /* StringBuilderJSON.h in Headers */ = {isa = PBXBuildFile; fileRef = E391CB472C746E1F000C994C /* StringBuilderJSON.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		E392FA2722E92BFF00ECDC73 /* ResourceUsageCocoa.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E392FA2622E92BFF00ECDC73 /* ResourceUsageCocoa.cpp */; };
 		E39664762C7198AA00F91F3A /* SIMDUTF.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E39664752C7198AA00F91F3A /* SIMDUTF.cpp */; };
-		E396C11D2BE885D9000CBAE1 /* neon.h in Headers */ = {isa = PBXBuildFile; fileRef = E396C1192BE885D9000CBAE1 /* neon.h */; settings = {ATTRIBUTES = (Private, ); }; };
-		E396C11E2BE885D9000CBAE1 /* sve.h in Headers */ = {isa = PBXBuildFile; fileRef = E396C11A2BE885D9000CBAE1 /* sve.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		E3ABBABE2BE88FBE00D84916 /* simde.h in Headers */ = {isa = PBXBuildFile; fileRef = E3ABBABD2BE88FBE00D84916 /* simde.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		E3B876262C40CBEC0004DF71 /* Float16.h in Headers */ = {isa = PBXBuildFile; fileRef = E3B876252C40CBEC0004DF71 /* Float16.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		E3B8E6032961EA7600A8AEE3 /* AccessibleAddress.h in Headers */ = {isa = PBXBuildFile; fileRef = E3B8E6012961EA7600A8AEE3 /* AccessibleAddress.h */; settings = {ATTRIBUTES = (Private, ); }; };
@@ -1022,6 +1020,73 @@
 		FF8CB4032A88C125004AF498 /* StringHasherInlines.h in Headers */ = {isa = PBXBuildFile; fileRef = FF8CB4022A88C125004AF498 /* StringHasherInlines.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		FF910E982979FE6F00D1A24D /* FixedBitVector.h in Headers */ = {isa = PBXBuildFile; fileRef = FF910E972979FE6F00D1A24D /* FixedBitVector.h */; settings = {ATTRIBUTES = (Private, ); }; };
 		FFEE46F42825DF80003BC981 /* CompactPtr.h in Headers */ = {isa = PBXBuildFile; fileRef = FFEE46F32825DF80003BC981 /* CompactPtr.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		F26CDA662CB182A7F73C9370 /* check.h in Headers */ = {isa = PBXBuildFile; fileRef = 78D4BAF9AFFAE8498DE3F7BC /* check.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		5992C9B14C6E1E5963A4EED0 /* debug-trap.h in Headers */ = {isa = PBXBuildFile; fileRef = 0466E55FD199D9D3DDD0A4DB /* debug-trap.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2F1187F67DC5D6C0B9D836C3 /* hedley.h in Headers */ = {isa = PBXBuildFile; fileRef = 26EE0129476241EC70C28A9E /* hedley.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		D92C205164BC5D219A7AA140 /* simde-align.h in Headers */ = {isa = PBXBuildFile; fileRef = 2BBE667F64368FBAEDF67008 /* simde-align.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		11D05ECE98AEB2DBE4902124 /* simde-arch.h in Headers */ = {isa = PBXBuildFile; fileRef = 9EF925ED7268D54143CDB29A /* simde-arch.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		14B3BDACB1FE6DE1D792C356 /* simde-bf16.h in Headers */ = {isa = PBXBuildFile; fileRef = 5FF697A99CA34CC3BF39BC62 /* simde-bf16.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		99CDCE55255AC0C0BD30A885 /* simde-common.h in Headers */ = {isa = PBXBuildFile; fileRef = 8E238593E5719C8D4795E2F3 /* simde-common.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		CFB1953E3474B0191640A2DB /* simde-constify.h in Headers */ = {isa = PBXBuildFile; fileRef = C5E7B0CDACD96C6B6C34FC33 /* simde-constify.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		3ABA2E81777B1D065A3801C6 /* simde-detect-clang.h in Headers */ = {isa = PBXBuildFile; fileRef = 39C592B22DF89AEC24231BCA /* simde-detect-clang.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		8F1BFD2776AC0407D4ED2239 /* simde-diagnostic.h in Headers */ = {isa = PBXBuildFile; fileRef = 7C15BF73B20783C2F12CA4DA /* simde-diagnostic.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2FE473443686A283B2370961 /* simde-f16.h in Headers */ = {isa = PBXBuildFile; fileRef = D2A1DB4AEA43ACE2EE4383AA /* simde-f16.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		0A01957256D1D06E4FD49B04 /* simde-features.h in Headers */ = {isa = PBXBuildFile; fileRef = C2A13D7711EDA691F074D384 /* simde-features.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		386CB35C78F651EE791FB312 /* simde-math.h in Headers */ = {isa = PBXBuildFile; fileRef = 46F395E0B6B8630EA3EA8AF8 /* simde-math.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		48A361BD22E8B41A67EDC79D /* add.h in Headers */ = {isa = PBXBuildFile; fileRef = 128D3501D4DAD9BBE373E22D /* add.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		1DA2FAB71A47819B804850E4 /* addlv.h in Headers */ = {isa = PBXBuildFile; fileRef = 3655CB33CD646F266F6AAE77 /* addlv.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		8DEEEFA6D78735DBEED56D1D /* addv.h in Headers */ = {isa = PBXBuildFile; fileRef = B110E5D1F5A329F73E3B245D /* addv.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		CE82A77C79EA72B2367E5151 /* and.h in Headers */ = {isa = PBXBuildFile; fileRef = ECB1B4C9E8DD8A264E4A4814 /* and.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		1B227689BFC40AA4445EEC89 /* bic.h in Headers */ = {isa = PBXBuildFile; fileRef = 263CFE1CC71A5DB781E37EF9 /* bic.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		B74069E3DEE710C92125D5CE /* bsl.h in Headers */ = {isa = PBXBuildFile; fileRef = ABD93E2F0F33CDF29CA41D0D /* bsl.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		41CB2B2AF7DE3F600688FE5C /* ceq.h in Headers */ = {isa = PBXBuildFile; fileRef = 4959273594D5A37045F41BB6 /* ceq.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2889B693C8A759A26228C251 /* ceqz.h in Headers */ = {isa = PBXBuildFile; fileRef = 670ADD21A74D575F024A210A /* ceqz.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		6D900F4875488BF81FBDB558 /* cge.h in Headers */ = {isa = PBXBuildFile; fileRef = EF5725C6455A57CFFCC7680C /* cge.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		98A52666EF4FD515211C6762 /* cgt.h in Headers */ = {isa = PBXBuildFile; fileRef = BF55DC077DDE69BB92781AE1 /* cgt.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		13B41323126703C984D4DB6B /* cle.h in Headers */ = {isa = PBXBuildFile; fileRef = F03A554572194A7616D0D2CB /* cle.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		733F830767CC7866F04E3559 /* clt.h in Headers */ = {isa = PBXBuildFile; fileRef = 8815F8301586E89B4D06D4FB /* clt.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		F1CF82B02158FF8D9934F365 /* combine.h in Headers */ = {isa = PBXBuildFile; fileRef = F662DA778520EFBFD96C9611 /* combine.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		0512F3D56F654113430CDBA2 /* cvt.h in Headers */ = {isa = PBXBuildFile; fileRef = C17FD895EC7639183EB6B555 /* cvt.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		6CCE12C2BEC51961220060DF /* dup_n.h in Headers */ = {isa = PBXBuildFile; fileRef = 2C70D044B3D18F79E8AA0112 /* dup_n.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		92118A880E692A6A6793FA33 /* eor.h in Headers */ = {isa = PBXBuildFile; fileRef = 1C6BB58BE617F246AEA315EE /* eor.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		886EF8D66F58D35990B8DE4C /* get_high.h in Headers */ = {isa = PBXBuildFile; fileRef = 04DA4E859658912F8412E192 /* get_high.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		CD5F03F46135B89239B02A3A /* get_lane.h in Headers */ = {isa = PBXBuildFile; fileRef = BCC95085487E650179F4E91F /* get_lane.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		0E65243F550A4D764F0701EC /* get_low.h in Headers */ = {isa = PBXBuildFile; fileRef = DE033ECA16DB0E92B0706922 /* get_low.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		05149F87DA2C47BA4881BA1F /* ld1.h in Headers */ = {isa = PBXBuildFile; fileRef = BC0ACEBA20EAE358D80597CE /* ld1.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		6214550FCBD43F715A8E54A2 /* ld1q_x2.h in Headers */ = {isa = PBXBuildFile; fileRef = 3E50AB0BC584FA9603D3A539 /* ld1q_x2.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		AC63C4A67C8FD6EAF5C6886F /* ld2.h in Headers */ = {isa = PBXBuildFile; fileRef = 4BD9D149DDDC4C074D07DC84 /* ld2.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		1361FA7B82C65B15E08E1606 /* ld4.h in Headers */ = {isa = PBXBuildFile; fileRef = 8B1F25F60986749047038B35 /* ld4.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		DE22D9ABE02612A78C1A7598 /* max.h in Headers */ = {isa = PBXBuildFile; fileRef = BB2A31FC5BF6332E78CA66E8 /* max.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		D50F5CF476DE801771C453B4 /* maxv.h in Headers */ = {isa = PBXBuildFile; fileRef = 313F1D7D039BAD3D5C29E5D2 /* maxv.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		6DA8F514C65C0975A428C44B /* min.h in Headers */ = {isa = PBXBuildFile; fileRef = BA138C266F834EC4CC468C79 /* min.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		BC44D4832169150D48C89C26 /* minv.h in Headers */ = {isa = PBXBuildFile; fileRef = 8E4F0F1BC4AFA1591E01E36C /* minv.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		540D22A8CD6FCDEE59DEB036 /* movl.h in Headers */ = {isa = PBXBuildFile; fileRef = EBE8F4DFDB19D3BA85A9CD0D /* movl.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		FAA4F6BF125CD15D344F7AAF /* movl_high.h in Headers */ = {isa = PBXBuildFile; fileRef = 07912B4261597365B5D45F26 /* movl_high.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		C2CFBDB4E276B90F0F34C839 /* movn.h in Headers */ = {isa = PBXBuildFile; fileRef = E4EADE4AB976F75088E46269 /* movn.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		70700060937B6A0B92F4F44D /* mvn.h in Headers */ = {isa = PBXBuildFile; fileRef = F8A7ACD533681904C9EC7C2C /* mvn.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		CC91E0EA37F6D70C560AD958 /* orn.h in Headers */ = {isa = PBXBuildFile; fileRef = AF7AC313CE631249344EB670 /* orn.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		24E853D63D498A7FBC308D54 /* orr.h in Headers */ = {isa = PBXBuildFile; fileRef = 0478B055A1A23DDA50FBBC37 /* orr.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		4325668DFF90E427F1D51800 /* padd.h in Headers */ = {isa = PBXBuildFile; fileRef = EFC10616B18E6EF89FA2ED2B /* padd.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		121D1280EC4E4CE39C9A687D /* qadd.h in Headers */ = {isa = PBXBuildFile; fileRef = 998BB6C666D91755AA47F595 /* qadd.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		F33AB53F8DA3ADD8E2C5A8BF /* qmovn.h in Headers */ = {isa = PBXBuildFile; fileRef = 21BC1BF44284E19DB4ABFE8F /* qmovn.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		0C087D06FB3B7F82500B983C /* qsub.h in Headers */ = {isa = PBXBuildFile; fileRef = 02222137A0C179C428FDB245 /* qsub.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		55C084DD49C1C5A7F0C24B90 /* qtbl.h in Headers */ = {isa = PBXBuildFile; fileRef = F27128F1125A249892EEABF3 /* qtbl.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		281BEBEE4B6E57EB22E68EEA /* reinterpret.h in Headers */ = {isa = PBXBuildFile; fileRef = 737F3717B986A01A33E8FBC2 /* reinterpret.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		84770766F27890B3ADBDAB34 /* shl_n.h in Headers */ = {isa = PBXBuildFile; fileRef = F8143715ED03023771F9D73F /* shl_n.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		92A55854DF091783BCF48147 /* shr_n.h in Headers */ = {isa = PBXBuildFile; fileRef = C3A6D2D7AE8FCCB6CD4349C1 /* shr_n.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		828EF0AAA41FBF911CF859B6 /* shrn_n.h in Headers */ = {isa = PBXBuildFile; fileRef = E4C2CC3F17451080AD842A95 /* shrn_n.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		00BC629ACB8D8105F1872F80 /* st1.h in Headers */ = {isa = PBXBuildFile; fileRef = F1BA6AA3F84B6FDE60003E94 /* st1.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		C583B7CCC88559F86D9CCA0B /* st2.h in Headers */ = {isa = PBXBuildFile; fileRef = 3F0249B1082379E5D0625914 /* st2.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		319AF981FB5813DDB564D796 /* st4.h in Headers */ = {isa = PBXBuildFile; fileRef = 6C72911F89E7C0060C34426B /* st4.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		2517816F882DA74571411F44 /* sub.h in Headers */ = {isa = PBXBuildFile; fileRef = F7EDD4D01A431C57388F5C77 /* sub.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		EE3A6E0799FA0E06535A5699 /* tst.h in Headers */ = {isa = PBXBuildFile; fileRef = FCDC40B5C3F20BE4DE978A24 /* tst.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		62CD20A4C9114A3545DA9791 /* types.h in Headers */ = {isa = PBXBuildFile; fileRef = 105FA34B754CC736A3E9B2AA /* types.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		6090C592DF72BCC205264CA2 /* uzp.h in Headers */ = {isa = PBXBuildFile; fileRef = FA48E704EE7ABC7A9782E832 /* uzp.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		EFE3E208DB2AE19D3984361A /* uzp1.h in Headers */ = {isa = PBXBuildFile; fileRef = E1161BC14E72E3D52FE1B12E /* uzp1.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		542B270BA06A647C65740782 /* uzp2.h in Headers */ = {isa = PBXBuildFile; fileRef = 74899A392F9EDD1CE65B413A /* uzp2.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		DFF5C22EDB0CD494E23A60C0 /* zip.h in Headers */ = {isa = PBXBuildFile; fileRef = 4CD7A85C2CF14FE0AE5ABA4F /* zip.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		77B037590F846293E4304F72 /* zip1.h in Headers */ = {isa = PBXBuildFile; fileRef = F16FE2511BA8C9B261A65492 /* zip1.h */; settings = {ATTRIBUTES = (Private, ); }; };
+		F1C2E3809D6CAA125BCFC65C /* zip2.h in Headers */ = {isa = PBXBuildFile; fileRef = D405FEBCC0953A172A3D3088 /* zip2.h */; settings = {ATTRIBUTES = (Private, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXBuildRule section */
@@ -2123,8 +2188,6 @@
 		E391CB472C746E1F000C994C /* StringBuilderJSON.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StringBuilderJSON.h; sourceTree = "<group>"; };
 		E392FA2622E92BFF00ECDC73 /* ResourceUsageCocoa.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ResourceUsageCocoa.cpp; sourceTree = "<group>"; };
 		E39664752C7198AA00F91F3A /* SIMDUTF.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SIMDUTF.cpp; sourceTree = "<group>"; };
-		E396C1192BE885D9000CBAE1 /* neon.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = neon.h; sourceTree = "<group>"; };
-		E396C11A2BE885D9000CBAE1 /* sve.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sve.h; sourceTree = "<group>"; };
 		E3A32BC31FC830E2007D7E76 /* JSValueMalloc.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JSValueMalloc.h; sourceTree = "<group>"; };
 		E3ABBABD2BE88FBE00D84916 /* simde.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde.h; sourceTree = "<group>"; };
 		E3B876252C40CBEC0004DF71 /* Float16.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Float16.h; sourceTree = "<group>"; };
@@ -2205,6 +2268,73 @@
 		FF8CB4022A88C125004AF498 /* StringHasherInlines.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StringHasherInlines.h; sourceTree = "<group>"; };
 		FF910E972979FE6F00D1A24D /* FixedBitVector.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FixedBitVector.h; sourceTree = "<group>"; };
 		FFEE46F32825DF80003BC981 /* CompactPtr.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CompactPtr.h; sourceTree = "<group>"; };
+		78D4BAF9AFFAE8498DE3F7BC /* check.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = check.h; sourceTree = "<group>"; };
+		0466E55FD199D9D3DDD0A4DB /* debug-trap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = debug-trap.h; sourceTree = "<group>"; };
+		26EE0129476241EC70C28A9E /* hedley.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = hedley.h; sourceTree = "<group>"; };
+		2BBE667F64368FBAEDF67008 /* simde-align.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-align.h; sourceTree = "<group>"; };
+		9EF925ED7268D54143CDB29A /* simde-arch.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-arch.h; sourceTree = "<group>"; };
+		5FF697A99CA34CC3BF39BC62 /* simde-bf16.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-bf16.h; sourceTree = "<group>"; };
+		8E238593E5719C8D4795E2F3 /* simde-common.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-common.h; sourceTree = "<group>"; };
+		C5E7B0CDACD96C6B6C34FC33 /* simde-constify.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-constify.h; sourceTree = "<group>"; };
+		39C592B22DF89AEC24231BCA /* simde-detect-clang.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-detect-clang.h; sourceTree = "<group>"; };
+		7C15BF73B20783C2F12CA4DA /* simde-diagnostic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-diagnostic.h; sourceTree = "<group>"; };
+		D2A1DB4AEA43ACE2EE4383AA /* simde-f16.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-f16.h; sourceTree = "<group>"; };
+		C2A13D7711EDA691F074D384 /* simde-features.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-features.h; sourceTree = "<group>"; };
+		46F395E0B6B8630EA3EA8AF8 /* simde-math.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = simde-math.h; sourceTree = "<group>"; };
+		128D3501D4DAD9BBE373E22D /* add.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = add.h; sourceTree = "<group>"; };
+		3655CB33CD646F266F6AAE77 /* addlv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = addlv.h; sourceTree = "<group>"; };
+		B110E5D1F5A329F73E3B245D /* addv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = addv.h; sourceTree = "<group>"; };
+		ECB1B4C9E8DD8A264E4A4814 /* and.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = and.h; sourceTree = "<group>"; };
+		263CFE1CC71A5DB781E37EF9 /* bic.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bic.h; sourceTree = "<group>"; };
+		ABD93E2F0F33CDF29CA41D0D /* bsl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = bsl.h; sourceTree = "<group>"; };
+		4959273594D5A37045F41BB6 /* ceq.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ceq.h; sourceTree = "<group>"; };
+		670ADD21A74D575F024A210A /* ceqz.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ceqz.h; sourceTree = "<group>"; };
+		EF5725C6455A57CFFCC7680C /* cge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cge.h; sourceTree = "<group>"; };
+		BF55DC077DDE69BB92781AE1 /* cgt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cgt.h; sourceTree = "<group>"; };
+		F03A554572194A7616D0D2CB /* cle.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cle.h; sourceTree = "<group>"; };
+		8815F8301586E89B4D06D4FB /* clt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = clt.h; sourceTree = "<group>"; };
+		F662DA778520EFBFD96C9611 /* combine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = combine.h; sourceTree = "<group>"; };
+		C17FD895EC7639183EB6B555 /* cvt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = cvt.h; sourceTree = "<group>"; };
+		2C70D044B3D18F79E8AA0112 /* dup_n.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = dup_n.h; sourceTree = "<group>"; };
+		1C6BB58BE617F246AEA315EE /* eor.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = eor.h; sourceTree = "<group>"; };
+		04DA4E859658912F8412E192 /* get_high.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = get_high.h; sourceTree = "<group>"; };
+		BCC95085487E650179F4E91F /* get_lane.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = get_lane.h; sourceTree = "<group>"; };
+		DE033ECA16DB0E92B0706922 /* get_low.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = get_low.h; sourceTree = "<group>"; };
+		BC0ACEBA20EAE358D80597CE /* ld1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ld1.h; sourceTree = "<group>"; };
+		3E50AB0BC584FA9603D3A539 /* ld1q_x2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ld1q_x2.h; sourceTree = "<group>"; };
+		4BD9D149DDDC4C074D07DC84 /* ld2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ld2.h; sourceTree = "<group>"; };
+		8B1F25F60986749047038B35 /* ld4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ld4.h; sourceTree = "<group>"; };
+		BB2A31FC5BF6332E78CA66E8 /* max.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = max.h; sourceTree = "<group>"; };
+		313F1D7D039BAD3D5C29E5D2 /* maxv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = maxv.h; sourceTree = "<group>"; };
+		BA138C266F834EC4CC468C79 /* min.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = min.h; sourceTree = "<group>"; };
+		8E4F0F1BC4AFA1591E01E36C /* minv.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = minv.h; sourceTree = "<group>"; };
+		EBE8F4DFDB19D3BA85A9CD0D /* movl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = movl.h; sourceTree = "<group>"; };
+		07912B4261597365B5D45F26 /* movl_high.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = movl_high.h; sourceTree = "<group>"; };
+		E4EADE4AB976F75088E46269 /* movn.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = movn.h; sourceTree = "<group>"; };
+		F8A7ACD533681904C9EC7C2C /* mvn.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = mvn.h; sourceTree = "<group>"; };
+		AF7AC313CE631249344EB670 /* orn.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = orn.h; sourceTree = "<group>"; };
+		0478B055A1A23DDA50FBBC37 /* orr.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = orr.h; sourceTree = "<group>"; };
+		EFC10616B18E6EF89FA2ED2B /* padd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = padd.h; sourceTree = "<group>"; };
+		998BB6C666D91755AA47F595 /* qadd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = qadd.h; sourceTree = "<group>"; };
+		21BC1BF44284E19DB4ABFE8F /* qmovn.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = qmovn.h; sourceTree = "<group>"; };
+		02222137A0C179C428FDB245 /* qsub.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = qsub.h; sourceTree = "<group>"; };
+		F27128F1125A249892EEABF3 /* qtbl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = qtbl.h; sourceTree = "<group>"; };
+		737F3717B986A01A33E8FBC2 /* reinterpret.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = reinterpret.h; sourceTree = "<group>"; };
+		F8143715ED03023771F9D73F /* shl_n.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = shl_n.h; sourceTree = "<group>"; };
+		C3A6D2D7AE8FCCB6CD4349C1 /* shr_n.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = shr_n.h; sourceTree = "<group>"; };
+		E4C2CC3F17451080AD842A95 /* shrn_n.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = shrn_n.h; sourceTree = "<group>"; };
+		F1BA6AA3F84B6FDE60003E94 /* st1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = st1.h; sourceTree = "<group>"; };
+		3F0249B1082379E5D0625914 /* st2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = st2.h; sourceTree = "<group>"; };
+		6C72911F89E7C0060C34426B /* st4.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = st4.h; sourceTree = "<group>"; };
+		F7EDD4D01A431C57388F5C77 /* sub.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = sub.h; sourceTree = "<group>"; };
+		FCDC40B5C3F20BE4DE978A24 /* tst.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = tst.h; sourceTree = "<group>"; };
+		105FA34B754CC736A3E9B2AA /* types.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = types.h; sourceTree = "<group>"; };
+		FA48E704EE7ABC7A9782E832 /* uzp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uzp.h; sourceTree = "<group>"; };
+		E1161BC14E72E3D52FE1B12E /* uzp1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uzp1.h; sourceTree = "<group>"; };
+		74899A392F9EDD1CE65B413A /* uzp2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = uzp2.h; sourceTree = "<group>"; };
+		4CD7A85C2CF14FE0AE5ABA4F /* zip.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zip.h; sourceTree = "<group>"; };
+		F16FE2511BA8C9B261A65492 /* zip1.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zip1.h; sourceTree = "<group>"; };
+		D405FEBCC0953A172A3D3088 /* zip2.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = zip2.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -3488,11 +3618,71 @@
 			path = fast_float;
 			sourceTree = "<group>";
 		};
+		F11CE9DC0EE05F67007EACFA /* neon */ = {
+			isa = PBXGroup;
+			children = (
+				128D3501D4DAD9BBE373E22D /* add.h */,
+				3655CB33CD646F266F6AAE77 /* addlv.h */,
+				B110E5D1F5A329F73E3B245D /* addv.h */,
+				ECB1B4C9E8DD8A264E4A4814 /* and.h */,
+				263CFE1CC71A5DB781E37EF9 /* bic.h */,
+				ABD93E2F0F33CDF29CA41D0D /* bsl.h */,
+				4959273594D5A37045F41BB6 /* ceq.h */,
+				670ADD21A74D575F024A210A /* ceqz.h */,
+				EF5725C6455A57CFFCC7680C /* cge.h */,
+				BF55DC077DDE69BB92781AE1 /* cgt.h */,
+				F03A554572194A7616D0D2CB /* cle.h */,
+				8815F8301586E89B4D06D4FB /* clt.h */,
+				F662DA778520EFBFD96C9611 /* combine.h */,
+				C17FD895EC7639183EB6B555 /* cvt.h */,
+				2C70D044B3D18F79E8AA0112 /* dup_n.h */,
+				1C6BB58BE617F246AEA315EE /* eor.h */,
+				04DA4E859658912F8412E192 /* get_high.h */,
+				BCC95085487E650179F4E91F /* get_lane.h */,
+				DE033ECA16DB0E92B0706922 /* get_low.h */,
+				BC0ACEBA20EAE358D80597CE /* ld1.h */,
+				3E50AB0BC584FA9603D3A539 /* ld1q_x2.h */,
+				4BD9D149DDDC4C074D07DC84 /* ld2.h */,
+				8B1F25F60986749047038B35 /* ld4.h */,
+				BB2A31FC5BF6332E78CA66E8 /* max.h */,
+				313F1D7D039BAD3D5C29E5D2 /* maxv.h */,
+				BA138C266F834EC4CC468C79 /* min.h */,
+				8E4F0F1BC4AFA1591E01E36C /* minv.h */,
+				EBE8F4DFDB19D3BA85A9CD0D /* movl.h */,
+				07912B4261597365B5D45F26 /* movl_high.h */,
+				E4EADE4AB976F75088E46269 /* movn.h */,
+				F8A7ACD533681904C9EC7C2C /* mvn.h */,
+				AF7AC313CE631249344EB670 /* orn.h */,
+				0478B055A1A23DDA50FBBC37 /* orr.h */,
+				EFC10616B18E6EF89FA2ED2B /* padd.h */,
+				998BB6C666D91755AA47F595 /* qadd.h */,
+				21BC1BF44284E19DB4ABFE8F /* qmovn.h */,
+				02222137A0C179C428FDB245 /* qsub.h */,
+				F27128F1125A249892EEABF3 /* qtbl.h */,
+				737F3717B986A01A33E8FBC2 /* reinterpret.h */,
+				F8143715ED03023771F9D73F /* shl_n.h */,
+				C3A6D2D7AE8FCCB6CD4349C1 /* shr_n.h */,
+				E4C2CC3F17451080AD842A95 /* shrn_n.h */,
+				F1BA6AA3F84B6FDE60003E94 /* st1.h */,
+				3F0249B1082379E5D0625914 /* st2.h */,
+				6C72911F89E7C0060C34426B /* st4.h */,
+				F7EDD4D01A431C57388F5C77 /* sub.h */,
+				FCDC40B5C3F20BE4DE978A24 /* tst.h */,
+				105FA34B754CC736A3E9B2AA /* types.h */,
+				FA48E704EE7ABC7A9782E832 /* uzp.h */,
+				E1161BC14E72E3D52FE1B12E /* uzp1.h */,
+				74899A392F9EDD1CE65B413A /* uzp2.h */,
+				4CD7A85C2CF14FE0AE5ABA4F /* zip.h */,
+				F16FE2511BA8C9B261A65492 /* zip1.h */,
+				D405FEBCC0953A172A3D3088 /* zip2.h */,
+			);
+			path = neon;
+			sourceTree = "<group>";
+		};
 		E396C11B2BE885D9000CBAE1 /* arm */ = {
 			isa = PBXGroup;
 			children = (
-				E396C1192BE885D9000CBAE1 /* neon.h */,
-				E396C11A2BE885D9000CBAE1 /* sve.h */,
+				F11CE9DC0EE05F67007EACFA /* neon */,
 			);
 			path = arm;
 			sourceTree = "<group>";
@@ -3502,6 +3692,19 @@
 			children = (
 				E396C11B2BE885D9000CBAE1 /* arm */,
 				E35702512C9D4CEC009292DE /* wasm */,
+				78D4BAF9AFFAE8498DE3F7BC /* check.h */,
+				0466E55FD199D9D3DDD0A4DB /* debug-trap.h */,
+				26EE0129476241EC70C28A9E /* hedley.h */,
+				2BBE667F64368FBAEDF67008 /* simde-align.h */,
+				9EF925ED7268D54143CDB29A /* simde-arch.h */,
+				5FF697A99CA34CC3BF39BC62 /* simde-bf16.h */,
+				8E238593E5719C8D4795E2F3 /* simde-common.h */,
+				C5E7B0CDACD96C6B6C34FC33 /* simde-constify.h */,
+				39C592B22DF89AEC24231BCA /* simde-detect-clang.h */,
+				7C15BF73B20783C2F12CA4DA /* simde-diagnostic.h */,
+				D2A1DB4AEA43ACE2EE4383AA /* simde-f16.h */,
+				C2A13D7711EDA691F074D384 /* simde-features.h */,
+				46F395E0B6B8630EA3EA8AF8 /* simde-math.h */,
 				E3ABBABD2BE88FBE00D84916 /* simde.h */,
 			);
 			path = simde;
@@ -3574,9 +3777,13 @@
 				5363861F2CFE391C0034E883 /* AbstractThreadSafeRefCountedAndCanMakeWeakPtr.h in Headers */,
 				E3B8E6032961EA7600A8AEE3 /* AccessibleAddress.h in Headers */,
 				E383AAC92B6C730B00058E60 /* AdaptiveStringSearcher.h in Headers */,
+				48A361BD22E8B41A67EDC79D /* add.h in Headers */,
+				1DA2FAB71A47819B804850E4 /* addlv.h in Headers */,
+				8DEEEFA6D78735DBEED56D1D /* addv.h in Headers */,
 				DD3DC8FA27A4BF8E007E5B61 /* AggregateLogger.h in Headers */,
 				466E7A7A2D66E57E0096FDA4 /* AlignedStorage.h in Headers */,
 				7B8486622ED5E5A400E34DC1 /* AllocSpanMixin.h in Headers */,
+				CE82A77C79EA72B2367E5151 /* and.h in Headers */,
 				DD3DC99627A4BF8E007E5B61 /* AnsiColors.h in Headers */,
 				DD3DC92527A4BF8E007E5B61 /* ApproximateTime.h in Headers */,
 				5CB8CB6D28C16CB700539906 /* ArgumentCoder.h in Headers */,
@@ -3599,6 +3806,7 @@
 				DD3DC8F527A4BF8E007E5B61 /* Bag.h in Headers */,
 				DD3DC8B027A4BF8E007E5B61 /* BagToHashMap.h in Headers */,
 				DDF307C327C086DF006A526F /* Base64.h in Headers */,
+				1B227689BFC40AA4445EEC89 /* bic.h in Headers */,
 				DDF3078727C086CD006A526F /* bignum-dtoa.h in Headers */,
 				DDF307B227C086CD006A526F /* bignum.h in Headers */,
 				DDF307F127C086EA006A526F /* BinarySemaphore.h in Headers */,
@@ -3613,6 +3821,7 @@
 				DD3DC91B27A4BF8E007E5B61 /* Box.h in Headers */,
 				DD3DC92927A4BF8E007E5B61 /* BoxPtr.h in Headers */,
 				DD3DC91C27A4BF8E007E5B61 /* Brigand.h in Headers */,
+				B74069E3DEE710C92125D5CE /* bsl.h in Headers */,
 				DD3DC86927A4BF8E007E5B61 /* BubbleSort.h in Headers */,
 				DD3DC87E27A4BF8E007E5B61 /* BumpPointerAllocator.h in Headers */,
 				E3618AB92AD8C4BA00DA7E43 /* ButterflyArray.h in Headers */,
@@ -3624,22 +3833,30 @@
 				7310722B5EF464F16AAE91D7 /* CanBorrow.h in Headers */,
 				DD3DC99B27A4BF8E007E5B61 /* CancellableTask.h in Headers */,
 				1470EAF72BD6FB3F00E26254 /* CanMakeWeakPtr.h in Headers */,
+				41CB2B2AF7DE3F600688FE5C /* ceq.h in Headers */,
+				2889B693C8A759A26228C251 /* ceqz.h in Headers */,
 				DDF306DA27C08654006A526F /* CFBundleSPI.h in Headers */,
 				DDF306D927C08654006A526F /* CFRunLoopSPI.h in Headers */,
 				DDF306D827C08654006A526F /* CFStringSPI.h in Headers */,
 				2A0CF001302E77880086000B /* CFTypeTraits.h in Headers */,
 				DDF3071327C086CC006A526F /* CFURLExtras.h in Headers */,
 				DDF306DF27C08654006A526F /* CFXPCBridgeSPI.h in Headers */,
+				6D900F4875488BF81FBDB558 /* cge.h in Headers */,
+				98A52666EF4FD515211C6762 /* cgt.h in Headers */,
 				DDF307F027C086EA006A526F /* CharacterNames.h in Headers */,
 				E336BD2F2BAB8A0400E8471C /* CharacterProperties.h in Headers */,
+				F26CDA662CB182A7F73C9370 /* check.h in Headers */,
 				DD3DC86627A4BF8E007E5B61 /* CheckedArithmetic.h in Headers */,
 				DD3DC88227A4BF8E007E5B61 /* CheckedPtr.h in Headers */,
 				DD3DC99127A4BF8E007E5B61 /* CheckedRef.h in Headers */,
+				13B41323126703C984D4DB6B /* cle.h in Headers */,
 				DD3DC93A27A4BF8E007E5B61 /* ClockType.h in Headers */,
+				733F830767CC7866F04E3559 /* clt.h in Headers */,
 				DDF307C427C086DF006A526F /* CodePointIterator.h in Headers */,
 				FE9B8B1A28B1453D0088C6E1 /* CodePtr.h in Headers */,
 				DDF306EB27C08654006A526F /* CodeSignSPI.h in Headers */,
 				DDF307F427C086EA006A526F /* Collator.h in Headers */,
+				F1CF82B02158FF8D9934F365 /* combine.h in Headers */,
 				DD3DC91627A4BF8E007E5B61 /* CommaPrinter.h in Headers */,
 				DD3DC8F627A4BF8E007E5B61 /* CompactPointerTuple.h in Headers */,
 				FFEE46F42825DF80003BC981 /* CompactPtr.h in Headers */,
@@ -3675,12 +3892,14 @@
 				DD3DC8B727A4BF8E007E5B61 /* CryptographicUtilities.h in Headers */,
 				DDF307E127C086DF006A526F /* CString.h in Headers */,
 				463CCFBF2B251D78009AB04E /* CurrentThread.h in Headers */,
+				0512F3D56F654113430CDBA2 /* cvt.h in Headers */,
 				4C7D2A1E2F00000000DA0002 /* DarwinExtras.h in Headers */,
 				DD3DC8E327A4BF8E007E5B61 /* DataLog.h in Headers */,
 				DD4901E927B4748A00D7E50D /* DataMutex.h in Headers */,
 				DD3DC94227A4BF8E007E5B61 /* DataRef.h in Headers */,
 				DDF306E927C08654006A526F /* DataVaultSPI.h in Headers */,
 				DD3DC90527A4BF8E007E5B61 /* DateMath.h in Headers */,
+				5992C9B14C6E1E5963A4EED0 /* debug-trap.h in Headers */,
 				DD3DC87A27A4BF8E007E5B61 /* DebugHeap.h in Headers */,
 				DD3DC98627A4BF8E007E5B61 /* DebugUtilities.h in Headers */,
 				DD3DC90627A4BF8E007E5B61 /* DeferrableRefCounted.h in Headers */,
@@ -3693,6 +3912,7 @@
 				DDF3078D27C086CD006A526F /* double-conversion.h in Headers */,
 				DD3DC8C027A4BF8E007E5B61 /* DoublyLinkedList.h in Headers */,
 				DD3DC92A27A4BF8E007E5B61 /* dtoa.h in Headers */,
+				6CCE12C2BEC51961220060DF /* dup_n.h in Headers */,
 				DDF306E627C08654006A526F /* dyldSPI.h in Headers */,
 				DD3DC94C27A4BF8E007E5B61 /* EmbeddedFixedVector.h in Headers */,
 				DDF3076327C086CD006A526F /* Entitlements.h in Headers */,
@@ -3700,6 +3920,7 @@
 				1CFD5D3D2851AB3E00A0E30B /* EnumeratedArray.h in Headers */,
 				E42785652E9BC0F200A0DEF4 /* EnumSet.h in Headers */,
 				DD3DC88C27A4BF8E007E5B61 /* EnumTraits.h in Headers */,
+				92118A880E692A6A6793FA33 /* eor.h in Headers */,
 				BB0000000000000000000002 /* EscapableByteSpan.h in Headers */,
 				93853DD328755A6C00FF4E2B /* EscapedFormsForJSON.h in Headers */,
 				DD3DC8FB27A4BF8E007E5B61 /* ExperimentalFeatureNames.h in Headers */,
@@ -3740,6 +3961,9 @@
 				DDF3080427C08A77006A526F /* GenerateSecurityFlags.rb in Headers */,
 				A400B8FB2F3AB62E009E21AF /* GenerationalSet.h in Headers */,
 				DD3DC93127A4BF8E007E5B61 /* GenericTimeMixin.h in Headers */,
+				886EF8D66F58D35990B8DE4C /* get_high.h in Headers */,
+				CD5F03F46135B89239B02A3A /* get_lane.h in Headers */,
+				0E65243F550A4D764F0701EC /* get_low.h in Headers */,
 				DD3DC94727A4BF8E007E5B61 /* GetPtr.h in Headers */,
 				DD3DC96B27A4BF8E007E5B61 /* GlobalVersion.h in Headers */,
 				DD3DC87D27A4BF8E007E5B61 /* GraphNodeWorklist.h in Headers */,
@@ -3753,6 +3977,7 @@
 				DD3DC94527A4BF8E007E5B61 /* HashSet.h in Headers */,
 				DD3DC90127A4BF8E007E5B61 /* HashTable.h in Headers */,
 				DD3DC8B827A4BF8E007E5B61 /* HashTraits.h in Headers */,
+				2F1187F67DC5D6C0B9D836C3 /* hedley.h in Headers */,
 				DD3DC8B527A4BF8E007E5B61 /* HexNumber.h in Headers */,
 				DDF307EF27C086EA006A526F /* ICUHelpers.h in Headers */,
 				DD3DC94F27A4BF8E007E5B61 /* Identified.h in Headers */,
@@ -3788,6 +4013,10 @@
 				6C590092C493481082B46764 /* LayeredHashMap.h in Headers */,
 				E32AB5012B5CE35D00B9FAAE /* LazyRef.h in Headers */,
 				E32AB5022B5CE35D00B9FAAE /* LazyUniqueRef.h in Headers */,
+				05149F87DA2C47BA4881BA1F /* ld1.h in Headers */,
+				6214550FCBD43F715A8E54A2 /* ld1q_x2.h in Headers */,
+				AC63C4A67C8FD6EAF5C6886F /* ld2.h in Headers */,
+				1361FA7B82C65B15E08E1606 /* ld4.h in Headers */,
 				DD3DC88927A4BF8E007E5B61 /* LEBDecoder.h in Headers */,
 				5301A2E52EE0C1A4009B4C3D /* LEBEncoder.h in Headers */,
 				07F5EA712EE8A76A0085B185 /* library-modules-verifier.py in Headers */,
@@ -3828,6 +4057,8 @@
 				46A6D0DA2D8A168400FC76C8 /* MappedFileData.h in Headers */,
 				DD3DC89727A4BF8E007E5B61 /* Markable.h in Headers */,
 				DD3DC89427A4BF8E007E5B61 /* MathExtras.h in Headers */,
+				DE22D9ABE02612A78C1A7598 /* max.h in Headers */,
+				D50F5CF476DE801771C453B4 /* maxv.h in Headers */,
 				DD3DC96A27A4BF8E007E5B61 /* MediaTime.h in Headers */,
 				231829062EF0B0D00078588C /* MemoryDump.h in Headers */,
 				DD3DC8D227A4BF8E007E5B61 /* MemoryFootprint.h in Headers */,
@@ -3835,16 +4066,21 @@
 				E30362332F2D5F2A00AF6173 /* MemoryStatusSPI.h in Headers */,
 				DD3DC92427A4BF8E007E5B61 /* MessageQueue.h in Headers */,
 				DDF306DB27C08654006A526F /* MetadataSPI.h in Headers */,
+				6DA8F514C65C0975A428C44B /* min.h in Headers */,
+				BC44D4832169150D48C89C26 /* minv.h in Headers */,
 				46F071BB2CDEA45300074E61 /* MmapSpan.h in Headers */,
 				07AC4F0E2EF5A68600468BCB /* module.modulemap in Headers */,
 				07F5EA722EE8A76D0085B185 /* ModuleVerifierLanguage.py in Headers */,
 				07F5EA732EE8A76F0085B185 /* ModuleVerifierTypes.py in Headers */,
 				7203449B26A6C44C000A5F54 /* MonotonicObjectIdentifier.h in Headers */,
 				DD3DC96827A4BF8E007E5B61 /* MonotonicTime.h in Headers */,
+				540D22A8CD6FCDEE59DEB036 /* movl.h in Headers */,
+				FAA4F6BF125CD15D344F7AAF /* movl_high.h in Headers */,
+				C2CFBDB4E276B90F0F34C839 /* movn.h in Headers */,
+				70700060937B6A0B92F4F44D /* mvn.h in Headers */,
 				DD3DC96227A4BF8E007E5B61 /* NakedPtr.h in Headers */,
 				5164042D2AB1D46B0042B1C3 /* NativePromise.h in Headers */,
 				DD3DC8D827A4BF8E007E5B61 /* NaturalLoops.h in Headers */,
-				E396C11D2BE885D9000CBAE1 /* neon.h in Headers */,
 				46335BEF2E778B1300860375 /* NetworkOSObject.h in Headers */,
 				DD3DC8AC27A4BF8E007E5B61 /* NeverDestroyed.h in Headers */,
 				DD3DC98C27A4BF8E007E5B61 /* NoLock.h in Headers */,
@@ -3876,6 +4112,8 @@
 				4677959411F147AFBC01B2EA /* OrderedHashTable.h in Headers */,
 				DD3DC86827A4BF8E007E5B61 /* OrderMaker.h in Headers */,
 				DDF307DC27C086DF006A526F /* OrdinalNumber.h in Headers */,
+				CC91E0EA37F6D70C560AD958 /* orn.h in Headers */,
+				24E853D63D498A7FBC308D54 /* orr.h in Headers */,
 				DD3DC8F427A4BF8E007E5B61 /* OSAllocator.h in Headers */,
 				DD3DC8A027A4BF8E007E5B61 /* OSLogPrintStream.h in Headers */,
 				DDF306DE27C08654006A526F /* OSLogSPI.h in Headers */,
@@ -3887,6 +4125,7 @@
 				DD3DC86127A4BF8E007E5B61 /* Packed.h in Headers */,
 				DD3DC98D27A4BF8E007E5B61 /* PackedRef.h in Headers */,
 				DD3DC8C827A4BF8E007E5B61 /* PackedRefPtr.h in Headers */,
+				4325668DFF90E427F1D51800 /* padd.h in Headers */,
 				DD3DC89B27A4BF8E007E5B61 /* PageAllocation.h in Headers */,
 				DD3DC89127A4BF8E007E5B61 /* PageBlock.h in Headers */,
 				DD3DC8DF27A4BF8E007E5B61 /* PageReservation.h in Headers */,
@@ -3925,6 +4164,10 @@
 				DDF306E827C08654006A526F /* ProcessMemoryFootprint.h in Headers */,
 				DD3DC95627A4BF8E007E5B61 /* ProcessPrivilege.h in Headers */,
 				DD3DC8C627A4BF8E007E5B61 /* PtrTag.h in Headers */,
+				121D1280EC4E4CE39C9A687D /* qadd.h in Headers */,
+				F33AB53F8DA3ADD8E2C5A8BF /* qmovn.h in Headers */,
+				0C087D06FB3B7F82500B983C /* qsub.h in Headers */,
+				55C084DD49C1C5A7F0C24B90 /* qtbl.h in Headers */,
 				DD3DC8E827A4BF8E007E5B61 /* RAMSize.h in Headers */,
 				DD3DC8B327A4BF8E007E5B61 /* RandomDevice.h in Headers */,
 				DD3DC92027A4BF8E007E5B61 /* Range.h in Headers */,
@@ -3953,6 +4196,7 @@
 				DD3DC91D27A4BF8E007E5B61 /* RefPtr.h in Headers */,
 				4BF93AD32C8B53C100F0E06C /* RefTrackerMixin.h in Headers */,
 				3A5BCFA3298768E300E0ABB2 /* RefVector.h in Headers */,
+				281BEBEE4B6E57EB22E68EEA /* reinterpret.h in Headers */,
 				DD3DC8C727A4BF8E007E5B61 /* ResourceUsage.h in Headers */,
 				DD3DC92127A4BF8E007E5B61 /* RetainPtr.h in Headers */,
 				2604010101010101010101AA /* RetainRef.h in Headers */,
@@ -3983,9 +4227,22 @@
 				DD3DC88627A4BF8E007E5B61 /* SetForScope.h in Headers */,
 				DD3DC8BB27A4BF8E007E5B61 /* SHA1.h in Headers */,
 				DD3DC88B27A4BF8E007E5B61 /* SharedTask.h in Headers */,
+				84770766F27890B3ADBDAB34 /* shl_n.h in Headers */,
+				92A55854DF091783BCF48147 /* shr_n.h in Headers */,
+				828EF0AAA41FBF911CF859B6 /* shrn_n.h in Headers */,
 				DDF307F227C086EA006A526F /* Signals.h in Headers */,
 				DD03059327B5DA0D00344002 /* SignedPtr.h in Headers */,
 				E35702522C9D4CEC009292DE /* simd128.h in Headers */,
+				D92C205164BC5D219A7AA140 /* simde-align.h in Headers */,
+				11D05ECE98AEB2DBE4902124 /* simde-arch.h in Headers */,
+				14B3BDACB1FE6DE1D792C356 /* simde-bf16.h in Headers */,
+				99CDCE55255AC0C0BD30A885 /* simde-common.h in Headers */,
+				CFB1953E3474B0191640A2DB /* simde-constify.h in Headers */,
+				3ABA2E81777B1D065A3801C6 /* simde-detect-clang.h in Headers */,
+				8F1BFD2776AC0407D4ED2239 /* simde-diagnostic.h in Headers */,
+				2FE473443686A283B2370961 /* simde-f16.h in Headers */,
+				0A01957256D1D06E4FD49B04 /* simde-features.h in Headers */,
+				386CB35C78F651EE791FB312 /* simde-math.h in Headers */,
 				E3ABBABE2BE88FBE00D84916 /* simde.h in Headers */,
 				E38C82692BECAE9D0071EF52 /* SIMDHelpers.h in Headers */,
 				E38C7CD82C366A1800BB9B18 /* SIMDUTF.h in Headers */,
@@ -4008,6 +4265,9 @@
 				DD3DC87727A4BF8E007E5B61 /* Spectrum.h in Headers */,
 				9FA6E9C851704768955938F6 /* SpinBackoff.h in Headers */,
 				0FA1B2C30000000000000002 /* SSACalculator.h in Headers */,
+				00BC629ACB8D8105F1872F80 /* st1.h in Headers */,
+				C583B7CCC88559F86D9CCA0B /* st2.h in Headers */,
+				319AF981FB5813DDB564D796 /* st4.h in Headers */,
 				DD3DC97F27A4BF8E007E5BC1 /* StackAllocation.h in Headers */,
 				DD3DC97F27A4BF8E007E5B61 /* StackBounds.h in Headers */,
 				DD3DC98E27A4BF8E007E5B61 /* StackCheck.h in Headers */,
@@ -4049,9 +4309,9 @@
 				DDF307E427C086DF006A526F /* StringView.h in Headers */,
 				DDF3073E27C086CD006A526F /* strtod.h in Headers */,
 				E3260E982DA0E508003FC93F /* StructDump.h in Headers */,
+				2517816F882DA74571411F44 /* sub.h in Headers */,
 				FF8CB4012A88C0D3004AF498 /* SuperFastHash.h in Headers */,
 				DD3DC89A27A4BF8E007E5B61 /* SuspendableWorkQueue.h in Headers */,
-				E396C11E2BE885D9000CBAE1 /* sve.h in Headers */,
 				9758E8F02DDCA639004434FD /* SwiftBridging.h in Headers */,
 				DDF307DA27C086DF006A526F /* SymbolImpl.h in Headers */,
 				DDF307EC27C086DF006A526F /* SymbolRegistry.h in Headers */,
@@ -4092,10 +4352,12 @@
 				DD3DC8A827A4BF8E007E5B61 /* TrailingArray.h in Headers */,
 				DD3DC97127A4BF8E007E5B61 /* TranslatedProcess.h in Headers */,
 				DD3DC87627A4BF8E007E5B61 /* TriState.h in Headers */,
+				EE3A6E0799FA0E06535A5699 /* tst.h in Headers */,
 				DD3DC87427A4BF8E007E5B61 /* TypeCasts.h in Headers */,
 				DDF3070C27C086CC006A526F /* TypeCastsCF.h in Headers */,
 				DDF306FD27C086CC006A526F /* TypeCastsCocoa.h in Headers */,
 				449EEC7E2D93788B008E7C80 /* TypeCastsOSObject.h in Headers */,
+				62CD20A4C9114A3545DA9791 /* types.h in Headers */,
 				5164042F2AB1D4DD0042B1C3 /* TypeTraits.h in Headers */,
 				FE03831D2ABC04F700A576A2 /* TZoneMalloc.h in Headers */,
 				FE03831C2ABC04F700A576A2 /* TZoneMallocInlines.h in Headers */,
@@ -4123,6 +4385,9 @@
 				CDD4AC7A2D9C309A00D11414 /* UTF8CStringView.h in Headers */,
 				DDF306F527C086CC006A526F /* utils.h in Headers */,
 				DD3DC8C227A4BF8E007E5B61 /* UUID.h in Headers */,
+				6090C592DF72BCC205264CA2 /* uzp.h in Headers */,
+				EFE3E208DB2AE19D3984361A /* uzp1.h in Headers */,
+				542B270BA06A647C65740782 /* uzp2.h in Headers */,
 				DD3DC98127A4BF8E007E5B62 /* ValidatedReinterpretCast.h in Headers */,
 				DD3DC86D27A4BF8E007E5B61 /* ValueCheck.h in Headers */,
 				144177D62D89B7C100F5099E /* ValueOrReference.h in Headers */,
@@ -4165,6 +4430,9 @@
 				46BD41CA2EC723B2002ED70B /* XPCObjectPtr.h in Headers */,
 				DDF306EA27C08654006A526F /* XPCSPI.h in Headers */,
 				E32B4F3D2E0C698F00BDA4FD /* XTSPI.h in Headers */,
+				DFF5C22EDB0CD494E23A60C0 /* zip.h in Headers */,
+				77B037590F846293E4304F72 /* zip1.h in Headers */,
+				F1C2E3809D6CAA125BCFC65C /* zip2.h in Headers */,
 				145DE2882CE95CE700F9F1D2 /* ZippedRange.h in Headers */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

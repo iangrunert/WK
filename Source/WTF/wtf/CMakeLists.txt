@@ -457,8 +457,73 @@ set(WTF_PUBLIC_HEADERS
     posix/POSIXExtras.h
 
     simde/simde.h
-    simde/arm/neon.h
-    simde/arm/sve.h
+    simde/arm/neon/add.h
+    simde/arm/neon/addlv.h
+    simde/arm/neon/addv.h
+    simde/arm/neon/and.h
+    simde/arm/neon/bic.h
+    simde/arm/neon/bsl.h
+    simde/arm/neon/ceq.h
+    simde/arm/neon/ceqz.h
+    simde/arm/neon/cge.h
+    simde/arm/neon/cgt.h
+    simde/arm/neon/cle.h
+    simde/arm/neon/clt.h
+    simde/arm/neon/combine.h
+    simde/arm/neon/cvt.h
+    simde/arm/neon/dup_n.h
+    simde/arm/neon/eor.h
+    simde/arm/neon/get_high.h
+    simde/arm/neon/get_lane.h
+    simde/arm/neon/get_low.h
+    simde/arm/neon/ld1.h
+    simde/arm/neon/ld1q_x2.h
+    simde/arm/neon/ld2.h
+    simde/arm/neon/ld4.h
+    simde/arm/neon/max.h
+    simde/arm/neon/maxv.h
+    simde/arm/neon/min.h
+    simde/arm/neon/minv.h
+    simde/arm/neon/movl.h
+    simde/arm/neon/movl_high.h
+    simde/arm/neon/movn.h
+    simde/arm/neon/mvn.h
+    simde/arm/neon/orn.h
+    simde/arm/neon/orr.h
+    simde/arm/neon/padd.h
+    simde/arm/neon/qadd.h
+    simde/arm/neon/qmovn.h
+    simde/arm/neon/qsub.h
+    simde/arm/neon/qtbl.h
+    simde/arm/neon/reinterpret.h
+    simde/arm/neon/shl_n.h
+    simde/arm/neon/shr_n.h
+    simde/arm/neon/shrn_n.h
+    simde/arm/neon/st1.h
+    simde/arm/neon/st2.h
+    simde/arm/neon/st4.h
+    simde/arm/neon/sub.h
+    simde/arm/neon/tst.h
+    simde/arm/neon/types.h
+    simde/arm/neon/uzp.h
+    simde/arm/neon/uzp1.h
+    simde/arm/neon/uzp2.h
+    simde/arm/neon/zip.h
+    simde/arm/neon/zip1.h
+    simde/arm/neon/zip2.h
+    simde/check.h
+    simde/debug-trap.h
+    simde/hedley.h
+    simde/simde-align.h
+    simde/simde-arch.h
+    simde/simde-bf16.h
+    simde/simde-common.h
+    simde/simde-constify.h
+    simde/simde-detect-clang.h
+    simde/simde-diagnostic.h
+    simde/simde-f16.h
+    simde/simde-features.h
+    simde/simde-math.h
     simde/wasm/simd128.h
 
     simdutf/simdutf_impl.h
