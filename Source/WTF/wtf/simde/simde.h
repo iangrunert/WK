@@ -4399,9 +4399,9 @@ ALWAYS_INLINE void simde_mm_pause()
 IGNORE_WARNINGS_BEGIN("constant-conversion")
 IGNORE_WARNINGS_BEGIN("uninitialized")
 // The portable NEON emulation is third-party code that is not -Wunsafe-buffer-usage clean.
+// neon.h holds only the NEON operations WebKit uses; see regenerate-neon.sh to add one.
 WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN
 #include <wtf/simde/arm/neon.h>
-#include <wtf/simde/arm/sve.h>
 WTF_ALLOW_UNSAFE_BUFFER_USAGE_END
 IGNORE_WARNINGS_END
 IGNORE_WARNINGS_END
@@ -4409,5 +4409,41 @@ IGNORE_WARNINGS_END
 #if defined(_MSC_VER) && defined(__clang__)
 #pragma pop_macro("_MSC_VER")
 #endif
+
+// The few x86 operations WebKit uses, without SIMDe's x86 emulation layer. Callers use them
+// only on x86_64, where SSE2 is always available and neon.h has already included <emmintrin.h>.
+#if CPU(X86_64)
+ALWAYS_INLINE int simde_mm_movemask_epi8(__m128i a)
+{
+    return _mm_movemask_epi8(a);
+}
+
+ALWAYS_INLINE int simde_mm_test_all_zeros(__m128i a, __m128i mask)
+{
+#if defined(__SSE4_1__)
+    return _mm_testz_si128(a, mask);
+#else
+    return _mm_movemask_epi8(_mm_cmpeq_epi8(_mm_and_si128(a, mask), _mm_setzero_si128())) == 0xffff;
+#endif
+}
+#endif
+
+// Same instructions as SIMDe's simde_mm_pause(), which lives in its x86 emulation layer.
+ALWAYS_INLINE void simde_mm_pause()
+{
+#if CPU(X86_64)
+    _mm_pause();
+#elif CPU(X86)
+    __asm__ __volatile__("pause");
+#elif CPU(ARM64) || CPU(ARM)
+    __asm__ __volatile__("isb\n");
+#elif CPU(PPC) || CPU(PPC64) || CPU(PPC64LE)
+    __asm__ __volatile__("or 27,27,27" ::: "memory");
+#elif CPU(RISCV64) && COMPILER(GCC)
+    __builtin_riscv_pause();
+#else
+    __asm__ __volatile__("nop" ::: "memory");
+#endif
+}
 
 #endif // CPU(ARM64) && OS(DARWIN)
