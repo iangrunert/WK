@@ -89,15 +89,6 @@ public:
     { }
 #endif
 
-// MSVC doesn't seem to treat functions with different calling conventions as
-// different types; these methods already defined for fastcall, below.
-#if CALLING_CONVENTION_IS_STDCALL && !OS(WINDOWS)
-    template<typename Out, typename... In>
-    constexpr CodePtr(Out(CDECL *ptr)(In...))
-        : m_value(encodeFunc(ptr))
-    { }
-#endif
-
 #if COMPILER_SUPPORTS(FASTCALL_CALLING_CONVENTION)
     template<typename Out, typename... In>
     constexpr CodePtr(Out(FASTCALL *ptr)(In...))

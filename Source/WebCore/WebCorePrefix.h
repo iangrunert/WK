@@ -97,41 +97,6 @@
 #include <CoreGraphics/CoreGraphics.h>
 #endif
 
-#if OS(WINDOWS)
-#ifndef CF_IMPLICIT_BRIDGING_ENABLED
-#define CF_IMPLICIT_BRIDGING_ENABLED
-#endif
-
-#ifndef CF_IMPLICIT_BRIDGING_DISABLED
-#define CF_IMPLICIT_BRIDGING_DISABLED
-#endif
-
-#if USE(CF)
-#include <CoreFoundation/CFBase.h>
-#endif
-
-#ifndef CF_ENUM
-#define CF_ENUM(_type, _name) _type _name; enum
-#endif
-#ifndef CF_OPTIONS
-#define CF_OPTIONS(_type, _name) _type _name; enum
-#endif
-#ifndef CF_ENUM_DEPRECATED
-#define CF_ENUM_DEPRECATED(_macIntro, _macDep, _iosIntro, _iosDep)
-#endif
-#ifndef CF_ENUM_AVAILABLE
-#define CF_ENUM_AVAILABLE(_mac, _ios)
-#endif
-#endif
-
-#if PLATFORM(WIN)
-#include <windows.h>
-#else
-
-#if OS(WINDOWS)
-#include <windows.h>
-#endif // OS(WINDOWS)
-
 #if USE(OS_LOG)
 #include <os/log.h>
 #endif
@@ -147,8 +112,6 @@
 #define _SECURITY_SECTRUSTEDAPPLICATION_H_
 #endif
 #include <CoreServices/CoreServices.h>
-#endif
-
 #endif
 
 #ifdef __OBJC__

@@ -32,17 +32,7 @@ namespace WTF {
 
 #if USE(ASM_CURRENT_STACK_POINTER)
 
-#if CPU(X86) && COMPILER(MSVC)
-extern "C" __declspec(naked) void currentStackPointer()
-{
-    __asm {
-        mov eax, esp
-        add eax, 4
-        ret
-    }
-}
-
-#elif CPU(X86)
+#if CPU(X86)
 __asm__(
     ".text" "\n"
     ".globl " SYMBOL_STRING(currentStackPointer) "\n"

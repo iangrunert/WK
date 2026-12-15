@@ -31,14 +31,7 @@
 
 #pragma once
 
-#if defined(_MSC_VER) && !defined(__GNUC__) && !defined(__clang__)
-#define BRIGAND_COMP_MSVC
-#if _MSC_VER == 1900
-#define BRIGAND_COMP_MSVC_2015
-#elif _MSC_VER == 1800
-#define BRIGAND_COMP_MSVC_2013
-#endif
-#elif defined(__GNUC__)
+#if defined(__GNUC__)
 #ifndef __clang__
 #define BRIGAND_COMP_GCC
 #else
@@ -848,19 +841,6 @@ namespace detail
 
 namespace brigand
 {
-#ifdef BRIGAND_COMP_MSVC_2013
-    namespace detail
-    {
-        template <bool...> struct bools_ {};
-        template< typename Sequence, typename Predicate, typename... Ts> struct all_impl;
-        template< template<class...> class Sequence, typename Predicate, typename... Ts>
-        struct  all_impl<Sequence<Ts...>, Predicate>
-            : std::is_same< bools_<true, ::brigand::apply<Predicate, Ts>::value...>
-            , bools_<::brigand::apply<Predicate, Ts>::value..., true>
-            >
-        {};
-    }
-#else
     namespace detail
     {
         struct all_same
@@ -898,27 +878,11 @@ namespace brigand
             using type = bool_<(F<T>::type::value != 0 && tester.value)>;
         };
     }
-#endif
     template <typename Sequence, typename Predicate = detail::non_null>
     using all = typename detail::all_impl<Sequence, Predicate>::type;
 }
 namespace brigand
 {
-#ifdef BRIGAND_COMP_MSVC_2013
-    namespace detail
-    {
-        template<typename Sequence, typename Pred> struct none_impl
-        {
-            template<typename T>
-            struct nope
-            {
-                using that = brigand::apply<Pred, T>;
-                using type = bool_<!that::value>;
-            };
-            using type = all<Sequence, nope<_1>>;
-        };
-    }
-#else
   namespace detail
   {
       template <typename Sequence, typename Predicate>
@@ -947,7 +911,6 @@ namespace brigand
           using type = bool_<(F<T>::type::value == 0 && tester.value)>;
       };
   }
-#endif
   template< typename Sequence, typename Predicate = detail::non_null>
   using none = typename detail::none_impl<Sequence,Predicate>::type;
 }
@@ -1367,21 +1330,10 @@ namespace brigand
   {
     template<class T, class, class, T>
     struct range_cat;
-#ifdef BRIGAND_COMP_MSVC
-    template<class T, T Start, T Int>
-    struct int_plus
-    {
-      using type = std::integral_constant<T, Start + Int>;
-    };
-#endif
     template<class T, class... Ts, T... Ints, T Start>
     struct range_cat<T, list<Ts...>, list<std::integral_constant<T, Ints>...>, Start>
     {
-#ifdef BRIGAND_COMP_MSVC
-      using type = list<Ts..., typename int_plus<T, Start, Ints>::type...>;
-#else
       using type = list<Ts..., std::integral_constant<T, Start + Ints>...>;
-#endif
     };
     template<class T, T Start, std::size_t N>
     struct range_impl
@@ -1404,21 +1356,10 @@ namespace brigand
     };
     template<class T, class, class, T>
     struct reverse_range_cat;
-#ifdef BRIGAND_COMP_MSVC
-    template<class T, T Start, T Int>
-    struct int_minus
-    {
-      using type = std::integral_constant<T, Int - Start>;
-    };
-#endif
     template<class T, class... Ts, T... Ints, T Start>
     struct reverse_range_cat<T, list<Ts...>, list<std::integral_constant<T, Ints>...>, Start>
     {
-#ifdef BRIGAND_COMP_MSVC
-      using type = list<Ts..., typename int_minus<T, Start, Ints>::type...>;
-#else
       using type = list<Ts..., std::integral_constant<T, Ints - Start>...>;
-#endif
     };
     template<class T, T Start, std::size_t N>
     struct reverse_range_impl

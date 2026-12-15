@@ -882,15 +882,6 @@ inline int64_t tryConvertToInt52(double number)
 #else
     if (number != number)
         return JSValue::notInt52;
-#if OS(WINDOWS) && CPU(X86)
-    // The VS Compiler for 32-bit builds generates a floating point error when attempting to cast
-    // from an infinity to a 64-bit integer. We leave this routine with the floating point error
-    // left in a register, causing undefined behavior in later floating point operations.
-    //
-    // To avoid this issue, we check for infinity here, and return false in that case.
-    if (std::isinf(number))
-        return JSValue::notInt52;
-#endif
     int64_t asInt64 = static_cast<int64_t>(number);
     if (asInt64 != number)
         return JSValue::notInt52;

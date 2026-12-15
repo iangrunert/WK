@@ -79,7 +79,7 @@ private:
 ALWAYS_INLINE static void assertStackPointerIsAligned()
 {
 #ifndef NDEBUG
-#if CPU(X86) && !OS(WINDOWS)
+#if CPU(X86)
     uintptr_t stackPointer;
 
     __asm__("movl %%esp,%0" : "=r"(stackPointer));

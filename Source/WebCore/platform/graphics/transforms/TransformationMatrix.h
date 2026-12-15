@@ -51,12 +51,8 @@ typedef struct CGAffineTransform CGAffineTransform;
 class SkM44;
 #endif
 
-#if PLATFORM(WIN) || (PLATFORM(GTK) && OS(WINDOWS))
-#if COMPILER(MINGW) && !COMPILER(MINGW64)
-typedef struct _XFORM XFORM;
-#else
+#if PLATFORM(WIN)
 typedef struct tagXFORM XFORM;
-#endif
 #endif
 
 namespace WTF {
@@ -443,7 +439,7 @@ public:
     WEBCORE_EXPORT operator SkM44() const;
 #endif
 
-#if PLATFORM(WIN) || (PLATFORM(GTK) && OS(WINDOWS))
+#if PLATFORM(WIN)
     WEBCORE_EXPORT operator XFORM() const;
 #endif
 

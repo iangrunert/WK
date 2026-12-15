@@ -587,9 +587,6 @@ void InbandTextTrackPrivateAVF::processVTTSamples(CFArrayRef nativeSamples, cons
 
 bool InbandTextTrackPrivateAVF::readVTTSampleBuffer(CMSampleBufferRef sampleBuffer, RetainPtr<CMFormatDescriptionRef>& formatDescription)
 {
-#if OS(WINDOWS) && HAVE(AVCFPLAYERITEM_CALLBACK_VERSION_2)
-    return false;
-#else
     RetainPtr blockBuffer = PAL::CMSampleBufferGetDataBuffer(sampleBuffer);
     auto bufferLength = PAL::CMBlockBufferGetDataLength(blockBuffer.get());
     if (bufferLength < ISOBox::minimumBoxSize()) {
@@ -603,7 +600,6 @@ bool InbandTextTrackPrivateAVF::readVTTSampleBuffer(CMSampleBufferRef sampleBuff
     formatDescription = PAL::CMSampleBufferGetFormatDescription(sampleBuffer);
 
     return true;
-#endif
 }
 
 } // namespace WebCore
