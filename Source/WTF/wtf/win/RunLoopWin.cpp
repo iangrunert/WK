@@ -226,6 +226,13 @@ RunLoop::CycleResult RunLoop::cycle(RunLoopMode)
     return CycleResult::Continue;
 }
 
+void RunLoop::waitForMessagesOrTimers()
+{
+    auto& runLoop = RunLoop::currentSingleton();
+    if (DWORD timeout = runLoop.msTillNextTimer())
+        ::MsgWaitForMultipleObjectsEx(0, nullptr, timeout, QS_ALLINPUT, MWMO_INPUTAVAILABLE);
+}
+
 void RunLoop::dispatchMessage(MSG& message)
 {
     if (m_windowsMessageHandler && m_windowsMessageHandler(message))

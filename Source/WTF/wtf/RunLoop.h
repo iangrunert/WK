@@ -155,6 +155,8 @@ public:
 #if USE(WINDOWS_EVENT_LOOP)
     using WindowsMessageHandler = Function<bool(MSG&)>;
     WTF_EXPORT_PRIVATE static void setWindowsMessageHandler(WindowsMessageHandler&&);
+    // Blocks until a message is posted or the next timer is due. Unlike cycle(), this doesn't run anything.
+    WTF_EXPORT_PRIVATE static void waitForMessagesOrTimers();
     static void registerRunLoopMessageWindowClass();
 #endif
 
