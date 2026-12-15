@@ -58,6 +58,11 @@ header: <WebCore/Pasteboard.h>
     String text;
     String markup;
 #endif
+#if PLATFORM(WIN)
+    bool canSmartCopyOrDelete;
+    String text;
+    String markup;
+#endif
 #if USE(LIBWPE) && !PLATFORM(WPE)
     String text;
     String markup;

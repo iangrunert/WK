@@ -950,7 +950,6 @@ static IntPoint dragLocForSelectionDrag(LocalFrame& src)
 
 void DragController::prepareForDragStart(LocalFrame& source, OptionSet<DragSourceAction> actionMask, Element& element, DataTransfer& dataTransfer, const IntPoint& dragOrigin) const
 {
-#if !PLATFORM(WIN)
     Ref protectedSource { source };
     auto hitTestResult = hitTestResultForDragStart(source, element, dragOrigin);
     if (!hitTestResult)
@@ -977,14 +976,6 @@ void DragController::prepareForDragStart(LocalFrame& source, OptionSet<DragSourc
     auto linkURL = hitTestResult->absoluteLinkURL();
     if (actionMask.contains(DragSourceAction::Link) && !linkURL.isEmpty() && protect(protect(source.document())->securityOrigin())->canDisplay(linkURL, OriginAccessPatternsForWebProcess::singleton()))
         editor->copyURL(linkURL, hitTestResult->textContent().simplifyWhiteSpace(deprecatedIsSpaceOrNewline), pasteboard);
-#else
-    // FIXME: Make this work on Windows by implementing Editor::writeSelectionToPasteboard and Editor::writeImageToPasteboard.
-    UNUSED_PARAM(source);
-    UNUSED_PARAM(actionMask);
-    UNUSED_PARAM(element);
-    UNUSED_PARAM(dataTransfer);
-    UNUSED_PARAM(dragOrigin);
-#endif
 }
 
 std::optional<HitTestResult> DragController::hitTestResultForDragStart(LocalFrame& source, Element& element, const IntPoint& location) const
@@ -1099,12 +1090,7 @@ bool DragController::startDrag(LocalFrame& src, const DragState& state, OptionSe
                 }
             } else {
                 if (mustUseLegacyDragClient) {
-#if !PLATFORM(WIN)
                     protect(src.editor())->writeSelectionToPasteboard(dataTransfer->pasteboard());
-#else
-                    // FIXME: Convert Windows to match the other platforms and delete this.
-                    dataTransfer->pasteboard().writeSelection(*selectionRange, src.editor().canSmartCopyOrDelete(), src, IncludeImageAltTextForDataTransfer);
-#endif
                 } else {
 #if PLATFORM(COCOA)
                     protect(src.editor())->writeSelection(pasteboardWriterData);

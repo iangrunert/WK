@@ -490,74 +490,6 @@ void Pasteboard::setDragImage(DragImage&&, const IntPoint&)
 }
 #endif
 
-void Pasteboard::writeRangeToDataObject(const SimpleRange& selectedRange, LocalFrame& frame)
-{
-    if (!m_writableDataObject)
-        return;
-
-    STGMEDIUM medium { };
-    medium.tymed = TYMED_HGLOBAL;
-
-    Vector<char> data;
-    markupToCFHTML(serializePreservingVisualAppearance(selectedRange, nullptr, AnnotateForInterchange::Yes),
-        selectedRange.start.container->document().url().string(), data);
-    medium.hGlobal = createGlobalData(data);
-    if (medium.hGlobal && FAILED(m_writableDataObject->SetData(htmlFormat(), &medium, TRUE)))
-        ::GlobalFree(medium.hGlobal);
-
-    String str = frame.editor().selectedTextForDataTransfer();
-    replaceNewlinesWithWindowsStyleNewlines(str);
-    replaceNBSPWithSpace(str);
-    medium.hGlobal = createGlobalData(str);
-    if (medium.hGlobal && FAILED(m_writableDataObject->SetData(plainTextWFormat(), &medium, TRUE)))
-        ::GlobalFree(medium.hGlobal);
-
-    medium.hGlobal = 0;
-    if (frame.editor().canSmartCopyOrDelete())
-        m_writableDataObject->SetData(smartPasteFormat(), &medium, TRUE);
-}
-
-void Pasteboard::writeSelection(const std::optional<SimpleRange>& selectedRange, bool canSmartCopyOrDelete, LocalFrame& frame, ShouldSerializeSelectedTextForDataTransfer shouldSerializeSelectedTextForDataTransfer)
-{
-    clear();
-
-    if (!selectedRange)
-        return;
-
-    // Put CF_HTML format on the pasteboard 
-    if (::OpenClipboard(m_owner)) {
-        Vector<char> data;
-        // FIXME: Use ResolveURLs::YesExcludingURLsForPrivacy.
-        markupToCFHTML(serializePreservingVisualAppearance(frame.selection().selection()),
-            selectedRange->start.container->document().url().string(), data);
-        HGLOBAL cbData = createGlobalData(data);
-        if (!::SetClipboardData(HTMLClipboardFormat, cbData))
-            ::GlobalFree(cbData);
-        ::CloseClipboard();
-    }
-    
-    // Put plain string on the pasteboard. CF_UNICODETEXT covers CF_TEXT as well
-    String str = shouldSerializeSelectedTextForDataTransfer == IncludeImageAltTextForDataTransfer ? frame.editor().selectedTextForDataTransfer() : frame.editor().selectedText();
-    replaceNewlinesWithWindowsStyleNewlines(str);
-    replaceNBSPWithSpace(str);
-    if (::OpenClipboard(m_owner)) {
-        HGLOBAL cbData = createGlobalData(str);
-        if (!::SetClipboardData(CF_UNICODETEXT, cbData))
-            ::GlobalFree(cbData);
-        ::CloseClipboard();
-    }
-
-    // enable smart-replacing later on by putting dummy data on the pasteboard
-    if (canSmartCopyOrDelete) {
-        if (::OpenClipboard(m_owner)) {
-            ::SetClipboardData(WebSmartPasteFormat, 0);
-            ::CloseClipboard();
-        }
-    }
-
-    writeRangeToDataObject(*selectedRange, frame);
-}
-
 void Pasteboard::writePlainTextToDataObject(const String& text, SmartReplaceOption)
 {
     if (!m_writableDataObject)
@@ -1098,8 +1030,53 @@ void Pasteboard::writeMarkup(const String& markup)
         GlobalFree(medium.hGlobal);
 }
 
-void Pasteboard::write(const PasteboardWebContent&)
+void Pasteboard::write(const PasteboardWebContent& content)
 {
+    Vector<char> cfHTML;
+    markupToCFHTML(content.markup, emptyString(), cfHTML);
+
+    String text = content.text;
+    replaceNewlinesWithWindowsStyleNewlines(text);
+    replaceNBSPWithSpace(text);
+
+    if (m_forCopyAndPaste) {
+        clear();
+
+        if (::OpenClipboard(m_owner)) {
+            HGLOBAL htmlData = createGlobalData(cfHTML);
+            if (htmlData && !::SetClipboardData(HTMLClipboardFormat, htmlData))
+                ::GlobalFree(htmlData);
+
+            // CF_UNICODETEXT covers CF_TEXT as well.
+            HGLOBAL textData = createGlobalData(text);
+            if (textData && !::SetClipboardData(CF_UNICODETEXT, textData))
+                ::GlobalFree(textData);
+
+            // Enable smart replacing later on by putting dummy data on the pasteboard.
+            if (content.canSmartCopyOrDelete)
+                ::SetClipboardData(WebSmartPasteFormat, 0);
+
+            ::CloseClipboard();
+        }
+    }
+
+    if (!m_writableDataObject)
+        return;
+
+    STGMEDIUM medium { };
+    medium.tymed = TYMED_HGLOBAL;
+
+    medium.hGlobal = createGlobalData(cfHTML);
+    if (medium.hGlobal && FAILED(m_writableDataObject->SetData(htmlFormat(), &medium, TRUE)))
+        ::GlobalFree(medium.hGlobal);
+
+    medium.hGlobal = createGlobalData(text);
+    if (medium.hGlobal && FAILED(m_writableDataObject->SetData(plainTextWFormat(), &medium, TRUE)))
+        ::GlobalFree(medium.hGlobal);
+
+    medium.hGlobal = 0;
+    if (content.canSmartCopyOrDelete)
+        m_writableDataObject->SetData(smartPasteFormat(), &medium, TRUE);
 }
 
 void Pasteboard::read(PasteboardWebContentReader&, WebContentReadingPolicy, std::optional<size_t>)
