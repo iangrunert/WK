@@ -290,7 +290,7 @@
 #endif /* ARM */
 
 
-#if BCOMPILER(GCC_COMPATIBLE)
+#if BCOMPILER(GCC_COMPATIBLE) || BCOMPILER(CLANG)
 /* __LP64__ is not defined on 64bit Windows since it uses LLP64. Using __SIZEOF_POINTER__ is simpler. */
 #if __SIZEOF_POINTER__ == 8
 #define BCPU_ADDRESS64 1
@@ -309,7 +309,7 @@
 #error "Unsupported compiler for bmalloc"
 #endif
 
-#if BCOMPILER(GCC_COMPATIBLE)
+#if BCOMPILER(GCC_COMPATIBLE) || BCOMPILER(CLANG)
 #if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
 #define BCPU_BIG_ENDIAN 1
 #elif __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__

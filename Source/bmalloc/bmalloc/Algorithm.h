@@ -208,7 +208,7 @@ inline unsigned ctz(T value)
     using UT = typename std::make_unsigned<T>::type;
     UT uValue = value;
 
-#if BCOMPILER(GCC_COMPATIBLE)
+#if BCOMPILER(GCC_COMPATIBLE) || BCOMPILER(CLANG)
     if (uValue)
         return __builtin_ctzll(uValue);
     return bitSize;
@@ -235,7 +235,7 @@ bool findBitInWord(T word, size_t& startOrResultIndex, size_t endIndex, bool val
     size_t index = startOrResultIndex;
     word >>= index;
 
-#if BCOMPILER(GCC_COMPATIBLE) && (BCPU(X86_64) || BCPU(ARM64))
+#if (BCOMPILER(GCC_COMPATIBLE) || BCOMPILER(CLANG)) && (BCPU(X86_64) || BCPU(ARM64))
     // We should only use ctz() when we know that ctz() is implementated using
     // a fast hardware instruction. Otherwise, this will actually result in
     // worse performance.
