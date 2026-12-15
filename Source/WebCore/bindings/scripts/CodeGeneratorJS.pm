@@ -4349,14 +4349,6 @@ sub GetGnuVTableOffsetForType
 }
 
 # See http://en.wikipedia.org/wiki/Microsoft_Visual_C%2B%2B_Name_Mangling.
-sub GetWinVTableRefForInterface
-{
-    my $interface = shift;
-    my $vtableName = GetWinVTableNameForInterface($interface);
-    return 0 if !$vtableName;
-    return "__identifier(\"" . $vtableName . "\")";
-}
-
 sub GetWinVTableNameForInterface
 {
     my $interface = shift;
@@ -5812,7 +5804,7 @@ sub GenerateImplementation
     if (ShouldGenerateToJSImplementation($hasParent, $interface)) {
         my $vtableNameGnu = GetGnuVTableNameForInterface($interface);
         my $vtableRefGnu = GetGnuVTableRefForInterface($interface);
-        my $vtableRefWin = GetWinVTableRefForInterface($interface);
+        my $vtableNameWin = GetWinVTableNameForInterface($interface);
 
         my $hasChildInterfaces = 0;
         unless ($interface->extendedAttributes->{IgnoreSubclassesWhenGeneratingToJSObject}) {
@@ -5830,8 +5822,17 @@ sub GenerateImplementation
         push(@implContent, <<END) if $vtableNameGnu and not $hasChildInterfaces;
 #if ENABLE(BINDING_INTEGRITY)
 #if PLATFORM(WIN)
-#pragma warning(disable: 4483)
-extern "C" { extern void (*const ${vtableRefWin}[])(); }
+// The \\01 prefix keeps clang from treating this as a redeclaration of the vftable,
+// which this file may also emit. A class with more than one vfptr has no vftable
+// by this name: the linker resolves it to webCoreBindingIntegrityNoVTable instead.
+// It is an inline variable so that each DLL with bindings (WebKit2, the test
+// injected bundle) gets its own copy, guarded for unified sources.
+#ifndef WEBCORE_BINDING_INTEGRITY_NO_VTABLE_DEFINED
+#define WEBCORE_BINDING_INTEGRITY_NO_VTABLE_DEFINED
+extern "C" { inline const char webCoreBindingIntegrityNoVTable = 0; }
+#endif
+extern const char bindingIntegrityVTableFor${interfaceName} __asm__("\\01${vtableNameWin}");
+#pragma comment(linker, "/alternatename:${vtableNameWin}=webCoreBindingIntegrityNoVTable")
 #else
 extern "C" { extern void* ${vtableNameGnu}[]; }
 #endif
@@ -5841,7 +5842,11 @@ static inline void verifyVTable(${implType}* ptr)
     if constexpr (std::is_polymorphic_v<T>) {
         const void* actualVTablePointer = getVTablePointer<T>(ptr);
 #if PLATFORM(WIN)
-        void* expectedVTablePointer = ${vtableRefWin};
+        // The compiler sees the declaration above and the vftable as distinct globals and
+        // would fold comparisons between them to false. opaque() hides the address.
+        const void* expectedVTablePointer = WTF::opaque(static_cast<const void*>(&bindingIntegrityVTableFor${interfaceName}));
+        if (expectedVTablePointer == &webCoreBindingIntegrityNoVTable)
+            return;
 #else
         const void* expectedVTablePointer = ${vtableRefGnu};
 #endif

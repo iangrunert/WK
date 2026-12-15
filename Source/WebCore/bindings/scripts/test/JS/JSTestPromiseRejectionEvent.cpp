@@ -360,8 +360,17 @@ void JSTestPromiseRejectionEvent::analyzeHeap(JSCell* cell, HeapAnalyzer& analyz
 
 #if ENABLE(BINDING_INTEGRITY)
 #if PLATFORM(WIN)
-#pragma warning(disable: 4483)
-extern "C" { extern void (*const __identifier("??_7TestPromiseRejectionEvent@WebCore@@6B@")[])(); }
+// The \01 prefix keeps clang from treating this as a redeclaration of the vftable,
+// which this file may also emit. A class with more than one vfptr has no vftable
+// by this name: the linker resolves it to webCoreBindingIntegrityNoVTable instead.
+// It is an inline variable so that each DLL with bindings (WebKit2, the test
+// injected bundle) gets its own copy, guarded for unified sources.
+#ifndef WEBCORE_BINDING_INTEGRITY_NO_VTABLE_DEFINED
+#define WEBCORE_BINDING_INTEGRITY_NO_VTABLE_DEFINED
+extern "C" { inline const char webCoreBindingIntegrityNoVTable = 0; }
+#endif
+extern const char bindingIntegrityVTableForTestPromiseRejectionEvent __asm__("\01??_7TestPromiseRejectionEvent@WebCore@@6B@");
+#pragma comment(linker, "/alternatename:??_7TestPromiseRejectionEvent@WebCore@@6B@=webCoreBindingIntegrityNoVTable")
 #else
 extern "C" { extern void* _ZTVN7WebCore25TestPromiseRejectionEventE[]; }
 #endif
@@ -371,7 +380,11 @@ static inline void verifyVTable(TestPromiseRejectionEvent* ptr)
     if constexpr (std::is_polymorphic_v<T>) {
         const void* actualVTablePointer = getVTablePointer<T>(ptr);
 #if PLATFORM(WIN)
-        void* expectedVTablePointer = __identifier("??_7TestPromiseRejectionEvent@WebCore@@6B@");
+        // The compiler sees the declaration above and the vftable as distinct globals and
+        // would fold comparisons between them to false. opaque() hides the address.
+        const void* expectedVTablePointer = WTF::opaque(static_cast<const void*>(&bindingIntegrityVTableForTestPromiseRejectionEvent));
+        if (expectedVTablePointer == &webCoreBindingIntegrityNoVTable)
+            return;
 #else
         const void* expectedVTablePointer = itaniumVTableAddressPoint<2>(_ZTVN7WebCore25TestPromiseRejectionEventE);
 #endif
