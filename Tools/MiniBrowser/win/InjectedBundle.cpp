@@ -34,7 +34,9 @@
 void didReceiveMessageToPage(WKBundleRef, WKBundlePageRef page, WKStringRef messageName, WKTypeRef, const void*)
 {
     if (WKStringIsEqualToUTF8CString(messageName, "DumpLayerTree")) {
+        ALLOW_DEPRECATED_DECLARATIONS_BEGIN
         auto frame = WKBundlePageGetMainFrame(page);
+        ALLOW_DEPRECATED_DECLARATIONS_END
         auto text = adoptWK(WKBundleFrameCopyLayerTreeAsText(frame));
         OutputDebugString(createString(text.get()).c_str());
     }

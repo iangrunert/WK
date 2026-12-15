@@ -25,7 +25,7 @@
 
 #pragma once
 
-#ifdef _MSC_VER
+#if defined(_MSC_VER) && !defined(__clang__)
 #define WK_C_API_DEPRECATED
 #define WK_C_API_DEPRECATED_WITH_MESSAGE(...)
 #define WK_C_API_DEPRECATED_WITH_REPLACEMENT(...)
