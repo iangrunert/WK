@@ -65,7 +65,7 @@ OptionSet<DragSourceAction> WebDragClient::dragSourceActionMaskForPoint(const In
 #if PLATFORM(WIN)
 void WebDragClient::startDrag(DragItem, DataTransfer& dataTransfer, Frame&, const std::optional<NodeIdentifier>&)
 {
-    RefPtr page = m_page.get();
+    RefPtr page = m_page;
     COMPtr<IDataObject> dataObject = dataTransfer.pasteboard().dataObject();
     if (!page || !dataObject)
         return;
