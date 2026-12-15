@@ -27,7 +27,6 @@
 #include "MIMEType.h"
 #include "PlatformScreen.h"
 #include "ScreenProperties.h"
-#include <fnmatch.h>
 #include <gst/pbutils/codec-utils.h>
 #include <wtf/NeverDestroyed.h>
 #include <wtf/PrintStream.h>
@@ -821,7 +820,7 @@ GStreamerRegistryScanner::CodecLookupResult GStreamerRegistryScanner::isCodecSup
         auto& codecMap = configuration == Configuration::Decoding ? m_decoderCodecMap : m_encoderCodecMap;
         auto utf8CodecName = makeUTF8CString(codecName);
         for (const auto& [codecId, lookupResult] : codecMap) {
-            if (!fnmatch(makeUTF8CString(codecId).legacyCStringPointer(), utf8CodecName.legacyCStringPointer(), 0)) {
+            if (g_pattern_match_simple(makeUTF8CString(codecId).legacyCStringPointer(), utf8CodecName.legacyCStringPointer())) {
                 bool isSupported = shouldCheckForHardwareUse ? lookupResult.isUsingHardware : true;
                 if (isSupported) {
                     result.isSupported = true;
@@ -938,12 +937,12 @@ MediaPlayerEnums::SupportsType GStreamerRegistryScanner::isMIMETypeSupported(Con
     for (const auto& codec : codecs) {
         bool requiresHardwareSupport = mimeTypesRequiringHardwareSupport
             .findIf([containerType, codec](auto& hardwareMIMEType) -> bool {
-            if (fnmatch(makeUTF8CString(hardwareMIMEType.essence()).legacyCStringPointer(), makeUTF8CString(containerType).legacyCStringPointer(), 0))
+            if (!g_pattern_match_simple(makeUTF8CString(hardwareMIMEType.essence()).legacyCStringPointer(), makeUTF8CString(containerType).legacyCStringPointer()))
                 return false;
             auto hardwareCodecs = hardwareMIMEType.codecs();
             return hardwareCodecs.isEmpty()
                 || hardwareCodecs.findIf([codec](auto& hardwareCodec) -> bool {
-                    return !fnmatch(makeUTF8CString(hardwareCodec).legacyCStringPointer(), makeUTF8CString(codec).legacyCStringPointer(), 0);
+                    return g_pattern_match_simple(makeUTF8CString(hardwareCodec).legacyCStringPointer(), makeUTF8CString(codec).legacyCStringPointer());
             }) != notFound;
         }) != notFound;
         if (!isCodecSupported(configuration, codec, requiresHardwareSupport, caseSensitive))

@@ -9,7 +9,11 @@ if (USE_GSTREAMER)
       else ()
           set(GSTREAMER_COMPONENTS app pbutils)
           if (ENABLE_VIDEO)
-              list(APPEND GSTREAMER_COMPONENTS video mpegts tag gl)
+              list(APPEND GSTREAMER_COMPONENTS video mpegts tag)
+          endif ()
+
+          if (USE_GSTREAMER_GL)
+              list(APPEND GSTREAMER_COMPONENTS gl)
           endif ()
 
           if (ENABLE_WEB_AUDIO)

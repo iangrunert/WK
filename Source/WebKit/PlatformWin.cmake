@@ -154,3 +154,19 @@ if (USE_CAIRO)
 elseif (USE_SKIA)
     include(Platform/Skia.cmake)
 endif ()
+
+if (USE_GSTREAMER)
+    list(APPEND WebKit_SOURCES
+        GPUProcess/media/RemoteAudioDestinationManager.cpp
+    )
+
+    list(APPEND WebKit_SYSTEM_INCLUDE_DIRECTORIES
+        ${GSTREAMER_INCLUDE_DIRS}
+        ${GSTREAMER_AUDIO_INCLUDE_DIRS}
+        ${GSTREAMER_PBUTILS_INCLUDE_DIRS}
+        ${GSTREAMER_VIDEO_INCLUDE_DIRS}
+    )
+    list(APPEND WebKit_LIBRARIES
+        ${GSTREAMER_LIBRARIES}
+    )
+endif ()

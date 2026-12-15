@@ -40,7 +40,7 @@
 #include <wtf/RetainPtr.h>
 #endif
 
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
 #include <wtf/glib/GRefPtr.h>
 typedef struct _GBytes GBytes;
 #endif
@@ -92,7 +92,7 @@ public:
 #if USE(CF)
     NODELETE WEBCORE_EXPORT static Ref<DataSegment> create(RetainPtr<CFDataRef>&&);
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
     WEBCORE_EXPORT static Ref<DataSegment> create(GRefPtr<GBytes>&&);
 #endif
 #if USE(GSTREAMER)
@@ -129,7 +129,7 @@ private:
 #if USE(CF)
     explicit DataSegment(RetainPtr<CFDataRef>&&);
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
     explicit DataSegment(GRefPtr<GBytes>&&);
 #endif
 #if USE(GSTREAMER)
@@ -153,7 +153,7 @@ private:
 #if USE(CF)
         RetainPtr<CFDataRef>,
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
         GRefPtr<GBytes>,
 #endif
 #if USE(GSTREAMER)
@@ -288,7 +288,7 @@ public:
 #if USE(CF)
     WEBCORE_EXPORT static Ref<SharedBuffer> create(CFDataRef WTF_NULLABLE);
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
     WEBCORE_EXPORT static Ref<SharedBuffer> create(GBytes* WTF_NULLABLE);
 #endif
 #if USE(GSTREAMER)
@@ -311,7 +311,7 @@ public:
 #if USE(CF)
     WEBCORE_EXPORT RetainPtr<CFDataRef> createCFData() const;
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
     WEBCORE_EXPORT GRefPtr<GBytes> createGBytes() const;
 #endif
 #if USE(SKIA)
@@ -338,7 +338,7 @@ private:
 #if USE(CF)
     WEBCORE_EXPORT explicit SharedBuffer(CFDataRef WTF_NONNULL);
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
     WEBCORE_EXPORT explicit SharedBuffer(GBytes* WTF_NONNULL);
 #endif
 #if USE(GSTREAMER)

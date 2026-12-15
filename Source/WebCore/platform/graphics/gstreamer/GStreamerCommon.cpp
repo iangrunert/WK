@@ -24,7 +24,6 @@
 
 #if USE(GSTREAMER)
 
-#include "ApplicationGLib.h"
 #include "FloatSize.h"
 #include "GLVideoSinkGStreamer.h"
 #include "GStreamerAudioMixer.h"
@@ -39,7 +38,6 @@
 #include "SharedBuffer.h"
 #include "VideoSinkGStreamer.h"
 #include "WebKitAudioSinkGStreamer.h"
-#include <fnmatch.h>
 #include <mutex>
 #include <wtf/FileSystem.h>
 #include <wtf/HashMap.h>
@@ -78,6 +76,10 @@
 #if ENABLE(MEDIA_STREAM)
 #include "GStreamerCaptureDeviceManager.h"
 #include "GStreamerMediaStreamSource.h"
+#endif
+
+#if USE(GLIB)
+#include "ApplicationGLib.h"
 #endif
 
 #if USE(FLITE)
@@ -1296,10 +1298,12 @@ IGNORE_WARNINGS_BEGIN("cast-align")
             GST_DEBUG("Set media.role as %s on %" GST_PTR_FORMAT, *role, GST_ELEMENT_CAST(object));
 IGNORE_WARNINGS_END
         }
+#if USE(GLIB)
         if (g_object_class_find_property(objectClass, "client-name")) {
             auto& clientName = getApplicationName();
             g_object_set(object, "client-name", makeUTF8CString(clientName).legacyCStringPointer(), nullptr);
         }
+#endif
     }), role.isolatedCopy().releaseImpl().leakRef(), static_cast<GClosureNotify>([](gpointer userData, GClosure*) {
         if (auto* roleImpl = reinterpret_cast<StringImpl*>(userData))
             roleImpl->deref();
@@ -2062,7 +2066,7 @@ bool gstElementMatchesFactoryAndHasProperty(GstElement* element, ASCIILiteral fa
         return gstObjectHasProperty(element, propertyName);
 
     auto nameView = UTF8CStringView::unsafeFromUTF8(GST_OBJECT_NAME(factory));
-    if (fnmatch(factoryNamePattern.characters(), nameView.utf8(), 0))
+    if (!g_pattern_match_simple(factoryNamePattern.characters(), nameView.utf8()))
         return false;
 
     return gstObjectHasProperty(element, propertyName);

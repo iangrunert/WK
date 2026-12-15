@@ -42,7 +42,7 @@
 #include <wtf/cf/VectorCF.h>
 #endif
 
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
 #include <wtf/glib/GSpanExtras.h>
 #endif
 
@@ -566,7 +566,7 @@ DataSegment::DataSegment(RetainPtr<CFDataRef>&& data)
 }
 #endif
 
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
 Ref<DataSegment> DataSegment::create(GRefPtr<GBytes>&& data)
 {
     return adoptRef(*new DataSegment(WTF::move(data)));
@@ -652,7 +652,7 @@ std::span<const uint8_t> DataSegment::span() const LIFETIME_BOUND
 #if USE(CF)
         [](const RetainPtr<CFDataRef>& data) { return WTF::span(data.get()); },
 #endif
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
         [](const GRefPtr<GBytes>& data) -> std::span<const uint8_t> { return WTF::span(data); },
 #endif
 #if USE(GSTREAMER)

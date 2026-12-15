@@ -663,6 +663,9 @@ void RemoteGraphicsContextProxy::drawVideoFrame(const VideoFrame& frame, const F
     if (!sharedVideoFrame)
         return;
     send(Messages::RemoteGraphicsContext::DrawVideoFrame(WTF::move(*sharedVideoFrame), destination, shouldDiscardAlpha, options));
+#else
+    // Without a way to share video frames with the GPU process, send the frame as an image.
+    GraphicsContext::drawVideoFrame(frame, destination, shouldDiscardAlpha, options);
 #endif
 }
 #endif

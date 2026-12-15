@@ -148,7 +148,7 @@
 #endif
 
 /* FIXME: This does not belong in Platform.h and should instead be included in another mechanism (prefix header, config.h, etc) */
-#if USE(GLIB)
+#if USE(GLIB) || USE(GSTREAMER)
 #include <wtf/glib/GTypedefs.h>
 #endif
 

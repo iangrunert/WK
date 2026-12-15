@@ -18,6 +18,16 @@ endif ()
 
 if (USE_GSTREAMER)
     include(platform/GStreamer.cmake)
+
+    list(APPEND WebCore_SOURCES
+        platform/audio/win/AudioBusWin.cpp
+
+        platform/glib/SharedBufferGlib.cpp
+    )
+
+    file(COPY platform/audio/resources/Composite.wav
+        DESTINATION ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/WebKit.resources/audio
+    )
 endif ()
 
 list(APPEND WebCore_PRIVATE_INCLUDE_DIRECTORIES
@@ -154,6 +164,7 @@ list(APPEND WebCore_PRIVATE_FRAMEWORK_HEADERS
 
 list(APPEND WebCore_LIBRARIES
     crypt32
+    dwrite
     iphlpapi
     ole32
     usp10
