@@ -1863,9 +1863,7 @@ private:
     MacroAssembler::Extend m_extend { MacroAssembler::Extend::None };
 };
 
-#if !OS(WINDOWS)
 static_assert(sizeof(Arg) == 16, "Arg is expected to stay 16 bytes.");
-#endif
 
 } // namespace Air
 } // namespace JSC::B3

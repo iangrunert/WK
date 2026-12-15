@@ -333,9 +333,7 @@ private:
     } m_storage;
 };
 
-#if !OS(WINDOWS)
 static_assert(sizeof(Inst) == 64, "Air::Inst is expected to stay 64 bytes.");
-#endif
 static_assert(std::is_trivially_destructible_v<Arg>);
 
 } } } // namespace JSC::B3::Air
