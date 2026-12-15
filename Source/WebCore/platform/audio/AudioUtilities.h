@@ -82,8 +82,9 @@ WEBCORE_EXPORT Vector<uint8_t> flacDescriptionFromFLACMagicCookie(std::span<cons
 // the audio rendering path disabled them in hardware.
 inline float flushDenormalFloatToZero(float f)
 {
-// FIXME: Do any current ports fail this check?
-#if (COMPILER(GCC_COMPATIBLE) && defined(__SSE__)) || (OS(WINDOWS) && COMPILER(MSVC) && defined(_M_IX86_FP) && _M_IX86_FP)
+// Check __SSE__ directly rather than COMPILER(GCC_COMPATIBLE): clang-cl defines __SSE__ on x86-64
+// but not __GNUC__, so it would otherwise take the manual flush below.
+#if defined(__SSE__) || (OS(WINDOWS) && COMPILER(MSVC) && defined(_M_IX86_FP) && _M_IX86_FP)
     return f;
 #else
     return (std::abs(f) < FLT_MIN) ? 0.0f : f;
