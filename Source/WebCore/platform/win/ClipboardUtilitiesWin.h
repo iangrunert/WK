@@ -36,6 +36,7 @@ class Document;
 class DocumentFragment;
 
 UINT customDataClipboardFormat();
+FORMATETC* customDataFormat();
 
 HGLOBAL createGlobalData(const String&);
 HGLOBAL createGlobalData(const Vector<char>&);
@@ -80,6 +81,7 @@ String getCFHTML(IDataObject*);
 String getCFHTML(const DragDataMap*);
 
 void getClipboardData(IDataObject*, FORMATETC* fetc, Vector<String>& dataStrings);
+WEBCORE_EXPORT DragDataMap createDragDataMap(IDataObject*);
 void setClipboardData(IDataObject*, UINT format, const Vector<String>& dataStrings);
 void getFileDescriptorData(IDataObject*, int& size, String& pathname);
 void getFileContentData(IDataObject*, int size, void* dataBlob);

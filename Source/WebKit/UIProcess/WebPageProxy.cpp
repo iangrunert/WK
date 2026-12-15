@@ -5177,6 +5177,15 @@ void WebPageProxy::startDrag(SelectionData&& selectionData, OptionSet<WebCore::D
 }
 #endif
 
+#if PLATFORM(WIN)
+void WebPageProxy::startDrag(DragDataMap&& dragDataMap, OptionSet<WebCore::DragOperation> dragOperationMask)
+{
+    if (RefPtr pageClient = this->pageClient())
+        pageClient->startDrag(WTF::move(dragDataMap), dragOperationMask);
+    didStartDrag();
+}
+#endif
+
 void WebPageProxy::dragEnded(const IntPoint& clientPosition, const IntPoint& globalPosition, OptionSet<WebCore::DragOperation> dragOperationMask)
 {
     if (!hasRunningProcess())

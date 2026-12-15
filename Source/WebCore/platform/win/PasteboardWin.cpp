@@ -120,8 +120,7 @@ std::unique_ptr<Pasteboard> Pasteboard::create(const DragData& dragData)
 {
     if (dragData.platformData())
         return makeUnique<Pasteboard>(dragData.createPasteboardContext(), dragData.platformData());
-    // FIXME: Should add a const overload of dragDataMap so we don't need a const_cast here.
-    return makeUnique<Pasteboard>(dragData.createPasteboardContext(), const_cast<DragData&>(dragData).dragDataMap());
+    return makeUnique<Pasteboard>(dragData.createPasteboardContext(), dragData.dragDataMap());
 }
 #endif
 
@@ -179,6 +178,17 @@ Pasteboard::Pasteboard(std::unique_ptr<PasteboardContext>&& context, const DragD
 
 void Pasteboard::clear()
 {
+    if (!m_forCopyAndPaste) {
+        // A drag pasteboard has its own data object: replace it with an empty one, and leave the system clipboard alone.
+        if (m_writableDataObject) {
+            COMPtr<WCDataObject> dataObject;
+            WCDataObject::createInstance(&dataObject);
+            m_writableDataObject = dataObject;
+            m_dataObject = dataObject.get();
+        }
+        return;
+    }
+
     if (::OpenClipboard(m_owner)) {
         ::EmptyClipboard();
         ::CloseClipboard();
@@ -253,6 +263,18 @@ static void addMIMETypesForFormat(OrderedHashSet<String>& results, const FORMATE
 
 std::optional<PasteboardCustomData> Pasteboard::readPasteboardCustomData()
 {
+    if (!m_forCopyAndPaste) {
+        // A drag pasteboard reads the custom data that was dragged, not the system clipboard's.
+        Vector<String> customData;
+        if (m_dataObject)
+            getClipboardData(m_dataObject.get(), customDataFormat(), customData);
+        else
+            customData = m_dragDataMap.get(customDataClipboardFormat());
+        if (customData.isEmpty() || !customData.first().is8Bit())
+            return std::nullopt;
+        return PasteboardCustomData::fromPersistenceDecoder({ asBytes(customData.first().span8()) });
+    }
+
     if (::IsClipboardFormatAvailable(customDataClipboardFormat()) && ::OpenClipboard(m_owner)) {
         if (HANDLE cbData = ::GetClipboardData(customDataClipboardFormat())) {
             size_t size = GlobalSize(cbData);
@@ -287,6 +309,20 @@ Vector<String> Pasteboard::typesSafeForBindings(const String& origin)
     if (customData && customData->origin() == origin) {
         for (const auto& type : customData->orderedTypes())
             domPasteboardTypes.add(type);
+    }
+
+    if (!m_forCopyAndPaste) {
+        // A drag pasteboard lists the types that were dragged, richest first.
+        auto hasFormat = [&](FORMATETC* format) {
+            return m_dataObject ? SUCCEEDED(m_dataObject->QueryGetData(format)) : m_dragDataMap.contains(format->cfFormat);
+        };
+        if (m_dataObject ? containsHTML(m_dataObject.get()) : containsHTML(&m_dragDataMap))
+            domPasteboardTypes.add(textHTMLContentTypeAtom());
+        if (hasFormat(urlWFormat()) || hasFormat(urlFormat()))
+            domPasteboardTypes.add("text/uri-list"_s);
+        if (hasFormat(plainTextWFormat()) || hasFormat(plainTextFormat()))
+            domPasteboardTypes.add(textPlainContentTypeAtom());
+        return copyToVector(domPasteboardTypes);
     }
 
     domPasteboardTypes.add(textPlainContentTypeAtom());
@@ -1137,6 +1173,46 @@ void Pasteboard::write(const PasteboardBuffer&)
 {
 }
 
+// Writes the data a page put in a DataTransfer to a drag pasteboard's own data object, rather than to the system clipboard.
+static void writeCustomDataToDataObject(WCDataObject& dataObject, const PasteboardCustomData& customData)
+{
+    auto setData = [&](FORMATETC* format, HGLOBAL data) {
+        if (!data)
+            return;
+        STGMEDIUM medium { };
+        medium.tymed = TYMED_HGLOBAL;
+        medium.hGlobal = data;
+        if (FAILED(dataObject.SetData(format, &medium, TRUE)))
+            ::GlobalFree(data);
+    };
+
+    customData.forEachPlatformStringOrBuffer([&](auto& type, auto& stringOrBuffer) {
+        auto* string = std::get_if<String>(&stringOrBuffer);
+        if (!string)
+            return;
+
+        switch (clipboardTypeFromMIMEType(type)) {
+        case ClipboardDataTypeText:
+            setData(plainTextWFormat(), createGlobalData(*string));
+            break;
+        case ClipboardDataTypeURL:
+            WebCore::writeURL(&dataObject, URL { *string }, String(), false, true);
+            break;
+        case ClipboardDataTypeTextHTML: {
+            Vector<char> cfHTML;
+            markupToCFHTML(*string, emptyString(), cfHTML);
+            setData(htmlFormat(), createGlobalData(cfHTML));
+            break;
+        }
+        case ClipboardDataTypeNone:
+            break;
+        }
+    });
+
+    if (customData.hasSameOriginCustomData() || !customData.origin().isEmpty())
+        setData(customDataFormat(), createGlobalData(customData.createSharedBuffer()->span()));
+}
+
 void Pasteboard::writeCustomData(const Vector<PasteboardCustomData>& data, PasteboardWriteType type)
 {
     if (data.isEmpty() || data.size() > 1) {
@@ -1150,6 +1226,12 @@ void Pasteboard::writeCustomData(const Vector<PasteboardCustomData>& data, Paste
     }
 
     clear();
+
+    if (!m_forCopyAndPaste) {
+        if (m_writableDataObject)
+            writeCustomDataToDataObject(*m_writableDataObject, data.first());
+        return;
+    }
 
     if (::OpenClipboard(m_owner)) {
         const auto& customData = data.first();

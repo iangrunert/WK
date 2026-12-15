@@ -1954,9 +1954,16 @@ class WebCore::AuthenticationChallenge {
 };
 
 #if ENABLE(DRAG_SUPPORT)
+#if PLATFORM(WIN)
+using WebCore::DragDataMap = HashMap<unsigned, Vector<String>>;
+#endif
+
 class WebCore::DragData {
 #if PLATFORM(COCOA)
     String pasteboardName();
+#endif
+#if PLATFORM(WIN)
+    WebCore::DragDataMap dragDataMap();
 #endif
     WebCore::IntPoint clientPosition();
     WebCore::IntPoint globalPosition();

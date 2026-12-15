@@ -64,6 +64,10 @@
 #include "InputMethodState.h"
 #endif
 
+#if PLATFORM(WIN) && ENABLE(DRAG_SUPPORT)
+#include <WebCore/DragData.h>
+#endif
+
 #if defined(__swift__) && OS(WINDOWS)
 // The Swift C++ importer eagerly instantiates class-template members
 // (including Vector<T>::span()), and MSVC's STL rejects std::span<T> when T
@@ -2037,6 +2041,9 @@ public:
 #endif
 #if PLATFORM(GTK) || PLATFORM(WPE)
     void startDrag(WebCore::SelectionData&&, OptionSet<WebCore::DragOperation>, std::optional<WebCore::ShareableBitmapHandle>&& dragImage, WebCore::IntPoint&& dragImageHotspot);
+#endif
+#if PLATFORM(WIN)
+    void startDrag(WebCore::DragDataMap&&, OptionSet<WebCore::DragOperation>);
 #endif
 #if ENABLE(MODEL_PROCESS)
     void modelDragEnded(const WebCore::NodeIdentifier);

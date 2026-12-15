@@ -456,4 +456,11 @@ void PageClientImpl::requestDOMPasteAccess(WebCore::DOMPasteAccessCategory, WebC
     completionHandler(WebCore::DOMPasteAccessResponse::DeniedForGesture);
 }
 
+#if ENABLE(DRAG_SUPPORT)
+void PageClientImpl::startDrag(WebCore::DragDataMap&& dragData, OptionSet<WebCore::DragOperation> dragOperationMask)
+{
+    m_view.startDrag(WTF::move(dragData), dragOperationMask);
+}
+#endif
+
 } // namespace WebKit

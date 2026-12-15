@@ -26,6 +26,7 @@
 #include "config.h"
 #include "ClipboardUtilitiesWin.h"
 
+#include "COMPtr.h"
 #include "DocumentFragment.h"
 #include "markup.h"
 #include <pal/text/TextEncoding.h>
@@ -46,6 +47,12 @@ UINT customDataClipboardFormat()
 {
     static UINT format = ::RegisterClipboardFormat(L"WebKit Custom Data Format");
     return format;
+}
+
+FORMATETC* customDataFormat()
+{
+    static FORMATETC format = { static_cast<CLIPFORMAT>(customDataClipboardFormat()), 0, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
+    return &format;
 }
 
 FORMATETC* cfHDropFormat()
@@ -697,6 +704,9 @@ template<typename T> void getStringData(IDataObject* data, FORMATETC* format, Ve
     if (FAILED(data->GetData(format, &store)))
         return;
     auto characters = unsafeMakeSpan(static_cast<const T*>(GlobalLock(store.hGlobal)), ::GlobalSize(store.hGlobal) / sizeof(T));
+    // The buffer is a null-terminated string, and GlobalSize can be larger than the string.
+    if (auto end = std::ranges::find(characters, T { 0 }); end != characters.end())
+        characters = characters.first(end - characters.begin());
     if constexpr (std::is_same_v<T, char>)
         dataStrings.append(String::fromLatin1(characters));
     else
@@ -711,6 +721,9 @@ void getUTF8Data(IDataObject* data, FORMATETC* format, Vector<String>& dataStrin
     if (FAILED(data->GetData(format, &store)))
         return;
     std::span bytes { static_cast<uint8_t*>(GlobalLock(store.hGlobal)), GlobalSize(store.hGlobal) };
+    // The buffer is a null-terminated string, and GlobalSize can be larger than the string.
+    if (auto end = std::ranges::find(bytes, 0); end != bytes.end())
+        bytes = bytes.first(end - bytes.begin());
     dataStrings.append(String(PAL::UTF8Encoding().decode(bytes)));
     GlobalUnlock(store.hGlobal);
     ReleaseStgMedium(&store);
@@ -738,7 +751,34 @@ void getHDropData(IDataObject* data, FORMATETC* format, Vector<String>& dataStri
     ReleaseStgMedium(&store);
 }
 
+// Custom pasteboard data is binary. It's kept byte for byte in an 8-bit string so that it fits in a DragDataMap.
+static void getBinaryData(IDataObject* data, FORMATETC* format, Vector<String>& dataStrings)
+{
+    STGMEDIUM store;
+    if (FAILED(data->GetData(format, &store)))
+        return;
+    std::span bytes { static_cast<const Latin1Character*>(GlobalLock(store.hGlobal)), GlobalSize(store.hGlobal) };
+    dataStrings.append(String(bytes));
+    GlobalUnlock(store.hGlobal);
+    ReleaseStgMedium(&store);
+}
+
 // Setter functions.
+
+static void setBinaryData(IDataObject* data, FORMATETC* format, const Vector<String>& dataStrings)
+{
+    auto& string = dataStrings.first();
+    if (!string.is8Bit())
+        return;
+
+    STGMEDIUM medium { };
+    medium.tymed = TYMED_HGLOBAL;
+    medium.hGlobal = createGlobalData(asBytes(string.span8()));
+    if (!medium.hGlobal)
+        return;
+    data->SetData(format, &medium, FALSE);
+    ::GlobalFree(medium.hGlobal);
+}
 
 void setUTF16Data(IDataObject* data, FORMATETC* format, const Vector<String>& dataStrings)
 {
@@ -803,6 +843,7 @@ static const ClipboardFormatMap& getClipboardMap()
         formatMap.add(filenameWFormat()->cfFormat,  new ClipboardDataItem(filenameWFormat(), getStringData<char16_t>, setUTF16Data));
         formatMap.add(urlFormat()->cfFormat,  new ClipboardDataItem(urlFormat(), getStringData<char>, setUTF8Data));
         formatMap.add(urlWFormat()->cfFormat,  new ClipboardDataItem(urlWFormat(), getStringData<char16_t>, setUTF16Data));
+        formatMap.add(customDataFormat()->cfFormat, new ClipboardDataItem(customDataFormat(), getBinaryData, setBinaryData));
     }
     return formatMap;
 }
@@ -814,6 +855,23 @@ void getClipboardData(IDataObject* dataObject, FORMATETC* format, Vector<String>
     if (found == formatMap.end())
         return;
     found->value->getString(dataObject, found->value->format, dataStrings);
+}
+
+DragDataMap createDragDataMap(IDataObject* dataObject)
+{
+    DragDataMap map;
+    COMPtr<IEnumFORMATETC> iterator;
+    if (!dataObject || FAILED(dataObject->EnumFormatEtc(DATADIR_GET, &iterator)) || !iterator)
+        return map;
+
+    FORMATETC dataFormat;
+    while (iterator->Next(1, &dataFormat, 0) == S_OK) {
+        Vector<String> dataStrings;
+        getClipboardData(dataObject, &dataFormat, dataStrings);
+        if (!dataStrings.isEmpty())
+            map.set(dataFormat.cfFormat, WTF::move(dataStrings));
+    }
+    return map;
 }
 
 void setClipboardData(IDataObject* dataObject, UINT format, const Vector<String>& dataStrings)

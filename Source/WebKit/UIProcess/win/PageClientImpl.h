@@ -162,6 +162,10 @@ private:
 
     void requestDOMPasteAccess(WebCore::DOMPasteAccessCategory, WebCore::DOMPasteRequiresInteraction, WebCore::FrameIdentifier, const WebCore::IntRect&, const String&, CompletionHandler<void(WebCore::DOMPasteAccessResponse)>&&) final;
 
+#if ENABLE(DRAG_SUPPORT)
+    void startDrag(WebCore::DragDataMap&&, OptionSet<WebCore::DragOperation>) final;
+#endif
+
     // Members of PageClientImpl class
     DefaultUndoController m_undoController;
 

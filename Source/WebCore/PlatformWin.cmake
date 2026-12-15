@@ -137,6 +137,7 @@ list(APPEND WebCore_PRIVATE_FRAMEWORK_HEADERS
     platform/win/BString.h
     platform/win/BitmapInfo.h
     platform/win/COMPtr.h
+    platform/win/ClipboardUtilitiesWin.h
     platform/win/GDIUtilities.h
     platform/win/HWndDC.h
     platform/win/SearchPopupMenuDB.h

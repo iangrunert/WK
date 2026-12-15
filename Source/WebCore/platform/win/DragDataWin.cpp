@@ -27,7 +27,6 @@
 #include "config.h"
 #include "DragData.h"
 
-#include "COMPtr.h"
 #include "ClipboardUtilitiesWin.h"
 #include <objidl.h>
 #include <pal/text/TextEncoding.h>
@@ -40,12 +39,13 @@
 
 namespace WebCore {
 
-DragData::DragData(const DragDataMap& data, const IntPoint& clientPosition, const IntPoint& globalPosition, OptionSet<DragOperation> sourceOperationMask, OptionSet<DragApplicationFlags> flags, std::optional<PageIdentifier> pageID)
+DragData::DragData(const DragDataMap& data, const IntPoint& clientPosition, const IntPoint& globalPosition, OptionSet<DragOperation> sourceOperationMask, OptionSet<DragApplicationFlags> flags, OptionSet<DragDestinationAction> destinationActionMask, std::optional<PageIdentifier> pageID)
     : m_clientPosition(clientPosition)
     , m_globalPosition(globalPosition)
     , m_platformDragData(0)
     , m_draggingSourceOperationMask(sourceOperationMask)
     , m_applicationFlags(flags)
+    , m_dragDestinationActionMask(destinationActionMask)
     , m_pageID(pageID)
     , m_dragDataMap(data)
 {
@@ -61,26 +61,6 @@ bool DragData::containsURL(FilenameConversionPolicy filenamePolicy) const
                     || SUCCEEDED(m_platformDragData->QueryGetData(filenameFormat()))));
     return m_dragDataMap.contains(urlWFormat()->cfFormat) || m_dragDataMap.contains(urlFormat()->cfFormat)
         || (filenamePolicy == ConvertFilenames && (m_dragDataMap.contains(filenameWFormat()->cfFormat) || m_dragDataMap.contains(filenameFormat()->cfFormat)));
-}
-
-const DragDataMap& DragData::dragDataMap()
-{
-    if (!m_dragDataMap.isEmpty() || !m_platformDragData)
-        return m_dragDataMap;
-    // Enumerate clipboard content and load it in the map.
-    COMPtr<IEnumFORMATETC> itr;
-
-    if (FAILED(m_platformDragData->EnumFormatEtc(DATADIR_GET, &itr)) || !itr)
-        return m_dragDataMap;
-
-    FORMATETC dataFormat;
-    while (itr->Next(1, &dataFormat, 0) == S_OK) {
-        Vector<String> dataStrings;
-        getClipboardData(m_platformDragData, &dataFormat, dataStrings);
-        if (!dataStrings.isEmpty())
-            m_dragDataMap.set(dataFormat.cfFormat, dataStrings); 
-    }
-    return m_dragDataMap;
 }
 
 void DragData::getDragFileDescriptorData(int& size, String& pathname)
