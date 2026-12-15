@@ -42,6 +42,7 @@ class IntSize;
 namespace WebKit {
 
 class DrawingAreaProxy;
+class NativeWebMouseEvent;
 
 class WebView
     : public API::ObjectImpl<API::Object::Type::View>
@@ -74,6 +75,10 @@ public:
     bool usesOffscreenRendering() const;
 
     void setViewNeedsDisplay(const WebCore::Region&);
+
+#if ENABLE(DRAG_SUPPORT)
+    void startDrag(WebCore::DragDataMap&&, OptionSet<WebCore::DragOperation>);
+#endif
 
     WebPageProxy* page() const { return m_page.get(); }
 
@@ -115,6 +120,10 @@ private:
     void startTrackingMouseLeave();
     void stopTrackingMouseLeave();
 
+#if ENABLE(DRAG_SUPPORT)
+    bool updateDrag(const NativeWebMouseEvent&);
+#endif
+
     bool shouldInitializeTrackPointHack();
 
     void closeInternal();
@@ -154,6 +163,13 @@ private:
     bool m_trackingMouseLeave { false };
     bool m_isBeingDestroyed { false };
     bool m_usesOffscreenRendering { false };
+
+#if ENABLE(DRAG_SUPPORT)
+    std::optional<WebCore::DragDataMap> m_dragData;
+    OptionSet<WebCore::DragOperation> m_dragOperationMask;
+    WebCore::IntPoint m_lastMousePosition;
+    WebCore::IntPoint m_lastGlobalMousePosition;
+#endif
 
     const std::unique_ptr<WebKit::PageClientImpl> m_pageClient;
     const RefPtr<WebPageProxy> m_page;

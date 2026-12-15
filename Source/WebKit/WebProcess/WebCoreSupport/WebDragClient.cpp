@@ -31,6 +31,15 @@
 #include "WebPage.h"
 #include <wtf/TZoneMallocInlines.h>
 
+#if PLATFORM(WIN)
+#include "MessageSenderInlines.h"
+#include "WebPageProxyMessages.h"
+#include <WebCore/COMPtr.h>
+#include <WebCore/DataTransfer.h>
+#include <WebCore/DragData.h>
+#include <WebCore/Pasteboard.h>
+#endif
+
 namespace WebKit {
 using namespace WebCore;
 
@@ -53,7 +62,25 @@ OptionSet<DragSourceAction> WebDragClient::dragSourceActionMaskForPoint(const In
     return m_page.get()->allowedDragSourceActions();
 }
 
-#if !PLATFORM(COCOA) && !PLATFORM(GTK) && !PLATFORM(WPE)
+#if PLATFORM(WIN)
+void WebDragClient::startDrag(DragItem, DataTransfer& dataTransfer, Frame&, const std::optional<NodeIdentifier>&)
+{
+    RefPtr page = m_page.get();
+    COMPtr<IDataObject> dataObject = dataTransfer.pasteboard().dataObject();
+    if (!page || !dataObject)
+        return;
+
+    page->willStartDrag();
+
+    // The UI process doesn't do an OLE drag. It replays the drag from its mouse events, so it only needs the data.
+    DragData dragData(dataObject.get(), { }, { }, { });
+    page->send(Messages::WebPageProxy::StartDrag(dragData.dragDataMap(), dataTransfer.sourceOperationMask()));
+}
+
+void WebDragClient::didConcludeEditDrag()
+{
+}
+#elif !PLATFORM(COCOA) && !PLATFORM(GTK) && !PLATFORM(WPE)
 void WebDragClient::startDrag(DragItem, DataTransfer&, Frame&, const std::optional<NodeIdentifier>&)
 {
 }

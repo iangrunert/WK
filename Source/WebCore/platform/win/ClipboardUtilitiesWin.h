@@ -36,6 +36,7 @@ class Document;
 class DocumentFragment;
 
 UINT customDataClipboardFormat();
+FORMATETC* customDataFormat();
 
 HGLOBAL createGlobalData(const String&);
 HGLOBAL createGlobalData(const Vector<char>&);

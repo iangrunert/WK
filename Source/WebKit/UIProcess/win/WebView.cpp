@@ -43,6 +43,7 @@
 #include "WebProcessPool.h"
 #include <WebCore/Cursor.h>
 #include <WebCore/Document.h>
+#include <WebCore/DragData.h>
 #include <WebCore/Editor.h>
 #include <WebCore/FloatRect.h>
 #include <WebCore/GDIUtilities.h>
@@ -370,11 +371,59 @@ LRESULT WebView::onMouseEvent(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPa
         ASSERT_NOT_REACHED();
     }
 
+#if ENABLE(DRAG_SUPPORT)
+    if (message != WM_MOUSELEAVE) {
+        m_lastMousePosition = roundedIntPoint(mouseEvent->position());
+        m_lastGlobalMousePosition = roundedIntPoint(mouseEvent->globalPosition());
+    }
+    if (updateDrag(mouseEvent)) {
+        handled = true;
+        return 0;
+    }
+#endif
+
     m_page->handleMouseEvent(WTF::move(mouseEvent));
 
     handled = true;
     return 0;
 }
+
+#if ENABLE(DRAG_SUPPORT)
+void WebView::startDrag(DragDataMap&& dragData, OptionSet<DragOperation> dragOperationMask)
+{
+    m_dragData = WTF::move(dragData);
+    m_dragOperationMask = dragOperationMask;
+
+    // Like a system drag, enter the page as soon as the drag starts, where the mouse is.
+    DragData enteredDragData { *m_dragData, m_lastMousePosition, m_lastGlobalMousePosition, m_dragOperationMask };
+    m_page->dragEntered(enteredDragData);
+}
+
+// There is no OLE drag (DoDragDrop runs a modal loop). The mouse events that follow the start
+// of a drag move it over the page and drop it, as WPE does.
+bool WebView::updateDrag(const NativeWebMouseEvent& event)
+{
+    if (!m_dragData || (event.type() != WebEventType::MouseMove && event.type() != WebEventType::MouseUp))
+        return false;
+
+    auto clientPosition = roundedIntPoint(event.position());
+    auto globalPosition = roundedIntPoint(event.globalPosition());
+    // WebPageProxy can move the data out of a DragData it's given, so each call gets its own.
+    auto makeDragData = [&] {
+        return DragData { *m_dragData, clientPosition, globalPosition, m_dragOperationMask };
+    };
+    auto updatedDragData = makeDragData();
+    m_page->dragUpdated(updatedDragData);
+    if (event.type() == WebEventType::MouseUp) {
+        auto dropDragData = makeDragData();
+        m_page->performDragOperation(dropDragData, { }, { }, { });
+        auto dragOperation = m_page->currentDragOperation();
+        m_page->dragEnded(clientPosition, globalPosition, dragOperation ? OptionSet<DragOperation> { *dragOperation } : OptionSet<DragOperation> { });
+        m_dragData = std::nullopt;
+    }
+    return true;
+}
+#endif
 
 LRESULT WebView::onWheelEvent(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam, bool& handled)
 {
