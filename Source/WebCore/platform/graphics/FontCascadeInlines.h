@@ -151,9 +151,5 @@ inline float FontCascade::widthOfSpaceString() const
 
 #include <WebCore/FontCascadeSkiaInlines.h>
 
-#elif PLATFORM(WIN)
-
-#include <WebCore/FontCascadeWinInlines.h>
-
 #endif
 

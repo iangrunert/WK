@@ -45,16 +45,10 @@
 #include <wtf/text/MakeString.h>
 #include <wtf/text/StringBuilder.h>
 
-#if USE(CAIRO)
-#include <WebCore/GraphicsContextCairo.h>
-#endif
-
-#if USE(SKIA)
 #include <WebCore/GraphicsContextSkia.h>
 WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_BEGIN
 #include <skia/core/SkSurface.h>
 WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_END
-#endif
 
 namespace WebKit {
 using namespace WebCore;
@@ -749,7 +743,6 @@ LRESULT WebPopupMenuProxyWin::onLButtonDown(HWND hWnd, UINT message, WPARAM wPar
     return 0;
 }
 
-
 LRESULT WebPopupMenuProxyWin::onLButtonUp(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam, bool& handled)
 {
     handled = true;
@@ -873,33 +866,6 @@ void WebPopupMenuProxyWin::paint(const IntRect& damageRect, HDC hdc)
     if (!m_popup)
         return;
 
-#if USE(CAIRO)
-    if (!m_DC) {
-        m_DC = adoptGDIObject(::CreateCompatibleDC(HWndDC(m_popup)));
-        if (!m_DC)
-            return;
-    }
-
-    if (m_bmp) {
-        bool keepBitmap = false;
-        BITMAP bitmap;
-        if (::GetObject(m_bmp.get(), sizeof(bitmap), &bitmap))
-            keepBitmap = bitmap.bmWidth == clientRect().width() && bitmap.bmHeight == clientRect().height();
-        if (!keepBitmap)
-            m_bmp.clear();
-    }
-    if (!m_bmp) {
-        BitmapInfo bitmapInfo = BitmapInfo::createBottomUp(clientRect().size());
-        void* pixels = 0;
-        m_bmp = adoptGDIObject(::CreateDIBSection(m_DC.get(), &bitmapInfo, DIB_RGB_COLORS, &pixels, 0, 0));
-        if (!m_bmp)
-            return;
-
-        ::SelectObject(m_DC.get(), m_bmp.get());
-    }
-
-    GraphicsContextCairo context(m_DC.get());
-#elif USE(SKIA)
     if (m_surface) {
         if (!(WebCore::IntSize { m_surface->width(), m_surface->height() } == m_clientSize))
             m_surface.reset();
@@ -913,7 +879,6 @@ void WebPopupMenuProxyWin::paint(const IntRect& damageRect, HDC hdc)
     if (!canvas)
         return;
     WebCore::GraphicsContextSkia context(*canvas, WebCore::RenderingMode::Unaccelerated, WebCore::RenderingPurpose::ShareableLocalSnapshot);
-#endif
     float deviceScaleFactor = m_webView->page()->deviceScaleFactor();
     float intrinsicDeviceScaleFactor = m_webView->page()->intrinsicDeviceScaleFactor();
 
@@ -951,18 +916,11 @@ void WebPopupMenuProxyWin::paint(const IntRect& damageRect, HDC hdc)
         context.restore();
     }
 
-#if USE(CAIRO)
-    HWndDC hWndDC;
-    HDC localDC = hdc ? hdc : hWndDC.setHWnd(m_popup);
-
-    ::BitBlt(localDC, damageRect.x(), damageRect.y(), damageRect.width(), damageRect.height(), m_DC.get(), damageRect.x(), damageRect.y(), SRCCOPY);
-#elif USE(SKIA)
     SkPixmap pixmap;
     if (m_surface->peekPixels(&pixmap)) {
         auto bitmapInfo = WebCore::BitmapInfo::createBottomUp(m_clientSize);
         SetDIBitsToDevice(hdc, 0, 0, m_clientSize.width(), m_clientSize.height(), 0, 0, 0, m_clientSize.height(), pixmap.addr(), &bitmapInfo, DIB_RGB_COLORS);
     }
-#endif
 }
 
 bool WebPopupMenuProxyWin::setFocusedIndex(int i, bool hotTracking)

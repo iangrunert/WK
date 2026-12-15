@@ -40,11 +40,6 @@ typedef struct CGImage *CGImageRef;
 #include <wtf/RetainPtr.h>
 OBJC_CLASS NSImage;
 #elif USE(CAIRO)
-#if PLATFORM(WIN)
-#include <wtf/win/GDIObject.h>
-typedef struct HBITMAP__* HBITMAP;
-typedef struct HDC__* HDC;
-#endif
 #include "RefPtrCairo.h"
 #elif USE(SKIA)
 WTF_IGNORE_WARNINGS_IN_THIRD_PARTY_CODE_BEGIN
@@ -62,21 +57,12 @@ class NativeImage;
 using PlatformDragImage = RetainPtr<CGImageRef>;
 #elif PLATFORM(MAC)
 using PlatformDragImage = RetainPtr<NSImage>;
-#elif USE(CAIRO) && PLATFORM(WIN)
-using PlatformDragImage = HBITMAP;
 #elif USE(CAIRO)
 using PlatformDragImage = RefPtr<cairo_surface_t>;
 #elif USE(SKIA)
 using PlatformDragImage = sk_sp<SkImage>;
 #else
 using PlatformDragImage = void*;
-#endif
-
-#if PLATFORM(WIN) && USE(CAIRO)
-class GraphicsContextCairo;
-
-GDIObject<HBITMAP> allocImage(HDC, IntSize, GraphicsContextCairo** targetRef);
-void deallocContext(GraphicsContextCairo*);
 #endif
 
 #if PLATFORM(COCOA)

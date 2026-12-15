@@ -43,12 +43,10 @@
 #include <wtf/NeverDestroyed.h>
 #include <wtf/TZoneMallocInlines.h>
 
-#if USE(SKIA)
 #include <skia/core/SkImage.h>
 IGNORE_CLANG_WARNINGS_BEGIN("cast-align")
 #include <skia/core/SkPixmap.h>
 IGNORE_CLANG_WARNINGS_END
-#endif
 
 // MFSamplePresenterSampleCounter
 // Data type: UINT32
@@ -2810,7 +2808,6 @@ HRESULT MediaPlayerPrivateMediaFoundation::Direct3DPresenter::presentSample(IMFS
     return hr;
 }
 
-#if USE(SKIA)
 void MediaPlayerPrivateMediaFoundation::Direct3DPresenter::paintCurrentFrame(GraphicsContext& context, const FloatRect& destRect)
 {
     int width = m_destRect.right - m_destRect.left;
@@ -2872,7 +2869,6 @@ void MediaPlayerPrivateMediaFoundation::Direct3DPresenter::paintCurrentFrame(Gra
 
     m_memSurface->UnlockRect();
 }
-#endif
 
 HRESULT MediaPlayerPrivateMediaFoundation::Direct3DPresenter::initializeD3D()
 {

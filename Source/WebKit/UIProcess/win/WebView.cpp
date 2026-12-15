@@ -63,16 +63,8 @@
 #include "RemoteInspectorProtocolHandler.h"
 #endif
 
-#if USE(CAIRO)
-#include <WebCore/CairoUtilities.h>
-#include <cairo-win32.h>
-#include <cairo.h>
-#endif
-
-#if USE(SKIA)
 #include <WebCore/BitmapInfo.h>
 #include <skia/core/SkCanvas.h>
-#endif
 
 #if USE(GRAPHICS_LAYER_WC)
 #include "DrawingAreaProxyWC.h"
@@ -497,16 +489,6 @@ void WebView::paint(HDC hdc, const IntRect& dirtyRect)
             // FIXME: We should port WebKit1's rect coalescing logic here.
             Region unpaintedRegion;
             auto intrinsicDeviceScaleFactor = m_page->intrinsicDeviceScaleFactor();
-#if USE(CAIRO)
-            cairo_surface_t* surface = cairo_win32_surface_create(hdc);
-            cairo_surface_set_device_scale(surface, intrinsicDeviceScaleFactor, intrinsicDeviceScaleFactor);
-            cairo_t* context = cairo_create(surface);
-
-            drawingArea->paint(context, dirtyRect, unpaintedRegion);
-    
-            cairo_destroy(context);
-            cairo_surface_destroy(surface);
-#elif USE(SKIA)
             WebCore::IntRect scaledRect = dirtyRect;
             scaledRect.scale(intrinsicDeviceScaleFactor);
             auto info = SkImageInfo::MakeN32Premul(scaledRect.width(), scaledRect.height(), SkColorSpace::MakeSRGB());
@@ -522,7 +504,6 @@ void WebView::paint(HDC hdc, const IntRect& dirtyRect)
                 auto bitmapInfo = WebCore::BitmapInfo::createBottomUp({ pixmap.width(), pixmap.height() });
                 SetDIBitsToDevice(hdc, scaledRect.x(), scaledRect.y(), pixmap.width(), pixmap.height(), 0, 0, 0, pixmap.height(), pixmap.addr(), &bitmapInfo, DIB_RGB_COLORS);
             }
-#endif
     
             auto unpaintedRects = unpaintedRegion.rects();
             for (auto& rect : unpaintedRects)

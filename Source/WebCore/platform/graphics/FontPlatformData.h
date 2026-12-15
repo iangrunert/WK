@@ -34,12 +34,6 @@
 #include <wtf/TZoneMalloc.h>
 #include <wtf/Vector.h>
 
-#if PLATFORM(WIN)
-#include "COMPtr.h"
-#include "FontMemoryResource.h"
-#include "SharedGDIObject.h"
-#endif
-
 #if USE(CAIRO)
 #include "RefPtrCairo.h"
 #elif USE(SKIA)
@@ -70,13 +64,6 @@ typedef const struct __CTFont* CTFontRef;
 
 #if USE(CG)
 #include <CoreGraphics/CoreGraphics.h>
-#endif
-
-#if PLATFORM(WIN)
-#include <wtf/win/GDIObject.h>
-typedef struct HFONT__* HFONT;
-interface IDWriteFont;
-interface IDWriteFontFace;
 #endif
 
 namespace WebCore {
@@ -123,13 +110,6 @@ struct FontPlatformDataAttributes {
     WEBCORE_EXPORT std::optional<FontPlatformSerializedAttributes> serializableAttributes() const;
 #endif
 
-#if PLATFORM(WIN) && USE(CAIRO)
-    FontPlatformDataAttributes(const FontMetadata& metadata, LOGFONT font)
-        : m_metadata(metadata)
-        , m_font(font)
-        { }
-#endif
-
 #if USE(SKIA)
     FontPlatformDataAttributes(const FontMetadata& metadata, SkString familyName, SkFontStyle style, Vector<hb_feature_t>&& features, Vector<SkFontArguments::VariationPosition::Coordinate>&& variations)
         : m_metadata(metadata)
@@ -142,9 +122,7 @@ struct FontPlatformDataAttributes {
 
     FontMetadata m_metadata;
 
-#if PLATFORM(WIN) && USE(CAIRO)
-    LOGFONT m_font;
-#elif USE(CORE_TEXT)
+#if USE(CORE_TEXT)
     RetainPtr<CFDictionaryRef> m_attributes;
     CTFontDescriptorOptions m_options { (CTFontDescriptorOptions)0 }; // FIXME: <rdar://121670125>
     RetainPtr<CFStringRef> m_url;
@@ -272,9 +250,6 @@ struct CustomFontCreationData {
 };
 
 struct FontPlatformSerializedData {
-#if PLATFORM(WIN)
-    LOGFONT logFont;
-#endif
 };
 #endif
 
@@ -320,11 +295,6 @@ public:
     WEBCORE_EXPORT FontPlatformData(RetainPtr<CTFontRef>&&, const FontMetadata&, const FontCustomPlatformData* = nullptr);
 #endif
 
-#if PLATFORM(WIN) && USE(CAIRO)
-    WEBCORE_EXPORT FontPlatformData(GDIObject<HFONT>, float size, bool syntheticBold, bool syntheticOblique, const FontMetricsOverrides& = { }, const FontCustomPlatformData* = nullptr);
-    FontPlatformData(GDIObject<HFONT>, cairo_font_face_t*, float size, bool bold, bool italic, const FontMetricsOverrides& = { }, const FontCustomPlatformData* = nullptr);
-#endif
-
 #if USE(FREETYPE) && USE(CAIRO)
     FontPlatformData(cairo_font_face_t*, RefPtr<FcPattern>&&, float size, bool fixedWidth, bool syntheticBold, bool syntheticOblique, FontOrientation, const FontMetricsOverrides& = { }, const FontCustomPlatformData* = nullptr);
 #elif USE(SKIA)
@@ -347,10 +317,6 @@ public:
     static FontPlatformData cloneWithSyntheticBold(const FontPlatformData&, bool);
 #endif
     void updateSizeWithFontSizeAdjust(const FontSizeAdjust&, float);
-
-#if PLATFORM(WIN)
-    HFONT hfont() const { return m_hfont ? m_hfont->get() : 0; }
-#endif
 
     using IPCData = Variant<FontPlatformSerializedData, CustomFontCreationData>;
 #if USE(CORE_TEXT)
@@ -436,9 +402,6 @@ public:
     struct CreationData {
         const Ref<SharedBuffer> fontFaceData;
         String itemInCollection;
-#if PLATFORM(WIN) && USE(CAIRO)
-        const Ref<FontMemoryResource> m_fontResource;
-#endif
     };
 
     NODELETE WEBCORE_EXPORT const CreationData* creationData() const;
@@ -458,10 +421,6 @@ private:
     CGFloat ctFontSize() const;
 #endif
 
-#if PLATFORM(WIN)
-    void platformDataInit(HFONT, float size);
-#endif
-
 #if USE(SKIA)
     void platformDataInit();
 #endif
@@ -470,9 +429,7 @@ private:
     void buildScaledFont(cairo_font_face_t*);
 #endif
 
-#if PLATFORM(WIN)
-    RefPtr<SharedGDIObject<HFONT>> m_hfont; // FIXME: Delete this in favor of m_hbFont
-#elif USE(CORE_TEXT)
+#if USE(CORE_TEXT)
     RetainPtr<CTFontRef> m_font;
 #endif
 
@@ -512,13 +469,6 @@ private:
 #if USE(CORE_TEXT)
 bool isSystemFont(CTFontRef);
 WEBCORE_EXPORT RetainPtr<CTFontRef> createCTFont(CFDictionaryRef attributes, float size, CTFontDescriptorOptions, CFStringRef referenceURL, CFStringRef desiredPostScriptName);
-#endif
-
-
-#if PLATFORM(WIN)
-// This is a scaling factor for Windows GDI fonts. We do this for
-// subpixel precision when rendering using Uniscribe.
-constexpr int cWindowsFontScaleFactor = 32;
 #endif
 
 } // namespace WebCore

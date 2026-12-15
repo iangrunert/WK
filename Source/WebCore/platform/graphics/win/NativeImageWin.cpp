@@ -26,37 +26,17 @@
 #include "config.h"
 #include "NativeImageWin.h"
 
-#include "HWndDC.h"
 #include "NativeImage.h"
 #include <windows.h>
 #include <wtf/win/GDIObject.h>
-
-#if USE(CAIRO)
-#include "GraphicsContextCairo.h"
-#endif
 
 namespace WebCore {
 
 void drawNativeImageIntoHBITMAP(const NativeImage& image, HBITMAP bitmap)
 {
-#if USE(CAIRO)
-    BITMAP bitmapInfo;
-    if (!::GetObject(bitmap, sizeof(bitmapInfo), &bitmapInfo))
-        return;
-
-    HWndDC screenDC(0);
-    GDIObject dc = adoptGDIObject(::CreateCompatibleDC(screenDC));
-    HGDIOBJ oldBitmap = ::SelectObject(dc.get(), bitmap);
-    {
-        GraphicsContextCairo context(dc.get());
-        context.drawNativeImage(image, FloatRect(0, 0, bitmapInfo.bmWidth, bitmapInfo.bmHeight), { CompositeOperator::Copy });
-    }
-    ::SelectObject(dc.get(), oldBitmap);
-#else
     // FIXME: Implement for Skia.
     UNUSED_PARAM(image);
     UNUSED_PARAM(bitmap);
-#endif
 }
 
 } // namespace WebCore

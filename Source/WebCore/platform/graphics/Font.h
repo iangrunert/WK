@@ -27,10 +27,6 @@
 #include <wtf/Platform.h>
 #include <wtf/WeakPtr.h>
 
-#if PLATFORM(WIN)
-#include <usp10.h>
-#endif
-
 namespace WTF {
 class TextStream;
 }
@@ -144,10 +140,6 @@ public:
     WEBCORE_EXPORT IPCFontData toSerializableFont() const;
     WEBCORE_EXPORT std::optional<InstalledFont> toSerializableInstalledFont() const;
 #endif
-#if PLATFORM(WIN)
-    SCRIPT_CACHE* scriptCache() const LIFETIME_BOUND { return &m_scriptCache; }
-#endif
-
     ColorGlyphType colorGlyphType(Glyph) const;
 
     void ref() const final { RefCounted::ref(); }
@@ -205,10 +197,6 @@ private:
     };
 
     mutable std::unique_ptr<DerivedFonts> m_derivedFontData;
-
-#if PLATFORM(WIN)
-    mutable SCRIPT_CACHE m_scriptCache { 0 };
-#endif
 
     Glyph m_spaceGlyph { 0 };
     Glyph m_zeroWidthSpaceGlyph { 0 };

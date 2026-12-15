@@ -3640,7 +3640,6 @@ sub vcpkgArgsFromFeatures(\@;$)
     my $avif = 0;
     my $jpegxl = 1;
     my $lcms = 1;
-    my $skia = 1;
     my $woff2 = 1;
 
     if (isJSCOnly()) {
@@ -3658,8 +3657,6 @@ sub vcpkgArgsFromFeatures(\@;$)
                     $jpegxl = $featureValue;
                 } elsif ($featureName eq "USE_LCMS") {
                     $lcms = $featureValue;
-                } elsif ($featureName eq "USE_SKIA") {
-                    $skia = $featureValue;
                 } elsif ($featureName eq "USE_WOFF2") {
                     $woff2 = $featureValue;
                 }
@@ -3671,7 +3668,7 @@ sub vcpkgArgsFromFeatures(\@;$)
     push @args, "avif" if $avif;
     push @args, "jpeg-xl" if $jpegxl;
     push @args, "lcms" if $lcms;
-    push @args, $skia ? "skia" : "cairo";
+    push @args, "skia";
     push @args, "woff2" if $woff2;
 
     return "-DVCPKG_MANIFEST_FEATURES=\"" . join(";", @args) . "\"";

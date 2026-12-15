@@ -6,11 +6,7 @@ include(platform/ImageDecoders.cmake)
 include(platform/OpenSSL.cmake)
 include(platform/TextureMapper.cmake)
 
-if (USE_CAIRO)
-    include(platform/Cairo.cmake)
-elseif (USE_SKIA)
-    include(platform/Skia.cmake)
-endif ()
+include(platform/Skia.cmake)
 
 if (USE_DAWN)
     include(platform/Dawn.cmake)
@@ -68,8 +64,6 @@ list(APPEND WebCore_SOURCES
     platform/graphics/egl/GLFenceGL.cpp
     platform/graphics/egl/GraphicsContextGLEGL.cpp
 
-    platform/graphics/opentype/OpenTypeUtilities.cpp
-
     platform/graphics/win/DIBPixelData.cpp
     platform/graphics/win/DisplayRefreshMonitorWin.cpp
     platform/graphics/win/FloatPointWin.cpp
@@ -125,14 +119,11 @@ list(APPEND WebCore_PRIVATE_FRAMEWORK_HEADERS
 
     page/win/FrameWin.h
 
-    platform/graphics/opentype/FontMemoryResource.h
-
     platform/graphics/win/DIBPixelData.h
     platform/graphics/win/FullScreenController.h
     platform/graphics/win/FullScreenControllerClient.h
     platform/graphics/win/FullScreenWindow.h
     platform/graphics/win/LocalWindowsContext.h
-    platform/graphics/win/SharedGDIObject.h
 
     platform/win/BString.h
     platform/win/BitmapInfo.h
@@ -152,7 +143,6 @@ list(APPEND WebCore_LIBRARIES
     crypt32
     iphlpapi
     ole32
-    usp10
     ws2_32
 )
 
@@ -206,32 +196,11 @@ if (ENABLE_VIDEO AND USE_MEDIA_FOUNDATION)
     list(APPEND WebCore_PRIVATE_LIBRARIES MediaFoundation)
 endif ()
 
-if (USE_CAIRO)
-    list(APPEND WebCore_SOURCES
-        platform/graphics/win/ComplexTextControllerUniscribe.cpp
-        platform/graphics/win/FontCacheWin.cpp
-        platform/graphics/win/FontCustomPlatformDataWin.cpp
-        platform/graphics/win/FontDescriptionWin.cpp
-        platform/graphics/win/FontPlatformDataWin.cpp
-        platform/graphics/win/FontWin.cpp
-        platform/graphics/win/GlyphPageTreeNodeWin.cpp
-        platform/graphics/win/SimpleFontDataWin.cpp
+list(APPEND WebCore_SOURCES
+    platform/graphics/win/FontCacheSkiaWin.cpp
 
-        platform/graphics/win/cairo/FontCacheWinCairo.cpp
-        platform/graphics/win/cairo/FontCustomPlatformDataWinCairo.cpp
-        platform/graphics/win/cairo/FontPlatformDataWinCairo.cpp
-        platform/graphics/win/cairo/GraphicsContextWinCairo.cpp
-        platform/graphics/win/cairo/MediaPlayerPrivateMediaFoundationCairo.cpp
-
-        platform/win/cairo/DragImageWinCairo.cpp
-    )
-elseif (USE_SKIA)
-    list(APPEND WebCore_SOURCES
-        platform/graphics/win/FontCacheSkiaWin.cpp
-
-        platform/skia/DragImageSkia.cpp
-    )
-endif ()
+    platform/skia/DragImageSkia.cpp
+)
 
 if (USE_WOFF2)
     # The WOFF2 libraries don't compile as DLLs on Windows, so add in
@@ -242,6 +211,4 @@ if (USE_WOFF2)
     )
 endif ()
 
-if (USE_SKIA)
-    list(APPEND WebCore_PRIVATE_LIBRARIES ${SHARPYUV_LIBS})
-endif ()
+list(APPEND WebCore_PRIVATE_LIBRARIES ${SHARPYUV_LIBS})

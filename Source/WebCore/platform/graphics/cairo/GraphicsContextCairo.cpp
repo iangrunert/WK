@@ -46,10 +46,6 @@
 #include "NotImplemented.h"
 #include "RefPtrCairo.h"
 
-#if PLATFORM(WIN)
-#include <cairo-win32.h>
-#endif
-
 #if USE(THEME_ADWAITA)
 #include "Adwaita.h"
 #endif

@@ -71,9 +71,9 @@
 #endif
 
 #if OS(WINDOWS)
+#include <WebCore/COMPtr.h>
 #include <windows.h>
 #include <objidl.h>
-#include <mlang.h>
 struct IDWriteFactory;
 struct IDWriteFontCollection;
 #endif
@@ -98,14 +98,6 @@ class FontCascade;
 class OpenTypeVerticalData;
 
 enum class IsForPlatformFont : bool;
-
-#if PLATFORM(WIN) && USE(IMLANG_FONT_LINK2)
-using IMLangFontLinkType = IMLangFontLink2;
-#endif
-
-#if PLATFORM(WIN) && !USE(IMLANG_FONT_LINK2)
-using IMLangFontLinkType = IMLangFontLink;
-#endif
 
 struct FontCachePrewarmInformation {
     Vector<String> seenFamilies;
@@ -172,13 +164,6 @@ public:
     WEBCORE_EXPORT static void setFontAllowlist(const Vector<String>&);
 #endif
 
-#if PLATFORM(WIN)
-    IMLangFontLinkType* getFontLinkInterface();
-    static void comInitialize();
-    static void comUninitialize();
-    static IMultiLanguage* getMultiLanguageInterface();
-#endif
-
     // This function exists so CSSFontSelector can have a unified notion of preinstalled fonts and @font-face.
     // It comes into play when you create an @font-face which shares a family name as a preinstalled font.
     Vector<FontSelectionCapabilities> getFontSelectionCapabilitiesInFamily(const AtomString&, AllowUserInstalledFonts);
@@ -212,10 +197,6 @@ public:
     static void releaseCriticalMemoryInAllFontCaches();
 
     void updateFontCascade(const FontCascade&);
-
-#if PLATFORM(WIN)
-    RefPtr<Font> fontFromDescriptionAndLogFont(const FontDescription&, const LOGFONT&, String& outFontFamilyName);
-#endif
 
 #if ENABLE(OPENTYPE_VERTICAL)
     RefPtr<OpenTypeVerticalData> verticalData(const FontPlatformData&);
@@ -327,7 +308,7 @@ private:
 #endif
 #endif
 
-#if PLATFORM(WIN) && USE(SKIA)
+#if PLATFORM(WIN)
     struct CreateDWriteFactoryResult {
         COMPtr<IDWriteFactory> factory;
         COMPtr<IDWriteFontCollection> fontCollection;

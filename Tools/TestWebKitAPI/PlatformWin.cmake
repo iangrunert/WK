@@ -20,7 +20,6 @@ list(APPEND TestWebCore_SOURCES
     Tests/WebCore/curl/OpenSSLHelperTests.cpp
 
     Tests/WebCore/win/DIBPixelData.cpp
-    Tests/WebCore/win/LinkedFonts.cpp
     Tests/WebCore/win/WebCoreBundle.cpp
     Tests/WebCore/win/WindowsKeyNames.cpp
 

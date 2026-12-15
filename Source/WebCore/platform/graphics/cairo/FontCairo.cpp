@@ -61,13 +61,7 @@ void FontBase::drawGlyphs(GraphicsContext& context, std::span<const GlyphBufferG
     {
         auto yOffset = point.y();
         for (size_t i = 0; i < glyphs.size(); ++i) {
-            bool append = true;
-#if PLATFORM(WIN)
-            // GlyphBuffer::makeGlyphInvisible expects 0xFFFF glyph is invisible. However, DirectWrite shows a blank square for it.
-            append = glyphs[i] != 0xFFFF;
-#endif
-            if (append)
-                cairoGlyphs.append({ glyphs[i], xOffset, yOffset });
+            cairoGlyphs.append({ glyphs[i], xOffset, yOffset });
             xOffset += advances[i].width();
             yOffset += advances[i].height();
         }

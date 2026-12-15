@@ -82,7 +82,7 @@ PLAYSTATION = 'playstation'
 # Code stacks, as far as relevance goes: what the code in a directory needs to build.
 APPLE_STACK = 'apple'  # Apple system frameworks.
 UNIX_STACK = 'unix'  # Libraries and platform code of the Unix ports, like GLib, GStreamer, libsoup or libwpe.
-SHARED_STACK = 'shared'  # Libraries that non-Apple ports share with Windows, like Skia, Cairo, curl or OpenSSL.
+SHARED_STACK = 'shared'  # Libraries that non-Apple ports share with Windows, like Skia, curl or OpenSSL.
 WIN_STACK = 'win'
 PLAYSTATION_STACK = 'playstation'
 
@@ -136,10 +136,10 @@ DIRECTORY_STACKS = {
     **dict.fromkeys((
         b'gtk', b'wpe', b'WPEPlatform', b'glib', b'gstreamer', b'soup', b'atspi', b'linux', b'wayland', b'gbm', b'drm',
         b'manette', b'x11', b'coordinated', b'libwpe', b'gcrypt', b'tasn1', b'vulkan', b'holepunch',
-        b'hyphen', b'enchant', b'spiel', b'xdg', b'geoclue', b'openxr', b'libsysprof-capture', b'jhbuild',
+        b'hyphen', b'enchant', b'spiel', b'xdg', b'geoclue', b'openxr', b'libsysprof-capture', b'jhbuild', b'cairo',
     ), UNIX_STACK),
     **dict.fromkeys((
-        b'skia', b'texmap', b'CoordinatedGraphics', b'cairo', b'adwaita', b'curl', b'openssl',
+        b'skia', b'texmap', b'CoordinatedGraphics', b'adwaita', b'curl', b'openssl',
     ), SHARED_STACK),
     b'win': WIN_STACK,
     b'playstation': PLAYSTATION_STACK,

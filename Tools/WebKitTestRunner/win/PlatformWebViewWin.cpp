@@ -35,17 +35,11 @@
 #include <wtf/RunLoop.h>
 #include <wtf/win/GDIObject.h>
 
-#if USE(CAIRO)
-#include <cairo.h>
-#endif
-
-#if USE(SKIA)
 IGNORE_CLANG_WARNINGS_BEGIN("cast-align")
 #include <skia/core/SkColorSpace.h>
 #include <skia/core/SkImage.h>
 #include <skia/core/SkPixmap.h>
 IGNORE_CLANG_WARNINGS_END
-#endif
 
 namespace WTR {
 
@@ -204,35 +198,12 @@ void PlatformWebView::makeWebViewFirstResponder()
 {
 }
 
-#if USE(CAIRO)
-static cairo_surface_t* generateCairoSurfaceFromBitmap(BITMAP bitmapTag)
-{
-    cairo_surface_t* image = cairo_image_surface_create(
-        CAIRO_FORMAT_ARGB32,
-        bitmapTag.bmWidth,
-        bitmapTag.bmHeight);
-
-    unsigned char* src = (unsigned char*)bitmapTag.bmBits;
-    int srcPitch = bitmapTag.bmWidthBytes;
-    unsigned char* dst = cairo_image_surface_get_data(image);
-    int dstPitch = cairo_image_surface_get_stride(image);
-
-    for (int y = 0; y < bitmapTag.bmHeight; y++) {
-        memcpy(dst, src, dstPitch);
-        src += srcPitch;
-        dst += dstPitch;
-    }
-
-    return image;
-}
-#elif USE(SKIA)
-static SkImage* generateCairoSurfaceFromBitmap(BITMAP bitmapTag)
+static SkImage* generateSkImageFromBitmap(BITMAP bitmapTag)
 {
     auto imageInfo = SkImageInfo::MakeN32Premul(bitmapTag.bmWidth, bitmapTag.bmHeight, SkColorSpace::MakeSRGB());
     SkPixmap pixmap(imageInfo, bitmapTag.bmBits, bitmapTag.bmWidthBytes);
     return SkImages::RasterFromPixmapCopy(pixmap).release();
 }
-#endif
 
 PlatformImage PlatformWebView::windowSnapshotImage()
 {
@@ -265,7 +236,7 @@ PlatformImage PlatformWebView::windowSnapshotImage()
     GetObject(bitmap.get(), sizeof(bitmapTag), &bitmapTag);
     ASSERT(bitmapTag.bmBitsPixel == 32);
 
-    return generateCairoSurfaceFromBitmap(bitmapTag);
+    return generateSkImageFromBitmap(bitmapTag);
 }
 
 void PlatformWebView::changeWindowScaleIfNeeded(float)

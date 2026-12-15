@@ -1814,7 +1814,7 @@ std::pair<DragImage, RefPtr<TextIndicator>> DragController::dragImageAndTextIndi
 
 #endif
 
-#if !PLATFORM(COCOA) && !(PLATFORM(WIN) && USE(CAIRO))
+#if !PLATFORM(COCOA)
 
 std::pair<DragImage, RefPtr<TextIndicator>> DragController::dragImageAndTextIndicatorForLink(Element&, URL&, const String&, float)
 {

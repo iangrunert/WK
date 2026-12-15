@@ -41,11 +41,6 @@ public:
     explicit GraphicsContextCairo(RefPtr<cairo_t>&&);
     explicit GraphicsContextCairo(cairo_surface_t*);
 
-#if PLATFORM(WIN)
-    GraphicsContextCairo(HDC, bool hasAlpha = false); // FIXME: To be removed.
-    explicit GraphicsContextCairo(GraphicsContextCairo*);
-#endif
-
     virtual ~GraphicsContextCairo();
 
     bool hasPlatformContext() const final;

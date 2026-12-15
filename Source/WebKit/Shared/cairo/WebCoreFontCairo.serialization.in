@@ -22,13 +22,6 @@
 
 #if USE(CAIRO)
 
-#if PLATFORM(WIN)
-headers: "CoreIPCLOGFONT.h"
-[Wrapper=WebKit::CoreIPCLOGFONT, CreateUsing=create, Alias=struct LOGFONTW, Nested] alias LOGFONT {
-    std::span<const LOGFONT, 1> data();
-};
-#endif
-
 header: <WebCore/FontPlatformData.h>
 [CustomHeader] struct WebCore::CustomFontCreationData {
     Vector<uint8_t> fontFaceData;
@@ -36,9 +29,6 @@ header: <WebCore/FontPlatformData.h>
 };
 
 [CustomHeader] struct WebCore::FontPlatformSerializedData {
-#if PLATFORM(WIN)
-    LOGFONT logFont;
-#endif
 };
 
 #endif

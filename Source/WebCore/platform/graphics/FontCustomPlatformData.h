@@ -37,8 +37,7 @@
 #include <wtf/TZoneMallocInlines.h>
 #include <wtf/text/WTFString.h>
 
-#if PLATFORM(WIN)
-#elif USE(CORE_TEXT)
+#if USE(CORE_TEXT)
 #include <CoreFoundation/CFBase.h>
 #include <wtf/RetainPtr.h>
 
@@ -75,9 +74,7 @@ public:
     WEBCORE_EXPORT static RefPtr<FontCustomPlatformData> create(SharedBuffer&, const String&);
     WEBCORE_EXPORT static RefPtr<FontCustomPlatformData> createMemorySafe(SharedBuffer&, const String&);
 
-#if PLATFORM(WIN) && USE(CAIRO)
-    FontCustomPlatformData(const String& name, FontPlatformData::CreationData&&);
-#elif USE(CORE_TEXT)
+#if USE(CORE_TEXT)
     FontCustomPlatformData(CTFontDescriptorRef fontDescriptor, FontPlatformData::CreationData&& creationData)
         : fontDescriptor(fontDescriptor)
         , creationData(WTF::move(creationData))
@@ -112,9 +109,7 @@ public:
     static bool supportsFormat(const String&);
     NODELETE static bool supportsTechnology(const FontTechnology&);
 
-#if PLATFORM(WIN) && USE(CAIRO)
-    String name;
-#elif USE(CORE_TEXT)
+#if USE(CORE_TEXT)
     const RetainPtr<CTFontDescriptorRef> fontDescriptor;
 #elif USE(CAIRO)
     const RefPtr<cairo_font_face_t> m_fontFace;

@@ -87,9 +87,6 @@ using WebCore::FontPlatformData::IPCData = Variant<WebCore::FontPlatformSerializ
 header: <WebCore/FontPlatformData.h>
 [CustomHeader] struct WebCore::FontPlatformDataAttributes {
     WebCore::FontMetadata m_metadata;
-#if PLATFORM(WIN) && USE(CAIRO)
-    LOGFONT m_font;
-#endif
 #if USE(CORE_TEXT)
     std::optional<WebCore::FontPlatformSerializedAttributes> serializableAttributes();
     CTFontDescriptorOptions m_options;

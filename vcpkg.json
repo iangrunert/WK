@@ -15,12 +15,6 @@
         }
       ]
     },
-    "cairo": {
-      "description": "Build with cairo graphics backend",
-      "dependencies": [
-        "cairo"
-      ]
-    },
     "jpeg-xl": {
       "description": "Build with JPEG XL image support",
       "dependencies": [
