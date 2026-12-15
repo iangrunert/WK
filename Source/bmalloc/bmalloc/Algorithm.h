@@ -34,10 +34,6 @@
 #include <string.h>
 #include <type_traits>
 
-#if BCOMPILER(MSVC) && !BCPU(X86)
-#include <intrin.h>
-#endif
-
 namespace bmalloc {
 
 // Versions of min and max that are compatible with compile-time constants.
@@ -208,20 +204,9 @@ inline unsigned ctz(T value)
     using UT = typename std::make_unsigned<T>::type;
     UT uValue = value;
 
-#if BCOMPILER(GCC_COMPATIBLE)
     if (uValue)
         return __builtin_ctzll(uValue);
     return bitSize;
-#elif BCOMPILER(MSVC) && !BCPU(X86)
-    unsigned long ret = 0;
-    if (_BitScanForward64(&ret, uValue))
-        return ret;
-    return bitSize;
-#else
-    UNUSED_PARAM(bitSize);
-    UNUSED_PARAM(uValue);
-    return ctzConstexpr(value);
-#endif
 }
 
 template<typename T>
@@ -235,7 +220,7 @@ bool findBitInWord(T word, size_t& startOrResultIndex, size_t endIndex, bool val
     size_t index = startOrResultIndex;
     word >>= index;
 
-#if BCOMPILER(GCC_COMPATIBLE) && (BCPU(X86_64) || BCPU(ARM64))
+#if BCPU(X86_64) || BCPU(ARM64)
     // We should only use ctz() when we know that ctz() is implementated using
     // a fast hardware instruction. Otherwise, this will actually result in
     // worse performance.

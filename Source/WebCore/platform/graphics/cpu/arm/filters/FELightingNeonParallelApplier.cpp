@@ -28,7 +28,7 @@
 #include "config.h"
 #include "FELightingNeonParallelApplier.h"
 
-#if (CPU(ARM_NEON) && CPU(ARM_TRADITIONAL) && COMPILER(GCC_COMPATIBLE))
+#if (CPU(ARM_NEON) && CPU(ARM_TRADITIONAL))
 
 #include "FELighting.h"
 #include "PointLightSource.h"
@@ -624,4 +624,4 @@ void FELightingNeonParallelApplier::applyPlatformParallel(const LightingData& da
 
 } // namespace WebCore
 
-#endif // (CPU(ARM_NEON) && CPU(ARM_TRADITIONAL) && COMPILER(GCC_COMPATIBLE))
+#endif // (CPU(ARM_NEON) && CPU(ARM_TRADITIONAL))

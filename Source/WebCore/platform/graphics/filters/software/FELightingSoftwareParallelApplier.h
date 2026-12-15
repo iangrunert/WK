@@ -27,7 +27,7 @@
 
 #pragma once
 
-#if !(CPU(ARM_NEON) && CPU(ARM_TRADITIONAL) && COMPILER(GCC_COMPATIBLE))
+#if !(CPU(ARM_NEON) && CPU(ARM_TRADITIONAL))
 
 #include "FELightingSoftwareApplier.h"
 #include <optional>
@@ -57,4 +57,4 @@ private:
 
 } // namespace WebCore
 
-#endif // !(CPU(ARM_NEON) && CPU(ARM_TRADITIONAL) && COMPILER(GCC_COMPATIBLE))
+#endif // !(CPU(ARM_NEON) && CPU(ARM_TRADITIONAL))

@@ -43,16 +43,8 @@
 #define PAS_COMPILER_CLANG 1
 #endif
 
-#if defined(__GNUC__)
-#define PAS_COMPILER_GCC_COMPATIBLE 1
-#endif
-
-#if PAS_COMPILER(GCC_COMPATIBLE) && !PAS_COMPILER(CLANG)
+#if defined(__GNUC__) && !PAS_COMPILER(CLANG)
 #define PAS_COMPILER_GCC 1
-#endif
-
-#if defined(_MSC_VER)
-#define PAS_COMPILER_MSVC 1
 #endif
 
 /* PAS_COMPILER_HAS_CLANG_FEATURE() - whether the compiler supports a particular language or library feature. */
@@ -209,17 +201,11 @@
 #define PAS_PLATFORM_PLAYSTATION 1
 #endif
 
-#if PAS_COMPILER(GCC_COMPATIBLE)
 /* __LP64__ is not defined on 64bit Windows since it uses LLP64. Using __SIZEOF_POINTER__ is simpler. */
 #if __SIZEOF_POINTER__ == 8
 #define PAS_CPU_ADDRESS64 1
 #elif __SIZEOF_POINTER__ != 4
 #error "Unsupported pointer width"
-#endif
-#elif PAS_COMPILER(MSVC)
-#define PAS_CPU_ADDRESS64 1
-#else
-#error "Unsupported compiler for libpas"
 #endif
 
 #if PAS_PLATFORM(COCOA)

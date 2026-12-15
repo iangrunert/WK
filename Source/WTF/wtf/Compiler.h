@@ -102,14 +102,9 @@
 
 #endif // defined(__clang__)
 
-/* COMPILER(GCC_COMPATIBLE) - GNU Compiler Collection or compatibles */
-#if defined(__GNUC__)
-#define WTF_COMPILER_GCC_COMPATIBLE 1
-#endif
-
 /* COMPILER(GCC) - GNU Compiler Collection */
 /* Note: This section must come after the Clang section since we check !COMPILER(CLANG) here. */
-#if COMPILER(GCC_COMPATIBLE) && !COMPILER(CLANG)
+#if defined(__GNUC__) && !COMPILER(CLANG)
 #define WTF_COMPILER_GCC 1
 
 #define GCC_VERSION (__GNUC__ * 10000 + __GNUC_MINOR__ * 100 + __GNUC_PATCHLEVEL__)
@@ -121,7 +116,7 @@
 
 #endif /* COMPILER(GCC) */
 
-#if COMPILER(GCC_COMPATIBLE) && !defined(__clang_tapi__) && defined(NDEBUG) && !defined(__OPTIMIZE__) && !defined(RELEASE_WITHOUT_OPTIMIZATIONS)
+#if !defined(__clang_tapi__) && defined(NDEBUG) && !defined(__OPTIMIZE__) && !defined(RELEASE_WITHOUT_OPTIMIZATIONS)
 #error "Building release without compiler optimizations: WebKit will be slow. Set -DRELEASE_WITHOUT_OPTIMIZATIONS if this is intended."
 #endif
 

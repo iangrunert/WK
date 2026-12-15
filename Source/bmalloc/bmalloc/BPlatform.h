@@ -290,7 +290,6 @@
 #endif /* ARM */
 
 
-#if BCOMPILER(GCC_COMPATIBLE)
 /* __LP64__ is not defined on 64bit Windows since it uses LLP64. Using __SIZEOF_POINTER__ is simpler. */
 #if __SIZEOF_POINTER__ == 8
 #define BCPU_ADDRESS64 1
@@ -299,17 +298,7 @@
 #else
 #error "Unsupported pointer width"
 #endif
-#elif BCOMPILER(MSVC)
-#if defined(_WIN64)
-#define BCPU_ADDRESS64 1
-#else
-#define BCPU_ADDRESS32 1
-#endif
-#else
-#error "Unsupported compiler for bmalloc"
-#endif
 
-#if BCOMPILER(GCC_COMPATIBLE)
 #if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
 #define BCPU_BIG_ENDIAN 1
 #elif __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
@@ -318,11 +307,6 @@
 #define BCPU_MIDDLE_ENDIAN 1
 #else
 #error "Unknown endian"
-#endif
-#elif BCOMPILER(MSVC)
-#define BCPU_LITTLE_ENDIAN 1
-#else
-#error "Unsupported compiler for bmalloc"
 #endif
 
 #if BCPU(ADDRESS64)
@@ -345,7 +329,7 @@
    decorations. */
 #if BOS(WINDOWS) || (BCOMPILER_HAS_CLANG_DECLSPEC(dllimport) && BCOMPILER_HAS_CLANG_DECLSPEC(dllexport))
 #define BUSE_DECLSPEC_ATTRIBUTE 1
-#elif BCOMPILER(GCC_COMPATIBLE)
+#else
 #define BUSE_VISIBILITY_ATTRIBUTE 1
 #endif
 

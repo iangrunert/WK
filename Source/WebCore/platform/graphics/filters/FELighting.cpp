@@ -126,7 +126,7 @@ std::unique_ptr<FilterEffectApplier> FELighting::createAcceleratedApplier() cons
 
 std::unique_ptr<FilterEffectApplier> FELighting::createSoftwareApplier() const
 {
-#if (CPU(ARM_NEON) && CPU(ARM_TRADITIONAL) && COMPILER(GCC_COMPATIBLE))
+#if (CPU(ARM_NEON) && CPU(ARM_TRADITIONAL))
     return FilterEffectApplier::create<FELightingNeonParallelApplier>(*this);
 #else
     return FilterEffectApplier::create<FELightingSoftwareParallelApplier>(*this);

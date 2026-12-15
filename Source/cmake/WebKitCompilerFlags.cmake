@@ -498,11 +498,7 @@ if (COMPILER_IS_GCC_OR_CLANG AND NOT APPLE)
 #define COMPILER_CLANG 1
 #endif
 
-#if defined(__GNUC__)
-#define COMPILER_GCC_COMPATIBLE 1
-#endif
-
-#if COMPILER(GCC_COMPATIBLE) && !COMPILER(CLANG)
+#if defined(__GNUC__) && !COMPILER(CLANG)
 #define COMPILER_GCC 1
 #endif
 
@@ -520,13 +516,11 @@ if (COMPILER_IS_GCC_OR_CLANG AND NOT APPLE)
 #pragma GCC optimize("O0")
 #endif
 
-#if COMPILER(GCC_COMPATIBLE)
 /* __LP64__ is not defined on 64bit Windows since it uses LLP64. Using __SIZEOF_POINTER__ is simpler. */
 #if __SIZEOF_POINTER__ == 8
 #define CPU_ADDRESS64 1
 #elif __SIZEOF_POINTER__ == 4
 #define CPU_ADDRESS32 1
-#endif
 #endif
 
 static inline bool compare_and_swap_bool_weak(bool* ptr, bool old_value, bool new_value)

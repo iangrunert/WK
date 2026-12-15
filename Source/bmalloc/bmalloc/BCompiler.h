@@ -69,68 +69,31 @@
 #define BCOMPILER_CLANG 1
 #endif
 
-/* BCOMPILER(GCC_COMPATIBLE) - GNU Compiler Collection or compatibles */
-
-#if defined(__GNUC__)
-#define BCOMPILER_GCC_COMPATIBLE 1
-#endif
-
-#if defined(_MSC_VER)
-#define BCOMPILER_MSVC 1
-#if _MSC_VER < 1910
-#error "Please use a newer version of Visual Studio. WebKit requires VS2017 or newer to compile."
-#endif
-#endif
-
 /* BNO_RETURN */
 
 #if !defined(BNO_RETURN)
-#if BCOMPILER(GCC_COMPATIBLE)
 #define BNO_RETURN __attribute((__noreturn__))
-#elif BCOMPILER(MSVC)
-#define BNO_RETURN __declspec(noreturn)
-#else
-#define BNO_RETURN
-#endif
 #endif
 
 /* BUNUSED_TYPE_ALIAS */
 
-#if !defined(BUNUSED_TYPE_ALIAS) && BCOMPILER(GCC_COMPATIBLE)
-#define BUNUSED_TYPE_ALIAS __attribute__((unused))
-#endif
-
 #if !defined(BUNUSED_TYPE_ALIAS)
-#define BUNUSED_TYPE_ALIAS
+#define BUNUSED_TYPE_ALIAS __attribute__((unused))
 #endif
 
 /* BFUNCTION_SIGNATURE */
 
 #if !defined(BFUNCTION_SIGNATURE)
-#if BCOMPILER(GCC_COMPATIBLE)
 #define BFUNCTION_SIGNATURE __PRETTY_FUNCTION__
-#elif BCOMPILER(MSVC)
-#define BFUNCTION_SIGNATURE __FUNCSIG__
-#else
-#error "Unsupported compiler"
-#endif
 #endif
 
 /* BALLOW_DEPRECATED_DECLARATIONS_BEGIN and BALLOW_DEPRECATED_DECLARATIONS_END */
 
-#if BCOMPILER(GCC_COMPATIBLE)
 #define BALLOW_DEPRECATED_DECLARATIONS_BEGIN \
     _Pragma("GCC diagnostic push") \
     _Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
 #define BALLOW_DEPRECATED_DECLARATIONS_END \
     _Pragma("GCC diagnostic pop")
-#else
-#define BALLOW_DEPRECATED_DECLARATIONS_BEGIN \
-    _Pragma("clang diagnostic push") \
-    _Pragma("clang diagnostic ignored \"-Wdeprecated-declarations\"")
-#define BALLOW_DEPRECATED_DECLARATIONS_END \
-    _Pragma("clang diagnostic pop")
-#endif
 
 /* BALLOW_UNSAFE_BUFFER_USAGE_BEGIN */
 
