@@ -32,6 +32,7 @@
 #include <JavaScriptCore/Reg.h>
 #include <JavaScriptCore/Width.h>
 #include <cstddef>
+#include <cstdint>
 #include <wtf/PrintStream.h>
 
 namespace JSC {
@@ -79,8 +80,10 @@ public:
     void dump(PrintStream& out) const;
 
 private:
-    unsigned m_regIndex : 7 { Reg().index() };
-    unsigned m_width : 1 { false };
+    // All bit-fields use pointer-sized types so that the MS ABI, which only packs adjacent
+    // bit-fields whose declared types have the same size, also packs this into one word.
+    uintptr_t m_regIndex : 7 { Reg().index() };
+    uintptr_t m_width : 1 { false };
     ptrdiff_t m_offsetBits : (sizeof(ptrdiff_t) * CHAR_BIT - 7 - 1) { 0 };
 };
 
