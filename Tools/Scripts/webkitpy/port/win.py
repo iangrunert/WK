@@ -130,6 +130,22 @@ class WinPort(ApplePort):
             env['WEBKIT_TESTFONTS'] = self.path_from_webkit_base('Tools', 'WebKitTestRunner', 'fonts')
         env['PYTHONUTF8'] = '1'
         env['XML_CATALOG_FILES'] = ''  # work around missing /etc/catalog <rdar://problem/4292995>
+
+        # Used by builds with the GStreamer media backend (USE_GSTREAMER), as on the GLib ports.
+        self._copy_values_from_environ_with_prefix(env, 'GST_')
+        self._copy_values_from_environ_with_prefix(env, 'WEBKIT_GST_')
+        # Test bots may have no audio device, and audio device providers make results depend on the machine.
+        disabled_device_providers = ['directsound', 'wasapi', 'wasapi2']
+        env['GST_PLUGIN_FEATURE_RANK'] = 'fakeaudiosink:max,' + ','.join(['%sdeviceprovider:0' % provider for provider in disabled_device_providers])
+        if os.environ.get('GST_PLUGIN_FEATURE_RANK'):
+            env['GST_PLUGIN_FEATURE_RANK'] += ',%s' % os.environ['GST_PLUGIN_FEATURE_RANK']
+        env['GST_DEBUG'] = '*:ERROR'
+        if os.environ.get('GST_DEBUG'):
+            env['GST_DEBUG'] += ',%s' % os.environ['GST_DEBUG']
+        else:
+            env['GST_DEBUG_NO_COLOR'] = '1'
+        env['WEBKIT_GST_ALLOW_PLAYBACK_OF_INVISIBLE_VIDEOS'] = '1'
+        env['WEBKIT_GST_MAX_NUMBER_OF_AUDIO_OUTPUT_CHANNELS'] = '2'
         return env
 
     def driver_name(self):

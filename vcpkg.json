@@ -21,6 +21,27 @@
         "cairo"
       ]
     },
+    "gstreamer": {
+      "description": "Build with GStreamer media and Web Audio support",
+      "dependencies": [
+        "glib",
+        {
+          "name": "pkgconf",
+          "host": true
+        },
+        {
+          "name": "gstreamer",
+          "features": [
+            "ogg",
+            "opus-base",
+            "plugins-bad",
+            "plugins-base",
+            "plugins-good",
+            "vorbis"
+          ]
+        }
+      ]
+    },
     "jpeg-xl": {
       "description": "Build with JPEG XL image support",
       "dependencies": [

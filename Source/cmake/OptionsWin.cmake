@@ -63,6 +63,9 @@ WEBKIT_OPTION_BEGIN()
 WEBKIT_OPTION_DEFINE(USE_SKIA_OPENTYPE_SVG "Whether to use the Skia built-in support for OpenType SVG fonts." PUBLIC ON)
 WEBKIT_OPTION_DEPEND(USE_SKIA_OPENTYPE_SVG USE_SKIA)
 
+WEBKIT_OPTION_DEFINE(USE_GSTREAMER "Whether to use GStreamer instead of Media Foundation for media playback, and enable Web Audio" PUBLIC OFF)
+WEBKIT_OPTION_DEPEND(ENABLE_WEB_AUDIO USE_GSTREAMER)
+
 # FIXME: Most of these options should not be public.
 # TODO: Audit the features list
 WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_API_TESTS PUBLIC ON)
@@ -86,7 +89,11 @@ WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEBASSEMBLY PRIVATE ON)
 WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEBASSEMBLY_BBQJIT PRIVATE ON)
 WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEBASSEMBLY_OMGJIT PRIVATE ON)
 WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEBKIT_OVERFLOW_SCROLLING_CSS_PROPERTY PUBLIC OFF)
-WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEB_AUDIO PUBLIC OFF)
+if (USE_GSTREAMER)
+    WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEB_AUDIO PUBLIC ON)
+else ()
+    WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_WEB_AUDIO PUBLIC OFF)
+endif ()
 WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_XSLT PUBLIC ON)
 
 WEBKIT_OPTION_DEFAULT_PORT_VALUE(ENABLE_SMOOTH_SCROLLING PRIVATE OFF)
@@ -130,7 +137,11 @@ SET_AND_EXPOSE_TO_BUILD(USE_HARFBUZZ ON)
 SET_AND_EXPOSE_TO_BUILD(USE_OPENSSL ON)
 SET_AND_EXPOSE_TO_BUILD(USE_TEXTURE_MAPPER ON)
 SET_AND_EXPOSE_TO_BUILD(USE_THEME_ADWAITA ON)
-SET_AND_EXPOSE_TO_BUILD(USE_MEDIA_FOUNDATION ${ENABLE_VIDEO})
+if (USE_GSTREAMER)
+    SET_AND_EXPOSE_TO_BUILD(USE_MEDIA_FOUNDATION OFF)
+else ()
+    SET_AND_EXPOSE_TO_BUILD(USE_MEDIA_FOUNDATION ${ENABLE_VIDEO})
+endif ()
 SET_AND_EXPOSE_TO_BUILD(USE_INSPECTOR_SOCKET_SERVER ${ENABLE_REMOTE_INSPECTOR})
 SET_AND_EXPOSE_TO_BUILD(HAVE_GL_FENCE ON)
 SET_AND_EXPOSE_TO_BUILD(ENABLE_DEVELOPER_MODE ${DEVELOPER_MODE})
@@ -144,6 +155,34 @@ cmake_pop_check_state()
 
 if (ENABLE_XSLT)
     find_package(LibXslt 1.1.32 REQUIRED)
+endif ()
+
+if (USE_GSTREAMER)
+    # GLib and GStreamer are found through pkg-config. Use vcpkg's pkgconf and
+    # its .pc files, and never the host's when cross-compiling.
+    if (DEFINED _VCPKG_INSTALLED_DIR)
+        if (NOT PKG_CONFIG_EXECUTABLE)
+            find_program(PKG_CONFIG_EXECUTABLE NAMES pkgconf pkg-config
+                PATHS "${_VCPKG_INSTALLED_DIR}/${VCPKG_HOST_TRIPLET}/tools/pkgconf"
+                NO_DEFAULT_PATH)
+        endif ()
+        set(ENV{PKG_CONFIG_LIBDIR} "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/lib/pkgconfig")
+    endif ()
+
+    find_package(GLib 2.70.0 REQUIRED COMPONENTS Gio Object Thread Module)
+    include(GStreamerChecks)
+
+    # GStreamer looks for its plugins in bin/gstreamer-1.0 (see GStreamerCommon.cpp).
+    if (DEFINED _VCPKG_INSTALLED_DIR)
+        file(GLOB _gstreamer_plugins "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/plugins/gstreamer/*.dll") # NOLINT
+        if (_gstreamer_plugins)
+            file(COPY ${_gstreamer_plugins} DESTINATION "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/gstreamer-1.0")
+        endif ()
+        file(GLOB _gstreamer_plugin_scanner "${_VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/tools/gstreamer/gst-plugin-scanner.exe") # NOLINT
+        if (_gstreamer_plugin_scanner)
+            file(COPY ${_gstreamer_plugin_scanner} DESTINATION "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+        endif ()
+    endif ()
 endif ()
 
 if (USE_AVIF)

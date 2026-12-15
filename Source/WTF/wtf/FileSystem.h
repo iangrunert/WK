@@ -181,8 +181,12 @@ WTF_EXPORT_PRIVATE RetainPtr<CFURLRef> pathAsURL(const String&);
 #endif
 
 // The name of the running executable, as reported by the platform.
-#if USE(GLIB) || PLATFORM(COCOA)
+#if USE(GLIB) || PLATFORM(COCOA) || OS(WINDOWS)
 WTF_EXPORT_PRIVATE UTF8CString currentExecutableName();
+#endif
+
+#if OS(WINDOWS)
+WTF_EXPORT_PRIVATE UTF8CString currentExecutablePath();
 #endif
 
 #if USE(GLIB)

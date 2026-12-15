@@ -98,6 +98,27 @@ UTF8CString fileSystemRepresentation(const String& path)
     return string;
 }
 
+UTF8CString currentExecutablePath()
+{
+    Vector<wchar_t> buffer(MAX_PATH);
+    while (true) {
+        DWORD length = GetModuleFileNameW(nullptr, buffer.mutableSpan().data(), buffer.size());
+        if (!length)
+            return { };
+        if (length < buffer.size())
+            return fileSystemRepresentation(String(spanReinterpretCast<const char16_t>(buffer.span().first(length))));
+        buffer.grow(buffer.size() * 2);
+    }
+}
+
+UTF8CString currentExecutableName()
+{
+    auto path = currentExecutablePath();
+    if (path.isNull())
+        return { };
+    return fileSystemRepresentation(pathFileName(String::fromUTF8(path.span())));
+}
+
 static String storageDirectory(DWORD pathIdentifier)
 {
     Vector<char16_t> buffer(MAX_PATH);

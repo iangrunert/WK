@@ -42,3 +42,29 @@ list(APPEND WTF_LIBRARIES
     synchronization
     winmm
 )
+
+if (USE_GSTREAMER)
+    # The GStreamer media backend shared with GTK and WPE uses these GLib helpers.
+    list(APPEND WTF_SOURCES
+        glib/GMallocString.cpp
+        glib/GRefPtr.cpp
+        glib/GSpanExtras.cpp
+    )
+
+    list(APPEND WTF_PUBLIC_HEADERS
+        glib/GLibExtras.h
+        glib/GMallocString.h
+        glib/GRefPtr.h
+        glib/GSpanExtras.h
+        glib/GThreadSafeWeakPtr.h
+        glib/GTypedefs.h
+        glib/GUniquePtr.h
+        glib/GWeakPtr.h
+        glib/RunLoopSourcePriority.h
+        glib/WTFGType.h
+    )
+
+    list(APPEND WTF_LIBRARIES
+        GLib::Gio
+    )
+endif ()

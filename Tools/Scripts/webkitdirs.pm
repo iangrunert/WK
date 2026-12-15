@@ -3638,6 +3638,7 @@ sub vcpkgArgsFromFeatures(\@;$)
 
     my @args;
     my $avif = 0;
+    my $gstreamer = 0;
     my $jpegxl = 1;
     my $lcms = 1;
     my $skia = 1;
@@ -3654,6 +3655,8 @@ sub vcpkgArgsFromFeatures(\@;$)
             if (defined($featureValue)) {
                 if ($featureName eq "USE_AVIF") {
                     $avif = $featureValue;
+                } elsif ($featureName eq "USE_GSTREAMER") {
+                    $gstreamer = $featureValue;
                 } elsif ($featureName eq "USE_JPEGXL") {
                     $jpegxl = $featureValue;
                 } elsif ($featureName eq "USE_LCMS") {
@@ -3669,6 +3672,7 @@ sub vcpkgArgsFromFeatures(\@;$)
 
     push @args, "web";
     push @args, "avif" if $avif;
+    push @args, "gstreamer" if $gstreamer;
     push @args, "jpeg-xl" if $jpegxl;
     push @args, "lcms" if $lcms;
     push @args, $skia ? "skia" : "cairo";

@@ -83,6 +83,7 @@ my (
     $gamepadSupport,
     $geolocationSupport,
     $gpuProcessSupport,
+    $gstreamerSupport,
     $gstreamerGLSupport,
     $inspectorAlternateDispatchersSupport,
     $inspectorTelemetrySupport,
@@ -451,6 +452,9 @@ my @features = (
 
     { option => "avif", desc => "Toggle support for AVIF images",
       define => "USE_AVIF", value => \$avifSupport },
+
+    { option => "gstreamer", desc => "Toggle GStreamer for media and Web Audio",
+      define => "USE_GSTREAMER", value => \$gstreamerSupport },
 
     { option => "gstreamer-gl", desc => "Toggle GStreamer GL support",
       define => "USE_GSTREAMER_GL", value => \$gstreamerGLSupport },

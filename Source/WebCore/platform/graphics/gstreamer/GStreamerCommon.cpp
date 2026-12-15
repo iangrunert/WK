@@ -448,6 +448,24 @@ Vector<String> extractGStreamerOptionsFromCommandLine()
     return options;
 }
 
+#if OS(WINDOWS)
+// The Windows port installs the GStreamer plugins in a gstreamer-1.0 directory next to the WebKit
+// executables, with gst-plugin-scanner.exe beside them, instead of GStreamer's own relocatable layout.
+static void setGStreamerPluginPathsFromExecutableDirectory()
+{
+    auto executableDirectory = FileSystem::parentPath(String::fromUTF8(FileSystem::currentExecutablePath().span()));
+    if (executableDirectory.isEmpty())
+        return;
+
+    auto pluginPath = FileSystem::pathByAppendingComponent(executableDirectory, "gstreamer-1.0"_s);
+    g_setenv("GST_PLUGIN_SYSTEM_PATH_1_0", makeUTF8CString(pluginPath).legacyCStringPointer(), FALSE);
+
+    auto scannerPath = FileSystem::pathByAppendingComponent(executableDirectory, "gst-plugin-scanner.exe"_s);
+    if (FileSystem::fileExists(scannerPath))
+        g_setenv("GST_PLUGIN_SCANNER_1_0", makeUTF8CString(scannerPath).legacyCStringPointer(), FALSE);
+}
+#endif
+
 bool ensureGStreamerInitialized()
 {
     // WARNING: Please note this function can be called from any thread, for instance when creating
@@ -479,6 +497,10 @@ bool ensureGStreamerInitialized()
         argvSpan[0] = gStrdup(FileSystem::currentExecutableName());
         for (auto [arg, parameter] : zippedRange(argvSpan.subspan(1), parameters))
             arg = gStrdup(makeUTF8CString(parameter));
+
+#if OS(WINDOWS)
+        setGStreamerPluginPathsFromExecutableDirectory();
+#endif
 
         GUniqueOutPtr<GError> error;
         isGStreamerInitialized = gst_init_check(&argc, &argv, &error.outPtr());
@@ -1095,6 +1117,42 @@ static GQuark customMessageHandlerQuark()
     return quark;
 }
 
+#if !USE(GLIB_EVENT_LOOP)
+// gst_bus_add_signal_watch() emits the bus "message" signal from a GSource attached to the default
+// GMainContext, which only runs on ports whose main RunLoop is a GLib main loop. Elsewhere, have each
+// posted message wake the main RunLoop, which pops the queued messages and emits "message" for them.
+static GQuark busSyncMessageHandlerQuark()
+{
+    static GQuark quark = g_quark_from_static_string("bus-sync-message-handler");
+    return quark;
+}
+
+static void addBusSignalWatchOnMainRunLoop(GstBus* bus)
+{
+    gst_bus_enable_sync_message_emission(bus);
+    auto handler = g_signal_connect(bus, "sync-message", G_CALLBACK(+[](GstBus* bus, GstMessage*, gpointer) {
+        RunLoop::mainSingleton().dispatch([bus = GRefPtr<GstBus>(bus)] {
+            if (!g_object_get_qdata(G_OBJECT(bus.get()), busSyncMessageHandlerQuark()))
+                return;
+            while (GRefPtr message = adoptGRef(gst_bus_pop(bus.get())))
+                gst_bus_async_signal_func(bus.get(), message.get(), nullptr);
+        });
+    }), nullptr);
+    g_object_set_qdata(G_OBJECT(bus), busSyncMessageHandlerQuark(), GUINT_TO_POINTER(handler));
+}
+
+static void removeBusSignalWatchOnMainRunLoop(GstBus* bus)
+{
+    auto handler = GPOINTER_TO_UINT(g_object_get_qdata(G_OBJECT(bus), busSyncMessageHandlerQuark()));
+    if (!handler)
+        return;
+
+    g_signal_handler_disconnect(bus, handler);
+    gst_bus_disable_sync_message_emission(bus);
+    g_object_set_qdata(G_OBJECT(bus), busSyncMessageHandlerQuark(), nullptr);
+}
+#endif
+
 void disconnectSimpleBusMessageCallback(GstElement* pipeline)
 {
     auto handler = GPOINTER_TO_UINT(g_object_get_qdata(G_OBJECT(pipeline), customMessageHandlerQuark()));
@@ -1103,7 +1161,11 @@ void disconnectSimpleBusMessageCallback(GstElement* pipeline)
 
     GRefPtr bus = adoptGRef(gst_pipeline_get_bus(GST_PIPELINE(pipeline)));
     g_signal_handler_disconnect(bus.get(), handler);
+#if USE(GLIB_EVENT_LOOP)
     gst_bus_remove_signal_watch(bus.get());
+#else
+    removeBusSignalWatchOnMainRunLoop(bus.get());
+#endif
     g_object_set_qdata(G_OBJECT(pipeline), customMessageHandlerQuark(), nullptr);
 }
 
@@ -1137,7 +1199,11 @@ static void dumpPipeline(const GRefPtr<GstElement>& pipeline, String&& dotFileNa
 void connectSimpleBusMessageCallback(GstElement* pipeline, Function<void(GstMessage*)>&& customHandler, AsynchronousPipelineDumping asynchronousPipelineDumping)
 {
     GRefPtr bus = adoptGRef(gst_pipeline_get_bus(GST_PIPELINE(pipeline)));
+#if USE(GLIB_EVENT_LOOP)
     gst_bus_add_signal_watch_full(bus.get(), RunLoopSourcePriority::RunLoopDispatcher);
+#else
+    addBusSignalWatchOnMainRunLoop(bus.get());
+#endif
 
     auto data = createMessageBusData();
     data->pipeline.reset(pipeline);
