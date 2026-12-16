@@ -56,6 +56,12 @@ void TextureMapperGCGLPlatformLayer::paintToTextureMapper(TextureMapper& texture
     if (attrs.alpha)
         flags.add(TextureMapperFlags::ShouldBlend);
     textureMapper.drawTexture(m_context.m_compositorTexture, flags, targetRect, matrix, opacity);
+
+    // The texture belongs to the WebGL context, which can delete it at any time. Don't leave it
+    // bound in the compositor's context: the binding keeps the deleted texture alive, and
+    // rebinding its name later (BitmapTexture restores the previous binding by name) asks ANGLE
+    // to create a texture with a name that is still reserved.
+    glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 } // namespace WebCore
