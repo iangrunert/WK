@@ -59,7 +59,6 @@ private:
 
     explicit SkiaHarfBuzzFont(SkTypeface&);
 
-    SkTypefaceID m_uniqueID { 0 };
     HbUniquePtr<hb_font_t> m_font;
     SkFont m_scaledFont;
     bool m_isColorBitmapFont { false };

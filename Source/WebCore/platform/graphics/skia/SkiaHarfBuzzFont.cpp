@@ -125,8 +125,7 @@ static HbUniquePtr<hb_face_t> createHarfBuzzFace(SkTypeface& typeface)
 }
 
 SkiaHarfBuzzFont::SkiaHarfBuzzFont(SkTypeface& typeface)
-    : m_uniqueID(typeface.uniqueID())
-    , m_isColorBitmapFont(FontPlatformData::skiaTypefaceHasAnySupportedColorTable(typeface))
+    : m_isColorBitmapFont(FontPlatformData::skiaTypefaceHasAnySupportedColorTable(typeface))
 {
     auto hbFace = createHarfBuzzFace(typeface);
     HbUniquePtr<hb_font_t> hbFont(hb_font_create(hbFace.get()));
@@ -142,10 +141,7 @@ SkiaHarfBuzzFont::SkiaHarfBuzzFont(SkTypeface& typeface)
     hb_font_set_funcs(m_font.get(), harfBuzzFontFunctions(), this, nullptr);
 }
 
-SkiaHarfBuzzFont::~SkiaHarfBuzzFont()
-{
-    FontCache::forCurrentThread().harfBuzzFontCache().remove(m_uniqueID);
-}
+SkiaHarfBuzzFont::~SkiaHarfBuzzFont() = default;
 
 static inline hb_position_t skScalarToHarfBuzzPosition(SkScalar value)
 {

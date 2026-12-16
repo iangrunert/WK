@@ -38,11 +38,6 @@ SkiaHarfBuzzFont& SkiaHarfBuzzFontCache::font(SkTypeface& typeface)
     return *addResult.iterator->value;
 }
 
-void SkiaHarfBuzzFontCache::remove(SkTypefaceID uniqueID)
-{
-    m_cache.remove(uniqueID);
-}
-
 void SkiaHarfBuzzFontCache::clear()
 {
     m_cache.clear();

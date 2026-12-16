@@ -39,7 +39,6 @@ public:
     ~SkiaHarfBuzzFontCache() = default;
 
     SkiaHarfBuzzFont& font(SkTypeface&);
-    void remove(SkTypefaceID);
     void clear();
 
 private:
