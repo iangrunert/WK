@@ -230,6 +230,40 @@ class RunnerRunTest(unittest.TestCase):
         self.assertTrue(all('group' not in call.kwargs for call in self._calls(task_pool, run_shard)))
 
 
+class FinalStatusTest(unittest.TestCase):
+    def _server_process(self, returncode=None, crashed=None, timed_out=False):
+        server_process = MagicMock(timed_out=timed_out)
+        server_process.poll.return_value = returncode
+        server_process.has_crashed.return_value = bool(returncode) if crashed is None else crashed
+        return server_process
+
+    def test_passed_test_that_exited(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_PASSED, self._server_process(returncode=0)), Runner.STATUS_PASSED)
+
+    def test_failed_test_that_is_still_exiting(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_FAILED, self._server_process(returncode=None)), Runner.STATUS_FAILED)
+
+    def test_failed_test_that_exited_with_exit_failure_is_not_a_crash(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_FAILED, self._server_process(returncode=1)), Runner.STATUS_FAILED)
+
+    def test_test_that_exited_with_exit_failure_before_its_result_was_read_failed(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_RUNNING, self._server_process(returncode=1)), Runner.STATUS_FAILED)
+
+    def test_crash_after_failure_is_a_crash(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_FAILED, self._server_process(returncode=-11)), Runner.STATUS_CRASHED)
+        self.assertEqual(Runner._final_status(Runner.STATUS_FAILED, self._server_process(returncode=0xC0000005)), Runner.STATUS_CRASHED)
+
+    def test_crash_without_result_is_a_crash(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_RUNNING, self._server_process(returncode=3)), Runner.STATUS_CRASHED)
+        self.assertEqual(Runner._final_status(Runner.STATUS_RUNNING, self._server_process(crashed=True)), Runner.STATUS_CRASHED)
+
+    def test_timeout(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_RUNNING, self._server_process(timed_out=True)), Runner.STATUS_TIMEOUT)
+
+    def test_disabled(self):
+        self.assertEqual(Runner._final_status(Runner.STATUS_DISABLED, self._server_process(timed_out=True)), Runner.STATUS_DISABLED)
+
+
 class ReportResultEarlyExitTest(unittest.TestCase):
     def setUp(self):
         self._saved_instance = Runner.instance

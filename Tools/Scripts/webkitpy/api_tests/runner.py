@@ -191,6 +191,24 @@ class Runner(object):
         random.Random(' '.join(checked_tests)).shuffle(chunks)
         return chunks
 
+    # The exit code of a test binary whose test failed (EXIT_FAILURE), as opposed to one that crashed.
+    EXIT_CODE_FOR_FAILED_TEST = 1
+
+    @staticmethod
+    def _final_status(status, server_process):
+        if status == Runner.STATUS_DISABLED:
+            return status
+        if server_process.timed_out:
+            return Runner.STATUS_TIMEOUT
+        # ServerProcess treats any non-zero exit code as a crash, but the binary exits with
+        # EXIT_FAILURE after printing **FAIL**. Whether it had already exited when we got here is
+        # a race, so don't let it turn an ordinary failure into a crash.
+        if server_process.has_crashed() and server_process.poll() != Runner.EXIT_CODE_FOR_FAILED_TEST:
+            return Runner.STATUS_CRASHED
+        if status == Runner.STATUS_RUNNING:
+            return Runner.STATUS_FAILED
+        return status
+
     @staticmethod
     def _is_disabled_test(test_name):
         # gtest never runs a test whose method component is prefixed with
@@ -437,14 +455,7 @@ class _Worker(object):
                         stdout_buffer += stdout_line
                         _log.error(stdout_line[:-1])
 
-            if status == Runner.STATUS_DISABLED:
-                pass
-            elif server_process.timed_out:
-                status = Runner.STATUS_TIMEOUT
-            elif server_process.has_crashed():
-                status = Runner.STATUS_CRASHED
-            elif status == Runner.STATUS_RUNNING:
-                status = Runner.STATUS_FAILED
+            status = Runner._final_status(status, server_process)
 
         finally:
             output_buffer = stderr_buffer + stdout_buffer
