@@ -195,6 +195,8 @@ class BuildFactory(Factory):
 class TestFactory(Factory):
     LayoutTestClass = None
     APITestClass = None
+    # WebKitPy-Tests-EWS runs on macOS only, so other platforms can run the webkitpy tests here.
+    runWebKitPyTests = False
     willTriggerCrashLogSubmission = False
     skipBuildIfNoResult = False
     changeRelevance = relevance.BUILD
@@ -221,6 +223,9 @@ class TestFactory(Factory):
                 self.addStep(FindChangedAPITests())
                 self.addStep(RunAPITestsInStressMode())
             self.addStep(self.APITestClass())
+        if self.runWebKitPyTests:
+            # After the other tests, whose analysis can reset the build's result to success.
+            self.addStep(RunWebKitPyTestsIfRelevant(relevance.WEBKITPY_TESTS))
         if self.willTriggerCrashLogSubmission:
             self.addStep(TriggerCrashLogSubmission())
         if self.LayoutTestClass or self.APITestClass:
@@ -417,6 +422,7 @@ class WinBuildFactory(BuildFactory):
 
 class WinTestsFactory(TestFactory):
     LayoutTestClass = RunWebKitTests
+    runWebKitPyTests = True
     changeRelevance = relevance.LAYOUT_TESTS
 
 

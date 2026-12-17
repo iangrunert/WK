@@ -786,6 +786,71 @@ Failed 1/40 test programs. 10/630 subtests failed.''')
         self.assertTrue(RunWebKitPerlTests.haltOnFailure)
 
 
+class TestRunWebKitPyTestsIfRelevant(BuildStepMixinAdditions, unittest.TestCase):
+    def setUp(self):
+        self.longMessage = True
+        self.jsonFileName = 'webkitpy_test_results.json'
+        return self.setup_test_build_step()
+
+    def tearDown(self):
+        return self.tear_down_test_build_step()
+
+    def configureStep(self, changed_files):
+        self.patch(RunWebKitPyTestsIfRelevant, '_get_changed_files', lambda step: changed_files)
+        self.setup_step(RunWebKitPyTestsIfRelevant(relevance.WEBKITPY_TESTS))
+
+    def expectCommand(self, exit_code, json=None):
+        expectation = ExpectShell(workdir='wkdir',
+                                  log_environ=False,
+                                  command=['python3', 'Tools/Scripts/test-webkitpy', '--verbose', f'--json-output={self.jsonFileName}'],
+                                  logfiles={'json': self.jsonFileName},
+                                  timeout=120,
+                                  )
+        if json:
+            expectation = expectation.log('json', stdout=json)
+        self.expectRemoteCommands(expectation.exit(exit_code))
+
+    def test_success(self):
+        self.configureStep(b'+++ Tools/Scripts/webkitpy/port/win.py')
+        self.setProperty('build_summary', 'Passed layout tests')
+        self.expectCommand(0)
+        self.expect_outcome(result=SUCCESS, state_string='Passed webkitpy tests')
+        self.expect_property('build_summary', 'Passed layout tests')
+        return self.run_step()
+
+    def test_failure_after_passing_layout_tests(self):
+        self.configureStep(b'+++ Tools/Scripts/webkitpy/port/win.py')
+        self.setProperty('build_summary', 'Passed layout tests')
+        self.setProperty('force_build_success', True)
+        self.expectCommand(2, json='{"failures": [{"name": "webkitpy.port.win_unittest.WinPortTest.test_baseline_search_path"}]}\n')
+        message = 'Found 1 webkitpy test failure: webkitpy.port.win_unittest.WinPortTest.test_baseline_search_path'
+        self.expect_outcome(result=FAILURE, state_string=message)
+        # Otherwise SetBuildSummary would turn the build green.
+        self.expect_property('build_summary', message)
+        self.expect_property('force_build_success', False)
+        return self.run_step()
+
+    def test_failure_without_results(self):
+        self.configureStep(b'+++ Tools/Scripts/webkitpy/port/win.py')
+        self.setProperty('build_summary', 'Passed layout tests')
+        self.expectCommand(2)
+        self.expect_outcome(result=FAILURE, state_string='webkitpy-tests (failure)')
+        self.expect_property('build_summary', 'Failed webkitpy tests')
+        return self.run_step()
+
+    def test_irrelevant_change(self):
+        self.configureStep(b'+++ Source/WebCore/dom/Node.cpp')
+        self.expect_outcome(result=SKIPPED, state_string='Skipped webkitpy tests')
+        return self.run_step()
+
+    def test_no_change(self):
+        # Force builds don't have a change.
+        self.configureStep(None)
+        self.expectCommand(0)
+        self.expect_outcome(result=SUCCESS, state_string='Passed webkitpy tests')
+        return self.run_step()
+
+
 class TestRunWebKitPyTests(BuildStepMixinAdditions, unittest.TestCase):
     def setUp(self):
         self.longMessage = True

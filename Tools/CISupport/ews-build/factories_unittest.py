@@ -681,6 +681,7 @@ class TestExpectedBuildSteps(unittest.TestCase):
             'extract-built-product',
             'run-layout-tests-in-stress-mode',
             'layout-tests',
+            'webkitpy-tests',
             'set-build-summary'
         ],
         'WPE-Build-EWS': [

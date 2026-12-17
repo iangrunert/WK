@@ -3583,6 +3583,40 @@ class RunWebKitPyTests(shell.ShellCommand, AddToLogMixin):
         return {'step': message}
 
 
+class RunWebKitPyTestsIfRelevant(ChangedFilesMixin, RunWebKitPyTests):
+    # For queues that run several test suites: skips when the change can't affect webkitpy.
+
+    def __init__(self, relevance, **kwargs):
+        self.relevance = relevance
+        super().__init__(**kwargs)
+
+    def doStepIf(self, step):
+        changed_files = self._get_changed_files()
+        return not changed_files or self.relevance.is_relevant(changed_files)
+
+    def hideStepIf(self, results, step):
+        return results == SKIPPED
+
+    @defer.inlineCallbacks
+    def run(self):
+        rc = yield super().run()
+        if rc == FAILURE:
+            # SetBuildSummary marks the build successful if the summary says an earlier test step passed.
+            self.setProperty('build_summary', 'Failed webkitpy tests')
+            self.setProperty('force_build_success', False)
+        defer.returnValue(rc)
+
+    def setBuildSummary(self, build_summary):
+        # Replace rather than append to the summary, for the same reason. A pass leaves it alone.
+        if self.results != SUCCESS:
+            self.setProperty('build_summary', build_summary)
+
+    def getResultSummary(self):
+        if self.results == SKIPPED:
+            return {'step': 'Skipped webkitpy tests'}
+        return super().getResultSummary()
+
+
 class InstallGtkDependencies(shell.ShellCommand):
     name = 'jhbuild'
     description = ['updating gtk dependencies']
