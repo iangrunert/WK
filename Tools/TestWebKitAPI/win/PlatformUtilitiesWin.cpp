@@ -51,7 +51,7 @@ WKStringRef createInjectedBundlePath()
 
 WKURLRef createURLForResource(const char* resource, const char* extension)
 {
-    String filename = makeString("..\\..\\..\\Tools\\TestWebKitAPI\\Tests\\WebKit\\"_s, unsafeSpan(resource), '.', unsafeSpan(extension));
+    String filename = makeString("..\\..\\..\\Tools\\TestWebKitAPI\\Resources\\"_s, unsafeSpan(resource), '.', unsafeSpan(extension));
     auto url = URL::fileURLWithFileSystemPath(FileSystem::pathByAppendingComponent(moduleDirectory(), filename));
     return WKURLCreateWithUTF8CString(makeUTF8CString(url.string()).legacyCStringPointer());
 }
