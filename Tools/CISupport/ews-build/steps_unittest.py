@@ -786,6 +786,104 @@ Failed 1/40 test programs. 10/630 subtests failed.''')
         self.assertTrue(RunWebKitPerlTests.haltOnFailure)
 
 
+class TestRunWebKitPerlTestsIfRelevant(BuildStepMixinAdditions, unittest.TestCase):
+    def setUp(self):
+        self.longMessage = True
+        return self.setup_test_build_step()
+
+    def tearDown(self):
+        return self.tear_down_test_build_step()
+
+    def configureStep(self, changed_files):
+        self.patch(RunWebKitPerlTestsIfRelevant, '_get_changed_files', lambda step: changed_files)
+        self.setup_step(RunWebKitPerlTestsIfRelevant(relevance.WEBKITPERL_TESTS))
+
+    def test_success(self):
+        self.configureStep(b'+++ Tools/Scripts/webkitdirs.pm')
+        self.build.buildFinished = mock.Mock()
+        self.expectRemoteCommands(
+            ExpectShell(workdir='wkdir',
+                        log_environ=False,
+                        command=['perl', 'Tools/Scripts/test-webkitperl'],
+                        timeout=120,
+                        )
+            .exit(0),
+        )
+        self.expect_outcome(result=SUCCESS, state_string='Passed webkitperl tests')
+        d = self.run_step()
+        # Other steps still have to run after this one.
+        d.addCallback(lambda _: self.build.buildFinished.assert_not_called())
+        return d
+
+    def test_failure(self):
+        self.configureStep(b'+++ Tools/Scripts/webkitdirs.pm')
+        self.expectRemoteCommands(
+            ExpectShell(workdir='wkdir',
+                        log_environ=False,
+                        command=['perl', 'Tools/Scripts/test-webkitperl'],
+                        timeout=120,
+                        )
+            .exit(2),
+        )
+        self.expect_outcome(result=FAILURE, state_string='Failed webkitperl tests')
+        return self.run_step()
+
+    def test_does_not_halt_build(self):
+        self.assertTrue(RunWebKitPerlTestsIfRelevant.flunkOnFailure)
+        self.assertFalse(RunWebKitPerlTestsIfRelevant.haltOnFailure)
+
+    def test_irrelevant_change(self):
+        self.configureStep(b'+++ Source/WebCore/dom/Node.cpp')
+        self.expect_outcome(result=SKIPPED, state_string='Skipped webkitperl tests')
+        return self.run_step()
+
+    def test_no_change(self):
+        # Force builds don't have a change.
+        self.configureStep(None)
+        self.expectRemoteCommands(
+            ExpectShell(workdir='wkdir',
+                        log_environ=False,
+                        command=['perl', 'Tools/Scripts/test-webkitperl'],
+                        timeout=120,
+                        )
+            .exit(0),
+        )
+        self.expect_outcome(result=SUCCESS, state_string='Passed webkitperl tests')
+        return self.run_step()
+
+
+class TestRunWebKitPyTestsIfRelevant(BuildStepMixinAdditions, unittest.TestCase):
+    def setUp(self):
+        self.longMessage = True
+        return self.setup_test_build_step()
+
+    def tearDown(self):
+        return self.tear_down_test_build_step()
+
+    def configureStep(self, changed_files):
+        self.patch(RunWebKitPyTestsIfRelevant, '_get_changed_files', lambda step: changed_files)
+        self.setup_step(RunWebKitPyTestsIfRelevant(relevance.WEBKITPY_TESTS))
+
+    def test_relevant_change(self):
+        self.configureStep(b'+++ Tools/Scripts/webkitpy/port/win.py')
+        self.expectRemoteCommands(
+            ExpectShell(workdir='wkdir',
+                        log_environ=False,
+                        command=['python3', 'Tools/Scripts/test-webkitpy', '--verbose', '--json-output=webkitpy_test_results.json'],
+                        logfiles={'json': 'webkitpy_test_results.json'},
+                        timeout=120,
+                        )
+            .exit(0),
+        )
+        self.expect_outcome(result=SUCCESS, state_string='Passed webkitpy tests')
+        return self.run_step()
+
+    def test_irrelevant_change(self):
+        self.configureStep(b'+++ Source/WebCore/dom/Node.cpp')
+        self.expect_outcome(result=SKIPPED, state_string='Skipped webkitpy tests')
+        return self.run_step()
+
+
 class TestRunWebKitPyTests(BuildStepMixinAdditions, unittest.TestCase):
     def setUp(self):
         self.longMessage = True

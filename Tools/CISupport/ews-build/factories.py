@@ -195,6 +195,8 @@ class BuildFactory(Factory):
 class TestFactory(Factory):
     LayoutTestClass = None
     APITestClass = None
+    # WebKitPy-Tests-EWS and WebKitPerl-Tests-EWS run on macOS only, so platforms without such a queue run them here.
+    runScriptTests = False
     willTriggerCrashLogSubmission = False
     skipBuildIfNoResult = False
     changeRelevance = relevance.BUILD
@@ -221,6 +223,10 @@ class TestFactory(Factory):
                 self.addStep(FindChangedAPITests())
                 self.addStep(RunAPITestsInStressMode())
             self.addStep(self.APITestClass())
+        if self.runScriptTests:
+            # After the other tests, whose analysis can reset the build's result to success.
+            self.addStep(RunWebKitPyTestsIfRelevant(relevance.WEBKITPY_TESTS))
+            self.addStep(RunWebKitPerlTestsIfRelevant(relevance.WEBKITPERL_TESTS))
         if self.willTriggerCrashLogSubmission:
             self.addStep(TriggerCrashLogSubmission())
         if self.LayoutTestClass or self.APITestClass:
@@ -417,6 +423,7 @@ class WinBuildFactory(BuildFactory):
 
 class WinTestsFactory(TestFactory):
     LayoutTestClass = RunWebKitTests
+    runScriptTests = True
     changeRelevance = relevance.LAYOUT_TESTS
 
 
