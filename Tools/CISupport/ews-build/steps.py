@@ -3419,6 +3419,38 @@ class RunWebKitPerlTests(shell.ShellCommand):
         return {'step': 'Failed webkitperl tests'}
 
 
+class RunWebKitPerlTestsIfRelevant(ChangedFilesMixin, RunWebKitPerlTests):
+    # For queues that run several test suites: skips when the change can't affect webkitperl, and neither halts nor finishes the build.
+    haltOnFailure = False
+
+    def __init__(self, relevance, **kwargs):
+        self.relevance = relevance
+        super().__init__(**kwargs)
+
+    def doStepIf(self, step):
+        changed_files = self._get_changed_files()
+        return not changed_files or self.relevance.is_relevant(changed_files)
+
+    def hideStepIf(self, results, step):
+        return results == SKIPPED
+
+    @defer.inlineCallbacks
+    def run(self):
+        rc = yield super().run()
+        if rc == FAILURE:
+            # SetBuildSummary marks the build successful if the summary says an earlier test step passed.
+            self.setProperty('build_summary', 'Failed webkitperl tests')
+            self.setProperty('force_build_success', False)
+        defer.returnValue(rc)
+
+    def getResultSummary(self):
+        if self.results == SUCCESS:
+            return {'step': 'Passed webkitperl tests'}
+        if self.results == SKIPPED:
+            return {'step': 'Skipped webkitperl tests'}
+        return super().getResultSummary()
+
+
 class RunBuildWebKitOrgUnitTests(shell.ShellCommand):
     name = 'build-webkit-org-unit-tests'
     description = ['build-webkit-unit-tests running']
