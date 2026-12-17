@@ -174,6 +174,13 @@ NEVER_INLINE static uintptr_t paintStackBelow(uintptr_t stackTop, size_t paintSi
     auto paintTop = reinterpret_cast<uintptr_t>(currentStackPointer()) - 1 * KB;
     auto stackLimit = reinterpret_cast<uintptr_t>(Thread::currentSingleton().stack().end()) + 64 * KB;
     auto paintBottom = std::max(stackTop - paintSize, stackLimit);
+#if OS(WINDOWS)
+    // Windows commits stack pages on demand through the guard page just below the committed part
+    // of the stack, and touching a page below the guard page is an access violation. Touch the
+    // pages from the top down so that the memset below only writes committed or guard pages.
+    for (auto address = paintTop; address > paintBottom; address -= 4 * KB)
+        *reinterpret_cast<volatile uint8_t*>(address - 1) = stackPaintByte;
+#endif
     memsetSpan(unsafeMakeSpan(reinterpret_cast<uint8_t*>(paintBottom), paintTop - paintBottom), stackPaintByte);
     WTF::compilerFence();
     return paintBottom;

@@ -91,13 +91,18 @@ static const TestPattern g_displayP3TestPattern[] = {
 #endif
 
 // The ImageBuffer pixel formats that can be drawn to. The unaccelerated backends support only
-// the formats that have an alpha channel.
+// the formats that have an alpha channel. Windows has no accelerated ImageBuffer backend:
+// PlatformDisplay::skiaGLContext() is always null there.
 static const DrawTarget g_drawTargets[] = {
     { RenderingMode::Unaccelerated, PixelFormat::BGRA8, true, "Unaccelerated_BGRA8"_s },
+#if !PLATFORM(WIN)
     { RenderingMode::Accelerated, PixelFormat::BGRA8, true, "Accelerated_BGRA8"_s },
+#endif
 #if ENABLE(PIXEL_FORMAT_RGBA16F)
     { RenderingMode::Unaccelerated, PixelFormat::RGBA16F, true, "Unaccelerated_RGBA16F"_s },
+#if !PLATFORM(WIN)
     { RenderingMode::Accelerated, PixelFormat::RGBA16F, true, "Accelerated_RGBA16F"_s },
+#endif
 #endif
 #if USE(CG)
     { RenderingMode::Accelerated, PixelFormat::BGRX8, false, "Accelerated_BGRX8"_s },

@@ -66,8 +66,7 @@ TEST_F(WebCoreBundleTest, BundlePathFromNameTypeDirectory)
     EXPECT_EQ(expected, actual);
 
     actual = WebCore::webKitBundlePath("file-does-not"_s, "exist"_s, "file"_s);
-    expected = emptyString();
-    EXPECT_EQ(expected, actual);
+    EXPECT_TRUE(actual.isNull());
 }
 
 TEST_F(WebCoreBundleTest, BundlePathFromComponents)
