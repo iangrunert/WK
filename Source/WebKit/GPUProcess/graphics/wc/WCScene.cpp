@@ -252,6 +252,10 @@ std::optional<UpdateInfo> WCScene::update(WCUpdateInfo&& update)
     for (auto id : update.removedLayers)
         m_layers.remove(id);
 
+    // Nothing can be painted into an empty viewport, and ShareableBitmap::create() fails for one.
+    if (update.viewport.isEmpty())
+        return std::nullopt;
+
     auto rootLayer = &m_layers.get(*update.rootLayer)->texmapLayer.get();
     rootLayer->applyAnimationsRecursively(MonotonicTime::now());
 
@@ -278,7 +282,8 @@ std::optional<UpdateInfo> WCScene::update(WCUpdateInfo&& update)
         m_fpsCounter.updateFPSAndDisplay(*m_textureMapper);
     if (readPixel) {
         bitmap = WebCore::ShareableBitmap::create({ update.viewport });
-        glReadPixels(0, 0, update.viewport.width(), update.viewport.height(), GL_BGRA, GL_UNSIGNED_BYTE, bitmap->mutableSpan().data());
+        if (bitmap)
+            glReadPixels(0, 0, update.viewport.width(), update.viewport.height(), GL_BGRA, GL_UNSIGNED_BYTE, bitmap->mutableSpan().data());
     }
     m_textureMapper->endPainting();
 
@@ -286,7 +291,7 @@ std::optional<UpdateInfo> WCScene::update(WCUpdateInfo&& update)
     if (update.remoteContextHostedIdentifier)
         WCRemoteFrameHostLayerManager::singleton().updateTexture(*update.remoteContextHostedIdentifier, m_webProcessIdentifier, WTF::move(texture));
     else if (m_usesOffscreenRendering) {
-        if (auto handle = bitmap->createHandle()) {
+        if (auto handle = bitmap ? bitmap->createHandle() : std::nullopt) {
             result.emplace();
             result->viewSize = update.viewport;
             result->deviceScaleFactor = 1;
