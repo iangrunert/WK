@@ -1115,8 +1115,9 @@ http/wpt/site-isolation/navigation-api/preventdefault-cancels-cross-site-swap-na
 
 # Requires Site Isolation (SiteIsolationEnabled, a WebKit2-only feature), which
 # the Windows port does not yet support (see the http/tests/site-isolation skip
-# above). Without it the test crashes the GPU process, so skip it.
+# above). Without it these tests crash the GPU process, so skip them.
 fast/events/site-isolation [ Skip ]
+http/tests/security/sandboxed-iframe-nested-cross-site-attribute-mutation-reinherit.html [ Skip ]
 
 webkit.org/b/68278  http/tests/history/back-with-fragment-change.py [ Failure ]
 
